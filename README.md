@@ -10,6 +10,7 @@ equality between circuits with the same meaning.
 | --- | --- |
 | See how a rewrite works | [Cancel two Hadamards in a three-gate circuit](Agda/Examples/FirstRewrite.agda) |
 | Write my own proof | [Add a Z gate to a theory of S gates](docs/BUILD_YOUR_OWN.md) |
+| Prove a result with an AI agent | [Try an example prompt](#prove-a-new-result-with-an-ai-agent) |
 | Check a published result | [Find the Agda and Lean statements for all 16 rows of Table 1](docs/PROOFS.md#table-1) |
 | Explore the seven rules for four-bit reversible circuits | [Read the rules and the Section 6 theorem](docs/PROOFS.md#section-6) |
 
@@ -45,6 +46,19 @@ then see why Agda rejects a false equation.
 You supply the gate semantics, equations and proof. Agda checks that the
 proof establishes the statement you wrote. Compare the [starter](Templates/Starter.agda)
 and [worked solution](Templates/Solution.agda) at any step.
+
+## Prove a new result with an AI agent
+
+Open the repository in your coding agent and ask it to read [CLAUDE.md](CLAUDE.md).
+Specify the circuit family, the allowed rules and the claim you want to prove.
+For example, after creating `MyTheory.agda` above, try this prompt.
+
+> In `MyTheory.agda`, prove that inserting four consecutive S gates between
+> any two words `u` and `v` leaves `u • v` unchanged. Use only the existing
+> rules. Explain the derivation, run `./check MyTheory.agda` and show me
+> the output.
+
+Review the theorem statement and its assumptions, then rerun the check yourself.
 
 ## Recheck a result
 
