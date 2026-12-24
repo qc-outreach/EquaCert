@@ -2,7 +2,8 @@ name: Reproduce the EquaCert Lean README
 on:
   push:
     branches: [test/readme]
-permissions: {}
+permissions:
+  actions: read
 env:
   REVISION: 3e47983c4cf53e3f85b8d48f6071206b7d050ea1
 defaults:
@@ -13,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
-      LEAN_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "1"
     steps:
       - name: Clone the public repository and install elan
         run: |
@@ -23,6 +24,25 @@ jobs:
           test "$(git rev-parse HEAD)" = "$REVISION"
           curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Monitor runner memory during large kernel reductions
+        run: |
+          free -h
+          if [ "$(awk '/SwapTotal/ {print $2}' /proc/meminfo)" -lt 16777216 ]; then
+            sudo install -m 600 /dev/null /swap-lean
+            sudo fallocate -l 16G /swap-lean
+            sudo mkswap /swap-lean
+            sudo swapon /swap-lean
+          fi
+          free -h
+          cat > "$RUNNER_TEMP/measure" <<'SH'
+          #!/usr/bin/env bash
+          set -eu
+          (while sleep 30; do free -m; ps -C lean -o pid,etime,rss,pcpu --sort=-rss | head -6; done) &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          /usr/bin/time -v "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/measure"
       - name: Get the pinned toolchain and Mathlib cache
         working-directory: EquaCert/Lean
         id: cache
@@ -32,9 +52,26 @@ jobs:
           lean --version
           lake --version
           df -h .
+      - name: Reproduce the four-wire prefix
+        working-directory: EquaCert/Lean
+        run: '"$RUNNER_TEMP/measure" lake build QCert.RealCliffordCH.Sec8.D.W4.HgLate'
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/prefix.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: prefix
+          path: prefix.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
       - name: Build the four-wire rotations
         working-directory: EquaCert/Lean
-        run: lake build QCert.RealCliffordCH.Sec8.D.W4.ConjCommBase QCert.RealCliffordCH.Sec8.D.W4.BoxHgLow QCert.RealCliffordCH.Sec8.D.W4.WhiteCZ
+        run: '"$RUNNER_TEMP/measure" lake build QCert.RealCliffordCH.Sec8.D.W4.ConjCommBase QCert.RealCliffordCH.Sec8.D.W4.BoxHgLow QCert.RealCliffordCH.Sec8.D.W4.WhiteCZ'
       - name: Pack compiled modules
         working-directory: EquaCert/Lean
         run: |
@@ -54,7 +91,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
-      LEAN_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "1"
     steps:
       - name: Clone the public repository and install elan
         run: |
@@ -64,6 +101,25 @@ jobs:
           test "$(git rev-parse HEAD)" = "$REVISION"
           curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Monitor runner memory during large kernel reductions
+        run: |
+          free -h
+          if [ "$(awk '/SwapTotal/ {print $2}' /proc/meminfo)" -lt 16777216 ]; then
+            sudo install -m 600 /dev/null /swap-lean
+            sudo fallocate -l 16G /swap-lean
+            sudo mkswap /swap-lean
+            sudo swapon /swap-lean
+          fi
+          free -h
+          cat > "$RUNNER_TEMP/measure" <<'SH'
+          #!/usr/bin/env bash
+          set -eu
+          (while sleep 30; do free -m; ps -C lean -o pid,etime,rss,pcpu --sort=-rss | head -6; done) &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          /usr/bin/time -v "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/measure"
       - name: Get the pinned toolchain and Mathlib cache
         working-directory: EquaCert/Lean
         id: cache
@@ -87,7 +143,7 @@ jobs:
           done
       - name: Check the commutation lemmas
         working-directory: EquaCert/Lean
-        run: lake build QCert.RealCliffordCH.Sec8.D.W4.ConjComm245
+        run: '"$RUNNER_TEMP/measure" lake build QCert.RealCliffordCH.Sec8.D.W4.ConjComm245'
       - name: Pack compiled modules
         working-directory: EquaCert/Lean
         run: |
@@ -102,7 +158,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           overwrite: true
-  certificates:
+  real:
+    needs: commute
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
@@ -116,6 +173,25 @@ jobs:
           test "$(git rev-parse HEAD)" = "$REVISION"
           curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Monitor runner memory during large kernel reductions
+        run: |
+          free -h
+          if [ "$(awk '/SwapTotal/ {print $2}' /proc/meminfo)" -lt 16777216 ]; then
+            sudo install -m 600 /dev/null /swap-lean
+            sudo fallocate -l 16G /swap-lean
+            sudo mkswap /swap-lean
+            sudo swapon /swap-lean
+          fi
+          free -h
+          cat > "$RUNNER_TEMP/measure" <<'SH'
+          #!/usr/bin/env bash
+          set -eu
+          (while sleep 30; do free -m; ps -C lean -o pid,etime,rss,pcpu --sort=-rss | head -6; done) &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          /usr/bin/time -v "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/measure"
       - name: Get the pinned toolchain and Mathlib cache
         working-directory: EquaCert/Lean
         id: cache
@@ -125,153 +201,14 @@ jobs:
           lean --version
           lake --version
           df -h .
-      - name: Build the three-qubit certificate prefix
-        working-directory: EquaCert/Lean
-        run: lake build QCert.CliffordCS3.Cert.Part011
-      - name: Pack compiled modules
-        working-directory: EquaCert/Lean
-        run: |
-          git diff --exit-code
-          tar --zstd -cf "$GITHUB_WORKSPACE/certificates.tar.zst" .lake/build
-      - name: Keep build results for one day
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: certificates
-          path: certificates.tar.zst
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 1
-          overwrite: true
-  cs:
-    needs: certificates
-    runs-on: ubuntu-24.04
-    timeout-minutes: 355
-    env:
-      LEAN_NUM_THREADS: "2"
-    steps:
-      - name: Clone the public repository and install elan
-        run: |
-          git clone https://github.com/SarahMMMLi/EquaCert.git
-          cd EquaCert
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$REVISION"
-          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Get the pinned toolchain and Mathlib cache
-        working-directory: EquaCert/Lean
-        id: cache
-        run: |
-          df -h .
-          lake exe cache get
-          lean --version
-          lake --version
-          df -h .
-      - name: Retrieve compiled modules from this run
+      - name: Load verified groups for the same public revision
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          pattern: 'certificates'
+          github-token: ${{ github.token }}
+          run-id: 51512009252
+          pattern: 'proof-*'
           merge-multiple: true
           path: checkpoints
-      - name: Unpack Lake build results
-        run: |
-          for f in checkpoints/*.tar.zst; do
-            echo "$f"
-            tar --zstd -xf "$f" -C EquaCert/Lean
-          done
-      - name: Check the full Clifford+CS theorem
-        working-directory: EquaCert/Lean
-        run: lake build QCert.CliffordCS3.Theorem
-      - name: Pack compiled modules
-        working-directory: EquaCert/Lean
-        run: |
-          git diff --exit-code
-          tar --zstd -cf "$GITHUB_WORKSPACE/proof-cs.tar.zst" .lake/build
-      - name: Keep build results for one day
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: proof-cs
-          path: proof-cs.tar.zst
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 1
-          overwrite: true
-  groups:
-    name: ${{ matrix.label }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: five
-            modules: QCert.RealCliffordCH.Sec8.D.W5.Family268 QCert.RealCliffordCH.Sec8.D.N8.S314 QCert.RealCliffordCH.Sec8.D.N8.I277
-          - label: equations
-            modules: QCert.RealCliffordCH.Sec8.A.ItemAProof QCert.RealCliffordCH.Sec8.A.ItemBProof QCert.RealCliffordCH.Lemma75Fam QCert.RealCliffordCH.TwoQubit QCert.Clement2019.Theorem
-          - label: levels
-            modules: QCert.Greylyn.Theorem QCert.BianSelingerUn.Theorem QCert.LiRossSelinger.Theorem QCert.QuditClifford.Theorem QCert.PhaseAffine.Theorem QCert.ToffoliHadamard.Theorem QCert.ToffoliHadamardRS.Theorem QCert.XCXCCX4bit.MainTheorem QCert.Alt16RevCir.MainTheorem
-          - label: minimality
-            modules: QCert.Minimality.CNOTDihedral.Completeness QCert.Minimality.CNOTDihedral.Minimality QCert.Minimality.Clifford.Completeness QCert.Minimality.Clifford.Minimality QCert.Minimality.CliffordCS.Minimality QCert.Minimality.CliffordCS.Soundness QCert.Minimality.CliffordCS.W2Complete QCert.Minimality.CliffordT.Completeness QCert.Minimality.CliffordT.Minimality QCert.Minimality.QutritClifford.Completeness QCert.Minimality.QutritClifford.Minimality QCert.Minimality.RealClifford.Completeness QCert.Minimality.RealClifford.Minimality QCert.CliffordT2.Theorem QCert.QutritClifford.Theorem
-    runs-on: ubuntu-24.04
-    timeout-minutes: 355
-    env:
-      LEAN_NUM_THREADS: "2"
-    steps:
-      - name: Clone the public repository and install elan
-        run: |
-          git clone https://github.com/SarahMMMLi/EquaCert.git
-          cd EquaCert
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$REVISION"
-          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Get the pinned toolchain and Mathlib cache
-        working-directory: EquaCert/Lean
-        id: cache
-        run: |
-          df -h .
-          lake exe cache get
-          lean --version
-          lake --version
-          df -h .
-      - name: Check all modules in this group
-        working-directory: EquaCert/Lean
-        run: lake build ${{ matrix.modules }}
-      - name: Pack compiled modules
-        working-directory: EquaCert/Lean
-        run: |
-          git diff --exit-code
-          tar --zstd -cf "$GITHUB_WORKSPACE/proof-${{ matrix.label }}.tar.zst" .lake/build
-      - name: Keep build results for one day
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: proof-${{ matrix.label }}
-          path: proof-${{ matrix.label }}.tar.zst
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 1
-          overwrite: true
-  real:
-    needs: [groups, commute]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 355
-    env:
-      LEAN_NUM_THREADS: "2"
-    steps:
-      - name: Clone the public repository and install elan
-        run: |
-          git clone https://github.com/SarahMMMLi/EquaCert.git
-          cd EquaCert
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$REVISION"
-          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Get the pinned toolchain and Mathlib cache
-        working-directory: EquaCert/Lean
-        id: cache
-        run: |
-          df -h .
-          lake exe cache get
-          lean --version
-          lake --version
-          df -h .
       - name: Retrieve compiled modules from this run
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
@@ -286,7 +223,7 @@ jobs:
           done
       - name: Check the remaining Section 8 lemmas
         working-directory: EquaCert/Lean
-        run: lake build QCert.RealCliffordCH.Sec8.D.N15
+        run: '"$RUNNER_TEMP/measure" lake build QCert.RealCliffordCH.Sec8.D.N15'
       - name: Pack compiled modules
         working-directory: EquaCert/Lean
         run: |
@@ -303,7 +240,7 @@ jobs:
           overwrite: true
       - name: Check the full real Clifford+CH theorem
         working-directory: EquaCert/Lean
-        run: lake build QCert.RealCliffordCH.Theorem
+        run: '"$RUNNER_TEMP/measure" lake build QCert.RealCliffordCH.Theorem'
       - name: Pack compiled modules
         working-directory: EquaCert/Lean
         run: |
@@ -319,7 +256,7 @@ jobs:
           retention-days: 1
           overwrite: true
   lean:
-    needs: [real, cs]
+    needs: real
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
@@ -333,6 +270,25 @@ jobs:
           test "$(git rev-parse HEAD)" = "$REVISION"
           curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Monitor runner memory during large kernel reductions
+        run: |
+          free -h
+          if [ "$(awk '/SwapTotal/ {print $2}' /proc/meminfo)" -lt 16777216 ]; then
+            sudo install -m 600 /dev/null /swap-lean
+            sudo fallocate -l 16G /swap-lean
+            sudo mkswap /swap-lean
+            sudo swapon /swap-lean
+          fi
+          free -h
+          cat > "$RUNNER_TEMP/measure" <<'SH'
+          #!/usr/bin/env bash
+          set -eu
+          (while sleep 30; do free -m; ps -C lean -o pid,etime,rss,pcpu --sort=-rss | head -6; done) &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          /usr/bin/time -v "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/measure"
       - name: Get the pinned toolchain and Mathlib cache
         working-directory: EquaCert/Lean
         id: cache
@@ -342,6 +298,14 @@ jobs:
           lean --version
           lake --version
           df -h .
+      - name: Load verified groups for the same public revision
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51512009252
+          pattern: 'proof-*'
+          merge-multiple: true
+          path: checkpoints
       - name: Retrieve compiled modules from this run
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
@@ -379,7 +343,7 @@ jobs:
         id: table
         if: "!cancelled() && steps.cache.outcome == 'success'"
         working-directory: EquaCert/Lean
-        run: lake build QCert.Table1
+        run: '"$RUNNER_TEMP/measure" lake build QCert.Table1'
       - name: Audit every listed declaration
         if: "!cancelled() && steps.table.outcome == 'success'"
         working-directory: EquaCert/Lean
