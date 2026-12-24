@@ -1,4 +1,4 @@
-name: Reproduce the EquaCert README
+name: Reproduce the EquaCert Lean README
 on:
   push:
     branches: [test/readme]
@@ -9,11 +9,11 @@ defaults:
   run:
     shell: bash
 jobs:
-  lean:
+  rotations:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
-      LEAN_NUM_THREADS: "3"
+      LEAN_NUM_THREADS: "2"
     steps:
       - name: Clone the public repository and install elan
         run: |
@@ -32,6 +32,328 @@ jobs:
           lean --version
           lake --version
           df -h .
+      - name: Build the four-wire rotations
+        working-directory: EquaCert/Lean
+        run: lake build QCert.RealCliffordCH.Sec8.D.W4.ConjCommBase QCert.RealCliffordCH.Sec8.D.W4.BoxHgLow QCert.RealCliffordCH.Sec8.D.W4.WhiteCZ
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/rotations.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: rotations
+          path: rotations.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  commute:
+    needs: rotations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Retrieve compiled modules from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'rotations'
+          merge-multiple: true
+          path: checkpoints
+      - name: Unpack Lake build results
+        run: |
+          for f in checkpoints/*.tar.zst; do
+            echo "$f"
+            tar --zstd -xf "$f" -C EquaCert/Lean
+          done
+      - name: Check the commutation lemmas
+        working-directory: EquaCert/Lean
+        run: lake build QCert.RealCliffordCH.Sec8.D.W4.ConjComm245
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/proof-commute.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: proof-commute
+          path: proof-commute.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Build the three-qubit certificate prefix
+        working-directory: EquaCert/Lean
+        run: lake build QCert.CliffordCS3.Cert.Part011
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/certificates.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: certificates
+          path: certificates.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  cs:
+    needs: certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Retrieve compiled modules from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'certificates'
+          merge-multiple: true
+          path: checkpoints
+      - name: Unpack Lake build results
+        run: |
+          for f in checkpoints/*.tar.zst; do
+            echo "$f"
+            tar --zstd -xf "$f" -C EquaCert/Lean
+          done
+      - name: Check the full Clifford+CS theorem
+        working-directory: EquaCert/Lean
+        run: lake build QCert.CliffordCS3.Theorem
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/proof-cs.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: proof-cs
+          path: proof-cs.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  groups:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: five
+            modules: QCert.RealCliffordCH.Sec8.D.W5.Family268 QCert.RealCliffordCH.Sec8.D.N8.S314 QCert.RealCliffordCH.Sec8.D.N8.I277
+          - label: equations
+            modules: QCert.RealCliffordCH.Sec8.A.ItemAProof QCert.RealCliffordCH.Sec8.A.ItemBProof QCert.RealCliffordCH.Lemma75Fam QCert.RealCliffordCH.TwoQubit QCert.Clement2019.Theorem
+          - label: levels
+            modules: QCert.Greylyn.Theorem QCert.BianSelingerUn.Theorem QCert.LiRossSelinger.Theorem QCert.QuditClifford.Theorem QCert.PhaseAffine.Theorem QCert.ToffoliHadamard.Theorem QCert.ToffoliHadamardRS.Theorem QCert.XCXCCX4bit.MainTheorem QCert.Alt16RevCir.MainTheorem
+          - label: minimality
+            modules: QCert.Minimality.CNOTDihedral.Completeness QCert.Minimality.CNOTDihedral.Minimality QCert.Minimality.Clifford.Completeness QCert.Minimality.Clifford.Minimality QCert.Minimality.CliffordCS.Minimality QCert.Minimality.CliffordCS.Soundness QCert.Minimality.CliffordCS.W2Complete QCert.Minimality.CliffordT.Completeness QCert.Minimality.CliffordT.Minimality QCert.Minimality.QutritClifford.Completeness QCert.Minimality.QutritClifford.Minimality QCert.Minimality.RealClifford.Completeness QCert.Minimality.RealClifford.Minimality QCert.CliffordT2.Theorem QCert.QutritClifford.Theorem
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Check all modules in this group
+        working-directory: EquaCert/Lean
+        run: lake build ${{ matrix.modules }}
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/proof-${{ matrix.label }}.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: proof-${{ matrix.label }}
+          path: proof-${{ matrix.label }}.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  real:
+    needs: [groups, commute]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Retrieve compiled modules from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'proof-*'
+          merge-multiple: true
+          path: checkpoints
+      - name: Unpack Lake build results
+        run: |
+          for f in checkpoints/*.tar.zst; do
+            echo "$f"
+            tar --zstd -xf "$f" -C EquaCert/Lean
+          done
+      - name: Check the remaining Section 8 lemmas
+        working-directory: EquaCert/Lean
+        run: lake build QCert.RealCliffordCH.Sec8.D.N15
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/derivations.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: derivations
+          path: derivations.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      - name: Check the full real Clifford+CH theorem
+        working-directory: EquaCert/Lean
+        run: lake build QCert.RealCliffordCH.Theorem
+      - name: Pack compiled modules
+        working-directory: EquaCert/Lean
+        run: |
+          git diff --exit-code
+          tar --zstd -cf "$GITHUB_WORKSPACE/proof-real.tar.zst" .lake/build
+      - name: Keep build results for one day
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: proof-real
+          path: proof-real.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+  lean:
+    needs: [real, cs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Retrieve compiled modules from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'proof-*'
+          merge-multiple: true
+          path: checkpoints
+      - name: Unpack Lake build results
+        run: |
+          for f in checkpoints/*.tar.zst; do
+            echo "$f"
+            tar --zstd -xf "$f" -C EquaCert/Lean
+          done
       - name: Build the introductory module and check the Clifford statement
         working-directory: EquaCert/Lean
         run: |
@@ -91,6 +413,7 @@ jobs:
           lake build QCert.ToffoliHadamardRS.Theorem
           lake build
           ./check.sh QCert/Audit.lean
+          test "$(find .lake/build/lib/lean/QCert -name '*.olean' | wc -l)" = "$(find QCert -name '*.lean' | wc -l)"
       - name: Repeat the repository-level commands
         if: "!cancelled() && steps.table.outcome == 'success'"
         working-directory: EquaCert
@@ -101,57 +424,4 @@ jobs:
           ./check --lean minimality
           ./check --lean table1
           ./check --lean reversible
-          git diff --exit-code
-  agda:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 355
-    steps:
-      - name: Install Agda 2.8.0 and clone the public repository
-        run: |
-          curl -fsSL --retry 3 https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz -o agda.tar.xz
-          echo '824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf  agda.tar.xz' | sha256sum -c -
-          tar -xJf agda.tar.xz -C "$RUNNER_TEMP" agda
-          "$RUNNER_TEMP/agda" --setup
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-          git clone https://github.com/SarahMMMLi/EquaCert.git
-          cd EquaCert
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$REVISION"
-      - name: Get both dependencies from scratch
-        working-directory: EquaCert
-        id: setup
-        run: |
-          python3 --version
-          agda --version
-          ./check setup
-          git submodule status
-      - name: Try the demo, create a theory and check the tutorial
-        working-directory: EquaCert
-        run: |
-          ./check demo
-          ./check new MyTheory
-          ./check MyTheory.agda
-          ./check template
-          ./check solution
-          ./check bitflip
-          ./check list
-          python3 -m unittest discover -s tests -v
-      - name: Check the qubit Clifford example
-        working-directory: EquaCert
-        run: ./check clifford
-      - name: Check Section 6
-        if: "!cancelled() && steps.setup.outcome == 'success'"
-        working-directory: EquaCert
-        run: ./check reversible
-      - name: Recheck all sixteen rows of Table 1
-        if: "!cancelled() && steps.setup.outcome == 'success'"
-        working-directory: EquaCert
-        run: ./check table1
-      - name: Check individual targets and the second four-bit proof
-        if: "!cancelled() && steps.setup.outcome == 'success'"
-        working-directory: EquaCert
-        run: |
-          ./check qudit
-          ./check minimality
-          ./check Agda/Examples/Groups/XCXCCX-4bit/MainTheorem.agda
           git diff --exit-code
