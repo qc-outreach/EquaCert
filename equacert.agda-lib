@@ -1,0 +1,4 @@
+name: equacert
+depend: standard-library-2.4 EucDomain
+include: . Agda
+flags: -WnoUnsupportedIndexedMatch

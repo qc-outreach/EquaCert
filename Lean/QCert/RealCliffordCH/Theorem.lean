@@ -1,0 +1,106 @@
+/-
+Copyright (c) 2026 QCert contributors. All rights reserved.
+
+# Theorem 8.9: Figure 4 is complete for real-Clifford+CH circuits
+
+Clément, *A complete equational theory for real-Clifford+CH quantum
+circuits* (arXiv:2602.06644): for every number of wires `n`, the equations
+of Figure 4 (in the PRO form of Remark 1, see `Syntax`) present the group of
+orthogonal matrices that `n`-wire real-Clifford+CH circuits generate:
+the equations are sound (Proposition 3.1), circuits with the same
+semantics are equal in the theory (Theorem 8.9), and every gate is
+invertible in the theory.  The values lie in `O_{2^n}(ℤ[1/√2])` (they are
+products of the gate matrices, whose entries are in `ℤ[1/√2]`); Lemma 4.7
+identifies the group they generate inside it.
+
+Completeness is proved here on zero and one wire (Lemma 7.1).  On two wires
+it is the back-and-forth argument of Section 7.2 (`TwoQubit`): proved from
+Theorem 4.4 (imported: Hadamard-Π's `QCert.HadamardPi.theorem_4_14` at
+`n = 4`) and Lemma 7.5 (`lemma_7_5`).  From three wires
+on it is the argument of Section 8, from its four statements
+(`Sec8.esem`, `Sec8.theorem_4_10`, `Sec8.lemma_8_7`, `Sec8.lemma_8_8`, all
+proved), by induction on the number of wires.
+-/
+import QCert.RealCliffordCH.OneQubit
+import QCert.RealCliffordCH.TwoQubit
+import QCert.RealCliffordCH.Decode
+import QCert.RealCliffordCH.Lemma75Fam
+import QCert.HadamardPi.Theorem
+import QCert.RealCliffordCH.Sec8.Main
+
+namespace QCert.RealCliffordCH
+
+/-- Theorem 4.4 at `N = 4`, which the paper imports from Hadamard-Π [17]:
+words over `𝒢₄` with the same matrix are equal by the equations of
+Figure 6.  It is Hadamard-Π's Theorem 4.14 at `n = 4`, formalized in its
+own folder (`QCert.HadamardPi.theorem_4_14`). -/
+theorem theorem_4_4 : ∀ u v : Word Two.G4, FreeMonoid.lift (QCert.HadamardPi.sem 4) u =
+    FreeMonoid.lift (QCert.HadamardPi.sem 4) v → Derivable QCert.HadamardPi.Fig6 u v :=
+  fun _ _ h => (QCert.HadamardPi.theorem_4_14 4).complete h
+
+/-- Lemma 7.5 (Appendix C.2): the decoding `D` maps every equation of
+Figure 6 on `𝒢₄` to an equation derivable from Figure 4.  (a1)–(a3) by
+`Two.inv_g`; (b1)–(d3) at every admissible choice of indices by `Lemma75Fam`;
+(d4) has no instance on four indices. -/
+theorem lemma_7_5 : ∀ u v : Word Two.G4, QCert.HadamardPi.Fig6 u v →
+    Derivable (theory 2) (Two.decW u) (Two.decW v) := by
+  intro u v h
+  cases h with
+  | a1 a => exact Two.EG.derivable (Two.inv_g (.Z a))
+  | a2 hab => exact Two.EG.derivable (Two.inv_g (.X _ _ hab))
+  | a3 hab => exact Two.EG.derivable (Two.inv_g (.H _ _ hab))
+  | @b1 a b hab => exact Two.EG.derivable (Two.fam_b1 a b hab)
+  | @b2 a b c hbc hab hac => exact Two.EG.derivable (Two.fam_b2 a b c hbc hab hac)
+  | @b3 a b c d hab hcd hac had hbc hbd =>
+    exact Two.EG.derivable (Two.fam_b3 a b c d hab hcd hac had hbc hbd)
+  | @b4 a b c hbc hab hac => exact Two.EG.derivable (Two.fam_b4 a b c hbc hab hac)
+  | @b5 a b c d hab hcd hac had hbc hbd =>
+    exact Two.EG.derivable (Two.fam_b5 a b c d hab hcd hac had hbc hbd)
+  | @b6 a b c d hab hcd hac had hbc hbd =>
+    exact Two.EG.derivable (Two.fam_b6 a b c d hab hcd hac had hbc hbd)
+  | @c1 a b hab => exact Two.EG.derivable (Two.fam_c1 a b hab)
+  | @c2 a b c hab hbc => exact Two.EG.derivable (Two.fam_c2 a b c hab hbc)
+  | @c3 a b c hab hbc => exact Two.EG.derivable (Two.fam_c3 a b c hab hbc)
+  | @c4 a b c hab hbc => exact Two.EG.derivable (Two.fam_c4 a b c hab hbc)
+  | @c5 a b c hab hbc => exact Two.EG.derivable (Two.fam_c5 a b c hab hbc)
+  | @d1 a b hab => exact Two.EG.derivable (Two.fam_d1 a b hab)
+  | @d2 a b hab => exact Two.EG.derivable (Two.fam_d2 a b hab)
+  | @d3 a b c d hab hcd hac hbd hbc => exact Two.EG.derivable (Two.fam_d3 a b c d hab hcd hac hbd hbc)
+  | @d4 a b c d e f hac hbd hab hce hdf hef hbc hbe hcd hde =>
+    exfalso
+    have := f.isLt
+    simp only [Fin.lt_def, ne_eq, Fin.ext_iff] at *
+    omega
+
+/-- Lemma 7.6 (2-qubit completeness): from Theorem 4.4, Lemma 7.4
+(`Two.lemma_7_4`, proved) and Lemma 7.5. -/
+theorem lemma_7_6 {w v : Circ 2} (h : S.sem 2 w = S.sem 2 v) : Derivable (theory 2) w v :=
+  Two.complete_two_of theorem_4_4 lemma_7_5 h
+
+/-- Theorem 8.9 (Completeness): circuits with the same semantics are equal
+in the theory.  By induction on the number of wires: Lemma 7.1 on one wire,
+Lemma 7.6 on two, and from three on the back-and-forth argument of
+Section 8 (`Sec8.complete_ge_three`), which uses completeness on fewer
+wires. -/
+theorem completeness_at : ∀ n : ℕ, Sec8.CompleteAt n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 => exact fun _ _ _ => complete_zero
+    | 1 => exact fun _ _ h => complete_one h
+    | 2 => exact fun _ _ h => lemma_7_6 h
+    | n + 3 => exact Sec8.complete_ge_three (by omega) ih
+
+theorem completeness (n : ℕ) {w v : Circ n} (h : S.sem n w = S.sem n v) :
+    Derivable (theory n) w v :=
+  completeness_at n w v h
+
+/-- The equations of Figure 4 (with (f1)–(f4) and (g) of Remark 1) present
+the group generated by the `n`-wire real-Clifford+CH circuits. -/
+theorem presentation (n : ℕ) : IsSubPresentationOf (theory n) (S.gen (n := n)) where
+  grouplike := grouplike n
+  sound _ _ h := sound n h
+  complete _ _ h := completeness n h
+
+end QCert.RealCliffordCH

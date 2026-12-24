@@ -1,0 +1,302 @@
+{-# OPTIONS --without-K --safe #-}
+
+module Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B014 where
+
+import Examples.Groups.CCX+H-3qubit-Tietze.Kit as K using (CCX01 ; CCX02 ; CCX12 ; CX01 ; CX02 ; CX10 ; CX12 ; CX20 ; CX21 ; SWAP01 ; SWAP02 ; SWAP12 ; X0 ; X1 ; X2 ; _•_ ; _≈_ ; by-assoc-and ; module Eq ; refl ; sym ; trans ; under ; ε)
+open K
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B000 using (module KB0010 ; module KB0011 ; module KB0012 ; module KB0014 ; module KB0026 ; module KB0028 ; module KB0029 ; module KB0035 ; module KB0036 ; module KB0046 ; module KB0118 ; module KB0120 ; module KB0153 ; module KB0164 ; module KB0186 ; module KB0215 ; module KB0338)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B001 using (module KB0020 ; module KB0022 ; module KB0025 ; module KB0137 ; module KB0330)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B002 using (module KB0004 ; module KB0045 ; module KB0091 ; module KB0150 ; module KB0161 ; module KB0435)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B003 using (module KB0021 ; module KB0044 ; module KB0047 ; module KB0315)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B004 using (module KB2682 ; module KB2897)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B006 using (module KB0024 ; module KB0034 ; module KB0076 ; module KB0093 ; module KB0104 ; module KB0423 ; module KB0439 ; module KB0566)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B007 using (module KB0294)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B008 using (module KB0481 ; module KB3219)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B009 using (module KB5146)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B011 using (module KB0163 ; module KB0355 ; module KB0357 ; module KB1658 ; module KB1661 ; module KB2829 ; module KB3094 ; module KB3579)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B012 using (module KB0094 ; module KB0105 ; module KB0252 ; module KB0259 ; module KB0288 ; module KB0429 ; module KB0487 ; module KB0503 ; module KB0512 ; module KB0916 ; module KB0965 ; module KB1050 ; module KB1097 ; module KB1107 ; module KB1605)
+open import Examples.Groups.CCX+H-3qubit-Tietze.PermProofs.B013 using (module KB2062 ; module KB2850 ; module KB3121 ; module KB4008 ; module KB4158 ; module KB5023 ; module KB5463)
+
+module decodeSWAP02 where
+
+  p0 : SWAP02 ≈ SWAP02
+  p0 = refl
+
+  p1 : X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX12 • CCX01 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p1 = by-assoc-and (under (ε) (CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0481.proved) Eq.refl Eq.refl
+
+  p2 : X2 • CX12 • CCX01 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX12 • CCX01 • CX10 • CCX02 • CX10 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p2 = by-assoc-and (under (X2 • CX12 • CCX01) (X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0215.proved) Eq.refl Eq.refl
+
+  p3 : X2 • CX12 • CCX01 • CX10 • CCX02 • CX10 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CCX01 • CCX02 • CX10 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p3 = by-assoc-and (under (X2) (CCX02 • CX10 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0118.proved) Eq.refl Eq.refl
+
+  p4 : X2 • CX10 • CCX01 • CCX02 • CX10 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CCX01 • CCX02 • X0 • CX10 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p4 = by-assoc-and (under (X2 • CX10 • CCX01 • CCX02) (CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0047.proved) Eq.refl Eq.refl
+
+  p5 : X2 • CX10 • CCX01 • CCX02 • X0 • CX10 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CX12 • CCX02 • X0 • CX10 • CX12 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p5 = by-assoc-and (under (X2 • CX10) (X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB3094.proved) Eq.refl Eq.refl
+
+  p6 : X2 • CX10 • CX12 • CCX02 • X0 • CX10 • CX12 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CX12 • CCX02 • X0 • CX10 • X2 • CX12 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p6 = by-assoc-and (under (X2 • CX10 • CX12 • CCX02 • X0 • CX10) (X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0036.proved) Eq.refl Eq.refl
+
+  p7 : X2 • CX10 • CX12 • CCX02 • X0 • CX10 • X2 • CX12 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CX12 • CCX02 • X0 • X2 • CX10 • CX12 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p7 = by-assoc-and (under (X2 • CX10 • CX12 • CCX02 • X0) (CX12 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0021.proved) Eq.refl Eq.refl
+
+  p8 : X2 • CX10 • CX12 • CCX02 • X0 • X2 • CX10 • CX12 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX10 • CX12 • X1 • CCX02 • CX10 • CX12 • X1 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p8 = by-assoc-and (under (X2 • CX10 • CX12) (X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB3579.proved) Eq.refl Eq.refl
+
+  p9 : X2 • CX10 • CX12 • X1 • CCX02 • CX10 • CX12 • X1 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • X1 • CX12 • CCX02 • CX10 • CX12 • X1 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p9 = by-assoc-and (under (ε) (CCX02 • CX10 • CX12 • X1 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0357.proved) Eq.refl Eq.refl
+
+  p10 : CX10 • X1 • CX12 • CCX02 • CX10 • CX12 • X1 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • X1 • CX12 • CCX02 • CX10 • CX12 • X0 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p10 = by-assoc-and (under (CX10 • X1 • CX12 • CCX02 • CX10 • CX12) (X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0044.proved) Eq.refl Eq.refl
+
+  p11 : CX10 • X1 • CX12 • CCX02 • CX10 • CX12 • X0 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • X1 • CX12 • CCX02 • CX10 • X0 • CX12 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p11 = by-assoc-and (under (CX10 • X1 • CX12 • CCX02 • CX10) (X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0045.proved) Eq.refl Eq.refl
+
+  p12 : CX10 • X1 • CX12 • CCX02 • CX10 • X0 • CX12 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • X1 • CX12 • CCX02 • X0 • CX10 • CX12 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p12 = by-assoc-and (under (CX10 • X1 • CX12 • CCX02) (CX12 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0047.proved) Eq.refl Eq.refl
+
+  p13 : CX10 • X1 • CX12 • CCX02 • X0 • CX10 • CX12 • X1 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • X1 • CX12 • CCX02 • CX12 • X1 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p13 = by-assoc-and (under (CX10 • X1 • CX12 • CCX02) (X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0355.proved) Eq.refl Eq.refl
+
+  p14 : CX10 • X1 • CX12 • CCX02 • CX12 • X1 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CX12 • CX01 • CCX02 • CX12 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p14 = by-assoc-and (under (CX10) (CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB2829.proved) Eq.refl Eq.refl
+
+  p15 : CX10 • CX12 • CX01 • CCX02 • CX12 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX02 • CX10 • CCX02 • CX02 • CX12 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p15 = by-assoc-and (under (ε) (CX12 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1661.proved) Eq.refl Eq.refl
+
+  p16 : CX02 • CX10 • CCX02 • CX02 • CX12 • CX10 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX02 • CX10 • CCX02 • CX02 • CX10 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p16 = by-assoc-and (under (CX02 • CX10 • CCX02 • CX02) (X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0026.proved) Eq.refl Eq.refl
+
+  p17 : CX02 • CX10 • CCX02 • CX02 • CX10 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX02 • CX01 • CCX12 • CX12 • CX01 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p17 = by-assoc-and (under (CX02) (CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1658.proved) Eq.refl Eq.refl
+
+  p18 : CX02 • CX01 • CCX12 • CX12 • CX01 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX12 • CX01 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p18 = by-assoc-and (under (ε) (CCX12 • CX12 • CX01 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0025.proved) Eq.refl Eq.refl
+
+  p19 : CX01 • CX02 • CCX12 • CX12 • CX01 • CX12 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX01 • CX02 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p19 = by-assoc-and (under (CX01 • CX02 • CCX12) (X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0163.proved) Eq.refl Eq.refl
+
+  p20 : CX01 • CX02 • CCX12 • CX01 • CX02 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX01 • CX02 • CX12 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p20 = by-assoc-and (under (CX01 • CX02 • CCX12 • CX01 • CX02) (X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0153.proved) Eq.refl Eq.refl
+
+  p21 : CX01 • CX02 • CCX12 • CX01 • CX02 • CX12 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX12 • CX01 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p21 = by-assoc-and (under (CX01 • CX02 • CCX12) (CCX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0164.proved) Eq.refl Eq.refl
+
+  p22 : CX01 • CX02 • CCX12 • CX12 • CX01 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX10 • CCX01 • CCX12 • CX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p22 = by-assoc-and (under (CX01) (X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB2682.proved) Eq.refl Eq.refl
+
+  p23 : CX01 • CX10 • CCX01 • CCX12 • CX01 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX10 • CX02 • CCX12 • CX01 • X0 • CX12 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p23 = by-assoc-and (under (CX01 • CX10) (CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB4158.proved) Eq.refl Eq.refl
+
+  p24 : CX01 • CX10 • CX02 • CCX12 • CX01 • X0 • CX12 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX12 • CX01 • X0 • CX12 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p24 = by-assoc-and (under (CX01) (CX01 • X0 • CX12 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0315.proved) Eq.refl Eq.refl
+
+  p25 : CX01 • CX02 • CCX12 • CX12 • CX01 • X0 • CX12 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CX01 • CX02 • X0 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p25 = by-assoc-and (under (CX01 • CX02 • CCX12) (CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0503.proved) Eq.refl Eq.refl
+
+  p26 : CX01 • CX02 • CCX12 • CX01 • CX02 • X0 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • X0 • X2 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p26 = by-assoc-and (under (CX01 • CX02 • CCX12) (X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB5463.proved) Eq.refl Eq.refl
+
+  p27 : CX01 • CX02 • CCX12 • X0 • X2 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • X0 • CCX12 • X2 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p27 = by-assoc-and (under (CX01 • CX02) (X2 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0046.proved) Eq.refl Eq.refl
+
+  p28 : CX01 • CX02 • X0 • CCX12 • X2 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p28 = by-assoc-and (under (CX01) (CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0916.proved) Eq.refl Eq.refl
+
+  p29 : CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X1 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X0 • X1 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p29 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01) (X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0044.proved) Eq.refl Eq.refl
+
+  p30 : CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X0 • X1 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X0 • X0 • X1 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p30 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X0) (CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0044.proved) Eq.refl Eq.refl
+
+  p31 : CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X0 • X0 • X1 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X1 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p31 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01) (X1 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0012.proved) Eq.refl Eq.refl
+
+  p32 : CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • CCX01 • X1 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • X1 • CX02 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p32 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12 • CCX02) (X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0186.proved) Eq.refl Eq.refl
+
+  p33 : CX01 • X0 • CX02 • CX10 • CCX12 • CCX02 • X1 • CX02 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • X1 • CCX02 • CX02 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p33 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12) (CX02 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0028.proved) Eq.refl Eq.refl
+
+  p34 : CX01 • X0 • CX02 • CX10 • CCX12 • X1 • CCX02 • CX02 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • CCX12 • X0 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p34 = by-assoc-and (under (CX01 • X0 • CX02 • CX10 • CCX12) (CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB4008.proved) Eq.refl Eq.refl
+
+  p35 : CX01 • X0 • CX02 • CX10 • CCX12 • X0 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • CX10 • X0 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p35 = by-assoc-and (under (CX01 • X0 • CX02 • CX10) (CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0046.proved) Eq.refl Eq.refl
+
+  p36 : CX01 • X0 • CX02 • CX10 • X0 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X0 • CX02 • X0 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p36 = by-assoc-and (under (CX01 • X0 • CX02) (CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0047.proved) Eq.refl Eq.refl
+
+  p37 : CX01 • X0 • CX02 • X0 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • X2 • CX02 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p37 = by-assoc-and (under (CX01) (CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0161.proved) Eq.refl Eq.refl
+
+  p38 : CX01 • X2 • CX02 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX01 • CX02 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p38 = by-assoc-and (under (ε) (CX02 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0022.proved) Eq.refl Eq.refl
+
+  p39 : X2 • CX01 • CX02 • CX10 • CCX12 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • X2 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p39 = by-assoc-and (under (ε) (CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB2062.proved) Eq.refl Eq.refl
+
+  p40 : CX01 • CX02 • CCX12 • X2 • CCX01 • CCX02 • X2 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX02 • CCX12 • CCX01 • CX01 • CCX02 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p40 = by-assoc-and (under (CX01 • CX02 • CCX12) (CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0487.proved) Eq.refl Eq.refl
+
+  p41 : CX01 • CX02 • CCX12 • CCX01 • CX01 • CCX02 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • CCX02 • CX02 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p41 = by-assoc-and (under (CX01) (CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB2897.proved) Eq.refl Eq.refl
+
+  p42 : CX01 • CCX01 • CCX12 • CCX02 • CX02 • CX21 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • CX21 • CX02 • CCX02 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p42 = by-assoc-and (under (CX01 • CCX01 • CCX12) (CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0429.proved) Eq.refl Eq.refl
+
+  p43 : CX01 • CCX01 • CCX12 • CX21 • CX02 • CCX02 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • CX21 • CX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p43 = by-assoc-and (under (CX01 • CCX01 • CCX12 • CX21 • CX02) (CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0010.proved) Eq.refl Eq.refl
+
+  p44 : CX01 • CCX01 • CCX12 • CX21 • CX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • CX21 • X1 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p44 = by-assoc-and (under (CX01 • CCX01 • CCX12 • CX21) (CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0120.proved) Eq.refl Eq.refl
+
+  p45 : CX01 • CCX01 • CCX12 • CX21 • X1 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • X1 • CX21 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p45 = by-assoc-and (under (CX01 • CCX01 • CCX12) (CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0034.proved) Eq.refl Eq.refl
+
+  p46 : CX01 • CCX01 • CCX12 • X1 • CX21 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • X1 • CX21 • CCX12 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p46 = by-assoc-and (under (CX01 • CCX01) (CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0288.proved) Eq.refl Eq.refl
+
+  p47 : CX01 • CCX01 • X1 • CX21 • CCX12 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X1 • CCX01 • CX01 • CX21 • CCX12 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p47 = by-assoc-and (under (ε) (CX21 • CCX12 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0435.proved) Eq.refl Eq.refl
+
+  p48 : X1 • CCX01 • CX01 • CX21 • CCX12 • CCX01 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X1 • CCX01 • CX01 • CX21 • CCX12 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p48 = by-assoc-and (under (X1 • CCX01 • CX01 • CX21 • CCX12) (X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0011.proved) Eq.refl Eq.refl
+
+  p49 : X1 • CCX01 • CX01 • CX21 • CCX12 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X1 • CCX01 • CX01 • X1 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p49 = by-assoc-and (under (X1 • CCX01 • CX01) (X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0439.proved) Eq.refl Eq.refl
+
+  p50 : X1 • CCX01 • CX01 • X1 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X1 • CCX01 • X1 • CX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p50 = by-assoc-and (under (X1 • CCX01) (CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0035.proved) Eq.refl Eq.refl
+
+  p51 : X1 • CCX01 • X1 • CX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX02 • CCX01 • CX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p51 = by-assoc-and (under (ε) (CX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0150.proved) Eq.refl Eq.refl
+
+  p52 : CX02 • CCX01 • CX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p52 = by-assoc-and (under (ε) (CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0137.proved) Eq.refl Eq.refl
+
+  p53 : CX01 • CCX01 • CCX12 • CX21 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CCX12 • X0 • CX21 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p53 = by-assoc-and (under (CX01 • CCX01 • CCX12) (X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0020.proved) Eq.refl Eq.refl
+
+  p54 : CX01 • CCX01 • CCX12 • X0 • CX21 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • X0 • CCX12 • CX21 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p54 = by-assoc-and (under (CX01 • CCX01) (CX21 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0046.proved) Eq.refl Eq.refl
+
+  p55 : CX01 • CCX01 • X0 • CCX12 • CX21 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • X0 • CX21 • CCX01 • CCX12 • X2 • CX20 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p55 = by-assoc-and (under (CX01 • CCX01 • X0) (CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB5146.proved) Eq.refl Eq.refl
+
+  p56 : CX01 • CCX01 • X0 • CX21 • CCX01 • CCX12 • X2 • CX20 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • X0 • CX21 • CCX01 • X2 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p56 = by-assoc-and (under (CX01 • CCX01 • X0 • CX21 • CCX01) (CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0566.proved) Eq.refl Eq.refl
+
+  p57 : CX01 • CCX01 • X0 • CX21 • CCX01 • X2 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • X0 • CX21 • X2 • CCX01 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p57 = by-assoc-and (under (CX01 • CCX01 • X0 • CX21) (CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0029.proved) Eq.refl Eq.refl
+
+  p58 : CX01 • CCX01 • X0 • CX21 • X2 • CCX01 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CCX01 • X0 • CX21 • CX02 • CCX01 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p58 = by-assoc-and (under (ε) (CCX01 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1605.proved) Eq.refl Eq.refl
+
+  p59 : CCX01 • X0 • CX21 • CX02 • CCX01 • CX10 • CX20 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CCX01 • X0 • CX21 • CX02 • CX20 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p59 = by-assoc-and (under (CCX01 • X0 • CX21 • CX02) (X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB3219.proved) Eq.refl Eq.refl
+
+  p60 : CCX01 • X0 • CX21 • CX02 • CX20 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CCX01 • X0 • CX02 • CX20 • CX01 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p60 = by-assoc-and (under (CCX01 • X0) (CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0259.proved) Eq.refl Eq.refl
+
+  p61 : CCX01 • X0 • CX02 • CX20 • CX01 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX02 • CCX01 • CX20 • X2 • CX01 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p61 = by-assoc-and (under (ε) (CX01 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1097.proved) Eq.refl Eq.refl
+
+  p62 : CX02 • CCX01 • CX20 • X2 • CX01 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CX20 • CX21 • X2 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p62 = by-assoc-and (under (ε) (CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB3121.proved) Eq.refl Eq.refl
+
+  p63 : CX01 • CCX01 • CX20 • CX21 • X2 • CX12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX01 • CX20 • CX12 • X1 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p63 = by-assoc-and (under (CX01 • CCX01 • CX20) (CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0252.proved) Eq.refl Eq.refl
+
+  p64 : CX01 • CCX01 • CX20 • CX12 • X1 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX10 • CCX01 • CX20 • X1 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p64 = by-assoc-and (under (CX01) (X1 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0294.proved) Eq.refl Eq.refl
+
+  p65 : CX01 • CX10 • CCX01 • CX20 • X1 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CX10 • CCX01 • X1 • CX20 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p65 = by-assoc-and (under (CX01 • CX10 • CCX01) (SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0024.proved) Eq.refl Eq.refl
+
+  p66 : CX01 • CX10 • CCX01 • X1 • CX20 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X0 • CCX01 • CX01 • CX10 • CX20 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p66 = by-assoc-and (under (ε) (CX20 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1050.proved) Eq.refl Eq.refl
+
+  p67 : X0 • CCX01 • CX01 • CX10 • CX20 • SWAP12 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X0 • CX10 • CCX01 • CX21 • SWAP02 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p67 = by-assoc-and (under (X0) (CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB2850.proved) Eq.refl Eq.refl
+
+  p68 : X0 • CX10 • CCX01 • CX21 • SWAP02 • CCX02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X0 • CX10 • CCX01 • CX21 • CCX02 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p68 = by-assoc-and (under (X0 • CX10 • CCX01 • CX21) (CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0076.proved) Eq.refl Eq.refl
+
+  p69 : X0 • CX10 • CCX01 • CX21 • CCX02 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X0 • CX10 • CX21 • CCX02 • CCX01 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p69 = by-assoc-and (under (X0 • CX10) (SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0330.proved) Eq.refl Eq.refl
+
+  p70 : X0 • CX10 • CX21 • CCX02 • CCX01 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CCX02 • X0 • CCX01 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p70 = by-assoc-and (under (ε) (CCX01 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0512.proved) Eq.refl Eq.refl
+
+  p71 : CX10 • CCX02 • X0 • CCX01 • SWAP02 • CCX12 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CCX02 • X0 • CCX01 • CCX01 • SWAP02 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p71 = by-assoc-and (under (CX10 • CCX02 • X0 • CCX01) (CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0105.proved) Eq.refl Eq.refl
+
+  p72 : CX10 • CCX02 • X0 • CCX01 • CCX01 • SWAP02 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CCX02 • X0 • SWAP02 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p72 = by-assoc-and (under (CX10 • CCX02 • X0) (SWAP02 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0011.proved) Eq.refl Eq.refl
+
+  p73 : CX10 • CCX02 • X0 • SWAP02 • CCX01 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CCX02 • X0 • CCX12 • SWAP02 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p73 = by-assoc-and (under (CX10 • CCX02 • X0) (X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0104.proved) Eq.refl Eq.refl
+
+  p74 : CX10 • CCX02 • X0 • CCX12 • SWAP02 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX10 • CCX02 • X0 • CCX12 • X2 • SWAP02 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p74 = by-assoc-and (under (CX10 • CCX02 • X0 • CCX12) (CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0094.proved) Eq.refl Eq.refl
+
+  p75 : CX10 • CCX02 • X0 • CCX12 • X2 • SWAP02 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CCX02 • CCX12 • X1 • SWAP01 • SWAP02 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p75 = by-assoc-and (under (ε) (SWAP02 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01) KB5023.proved) Eq.refl Eq.refl
+
+  p76 : X2 • CCX02 • CCX12 • X1 • SWAP01 • SWAP02 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CCX02 • CCX12 • X1 • SWAP01 • CCX12 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p76 = by-assoc-and (under (X2 • CCX02 • CCX12 • X1 • SWAP01) (X2 • X0 • CCX01 • CCX02 • CCX01) KB0104.proved) Eq.refl Eq.refl
+
+  p77 : X2 • CCX02 • CCX12 • X1 • SWAP01 • CCX12 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CCX02 • CCX12 • X1 • CCX02 • SWAP01 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p77 = by-assoc-and (under (X2 • CCX02 • CCX12 • X1) (SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0091.proved) Eq.refl Eq.refl
+
+  p78 : X2 • CCX02 • CCX12 • X1 • CCX02 • SWAP01 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX01 • CCX12 • X1 • CX01 • SWAP01 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p78 = by-assoc-and (under (X2) (SWAP01 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0965.proved) Eq.refl Eq.refl
+
+  p79 : X2 • CX01 • CCX12 • X1 • CX01 • SWAP01 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ X2 • CX01 • CX10 • CCX12 • CX01 • X0 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p79 = by-assoc-and (under (X2 • CX01) (SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01) KB1107.proved) Eq.refl Eq.refl
+
+  p80 : X2 • CX01 • CX10 • CCX12 • CX01 • X0 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • X2 • CX01 • X0 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01
+  p80 = by-assoc-and (under (ε) (CX01 • X0 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01) KB0423.proved) Eq.refl Eq.refl
+
+  p81 : CX01 • CCX12 • X2 • CX01 • X0 • SWAP02 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • X2 • CX01 • X0 • X0 • SWAP02 • X0 • CCX01 • CCX02 • CCX01
+  p81 = by-assoc-and (under (CX01 • CCX12 • X2 • CX01 • X0) (X0 • CCX01 • CCX02 • CCX01) KB0093.proved) Eq.refl Eq.refl
+
+  p82 : CX01 • CCX12 • X2 • CX01 • X0 • X0 • SWAP02 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • X2 • CX01 • SWAP02 • X0 • CCX01 • CCX02 • CCX01
+  p82 = by-assoc-and (under (CX01 • CCX12 • X2 • CX01) (SWAP02 • X0 • CCX01 • CCX02 • CCX01) KB0012.proved) Eq.refl Eq.refl
+
+  p83 : CX01 • CCX12 • X2 • CX01 • SWAP02 • X0 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • X2 • CX01 • X2 • SWAP02 • CCX01 • CCX02 • CCX01
+  p83 = by-assoc-and (under (CX01 • CCX12 • X2 • CX01) (CCX01 • CCX02 • CCX01) KB0094.proved) Eq.refl Eq.refl
+
+  p84 : CX01 • CCX12 • X2 • CX01 • X2 • SWAP02 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • X2 • X2 • CX01 • SWAP02 • CCX01 • CCX02 • CCX01
+  p84 = by-assoc-and (under (CX01 • CCX12 • X2) (SWAP02 • CCX01 • CCX02 • CCX01) KB0022.proved) Eq.refl Eq.refl
+
+  p85 : CX01 • CCX12 • X2 • X2 • CX01 • SWAP02 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • CX01 • SWAP02 • CCX01 • CCX02 • CCX01
+  p85 = by-assoc-and (under (CX01 • CCX12) (CX01 • SWAP02 • CCX01 • CCX02 • CCX01) KB0004.proved) Eq.refl Eq.refl
+
+  p86 : CX01 • CCX12 • CX01 • SWAP02 • CCX01 • CCX02 • CCX01 ≈ CX01 • CCX12 • CX01 • CCX12 • SWAP02 • CCX02 • CCX01
+  p86 = by-assoc-and (under (CX01 • CCX12 • CX01) (CCX02 • CCX01) KB0104.proved) Eq.refl Eq.refl
+
+  p87 : CX01 • CCX12 • CX01 • CCX12 • SWAP02 • CCX02 • CCX01 ≈ CCX12 • CCX02 • SWAP02 • CCX02 • CCX01
+  p87 = by-assoc-and (under (ε) (SWAP02 • CCX02 • CCX01) KB0338.proved) Eq.refl Eq.refl
+
+  p88 : CCX12 • CCX02 • SWAP02 • CCX02 • CCX01 ≈ CCX12 • CCX02 • CCX02 • SWAP02 • CCX01
+  p88 = by-assoc-and (under (CCX12 • CCX02) (CCX01) KB0076.proved) Eq.refl Eq.refl
+
+  p89 : CCX12 • CCX02 • CCX02 • SWAP02 • CCX01 ≈ CCX12 • SWAP02 • CCX01
+  p89 = by-assoc-and (under (CCX12) (SWAP02 • CCX01) KB0010.proved) Eq.refl Eq.refl
+
+  p90 : CCX12 • SWAP02 • CCX01 ≈ CCX12 • CCX12 • SWAP02
+  p90 = by-assoc-and (under (CCX12) (ε) KB0104.proved) Eq.refl Eq.refl
+
+  p91 : CCX12 • CCX12 • SWAP02 ≈ SWAP02
+  p91 = by-assoc-and (under (ε) (SWAP02) KB0014.proved) Eq.refl Eq.refl
+
+  p92 : X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01 ≈ SWAP02
+  p92 = trans p1 (trans p2 (trans p3 (trans p4 (trans p5 (trans p6 (trans p7 (trans p8 (trans p9 (trans p10 (trans p11 (trans p12 (trans p13 (trans p14 (trans p15 (trans p16 (trans p17 (trans p18 (trans p19 (trans p20 (trans p21 (trans p22 (trans p23 (trans p24 (trans p25 (trans p26 (trans p27 (trans p28 (trans p29 (trans p30 (trans p31 (trans p32 (trans p33 (trans p34 (trans p35 (trans p36 (trans p37 (trans p38 (trans p39 (trans p40 (trans p41 (trans p42 (trans p43 (trans p44 (trans p45 (trans p46 (trans p47 (trans p48 (trans p49 (trans p50 (trans p51 (trans p52 (trans p53 (trans p54 (trans p55 (trans p56 (trans p57 (trans p58 (trans p59 (trans p60 (trans p61 (trans p62 (trans p63 (trans p64 (trans p65 (trans p66 (trans p67 (trans p68 (trans p69 (trans p70 (trans p71 (trans p72 (trans p73 (trans p74 (trans p75 (trans p76 (trans p77 (trans p78 (trans p79 (trans p80 (trans p81 (trans p82 (trans p83 (trans p84 (trans p85 (trans p86 (trans p87 (trans p88 (trans p89 (trans p90 (trans p91 (refl)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+  proved : SWAP02 ≈ X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • X0 • CCX01 • X0 • X0 • CCX01 • CCX02 • CCX01 • X0 • X0 • CCX01 • X0 • CCX01 • CCX02 • CCX01 • X1 • CCX01 • X1 • X0 • X2 • CCX01 • X0 • CCX12 • CCX02 • CCX12 • X0 • CCX01 • X2 • X0 • CCX01 • CCX02 • CCX01
+  proved = trans p0 (sym p92)

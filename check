@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Check one EquaCert result at a time. Run ./check list for target names."""
+
+import argparse
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+STDLIB = ROOT / "_build" / "stdlib-2.4"
+EUC = ROOT / "EucDomain" / "EucDomain.agda-lib"
+
+# Table 1, in source order. The last row has six separate Agda statements.
+# Each value gives the Agda directory and the corresponding Lean module.
+ROWS = {
+    "greylyn": ("Clifford+T-2qubit-TwoLevel", "Greylyn"),
+    "unitary": ("Clifford+CS-TwoLevel", "BianSelingerUn"),
+    "orthogonal": ("CCX+HH-TwoLevel", "LiRossSelinger"),
+    "hadamard-pi": ("Real-Clifford+CH-TwoLevel", "HadamardPi"),
+    "clement": ("Real-Clifford+CH-TwoLevel-Clement/Thesis", "Clement2019"),
+    "clifford": ("Qubit-Clifford", "SelingerClifford"),
+    "qudit": ("Clifford+MinusOne/Qupit", "QuditClifford"),
+    "real": ("Real-Clifford", "RealStabilizer"),
+    "dihedral": ("CNOT+Dihedral", "CNOTDihedral"),
+    "affine": ("Qupit-Phase-Affine", "PhaseAffine"),
+    "clifford-t": ("Clifford+T-2qubit", "CliffordT2"),
+    "clifford-cs": ("Clifford+CS-3qubit", "CliffordCS3"),
+    "real-ch": ("Real-Clifford+CH", "RealCliffordCH"),
+    "toffoli-h": ("CCX+H-3qubit-Tietze", "ToffoliHadamard"),
+    "qutrit": ("Qutrit-Clifford", "QutritClifford"),
+}
+FRAGMENTS = ("Clifford", "Real-Clifford", "Qutrit-Clifford", "Clifford+T",
+             "Clifford+CS", "CNOT-Dihedral")
+
+AGDA = {key: [f"Agda/Examples/Groups/{group}/MainTheorem.agda"]
+        for key, (group, _) in ROWS.items()}
+AGDA["minimality"] = [f"Agda/Examples/Independence/{name}/MainTheorem.agda"
+                      for name in FRAGMENTS]
+AGDA["toffoli-rs"] = ["Agda/Examples/Groups/CCX+H-3qubit-RS/MainTheorem.agda"]
+# Release memory between developments before loading the final index.
+AGDA["table1"] = [p for paths in AGDA.values() for p in paths] + ["Agda/MainTheorems.agda"]
+AGDA["reversible"] = ["Agda/Examples/Groups/Alt16-RevCir/MainTheorem.agda"]
+AGDA["demo"] = ["Agda/Examples/FirstRewrite.agda"]
+AGDA["bitflip"] = ["Agda/Examples/BitFlip.agda"]
+AGDA["template"] = ["Templates/Starter.agda"]
+AGDA["solution"] = ["Templates/Solution.agda"]
+TUTORIALS = {"demo", "bitflip", "template", "solution"}
+
+LEAN = {key: f"QCert/{name}/Theorem.lean" for key, (_, name) in ROWS.items()}
+LEAN.update({
+    "minimality": "QCert/Minimality/Theorems.lean",
+    "toffoli-rs": "QCert/ToffoliHadamardRS/Theorem.lean",
+    "table1": "QCert/Table1.lean",
+    "reversible": "QCert/Alt16RevCir/MainTheorem.lean",
+    "audit": "QCert/Audit.lean",
+})
+
+
+def run(*args, cwd=ROOT):
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def stdlib(demo=False):
+    if "AGDA_STDLIB" in os.environ:
+        path = Path(os.environ["AGDA_STDLIB"]).expanduser().resolve()
+    elif demo and not STDLIB.exists():
+        # Some distributions (including Homebrew) bundle the standard library.
+        prim = subprocess.check_output(["agda", "--print-agda-dir"], text=True)
+        path = Path(prim.strip()).parent / "stdlib"
+    else:
+        path = STDLIB
+    lib = path / "standard-library.agda-lib"
+    if not lib.is_file() or not (path / "src/Data/Nat.agda").is_file():
+        sys.exit("Standard library missing. Run ./check setup or point AGDA_STDLIB "
+                 "at the directory containing standard-library.agda-lib.")
+    names = [s.split(":", 1)[1].strip() for s in lib.read_text().splitlines()
+             if s.startswith("name:")]
+    allowed = ["standard-library-2.4"]
+    if demo:
+        allowed.append("standard-library-2.3")
+    if len(names) != 1 or names[0] not in allowed:
+        sys.exit(f"Expected standard-library 2.4 at {path}. Check AGDA_STDLIB or run ./check setup.")
+    return lib
+
+
+def setup():
+    if "AGDA_STDLIB" not in os.environ and not STDLIB.exists():
+        STDLIB.parent.mkdir(exist_ok=True)
+        run("git", "clone", "--depth", "1", "--branch", "v2.4",
+            "https://github.com/agda/agda-stdlib.git", STDLIB)
+    stdlib()
+    if not EUC.is_file():
+        run("git", "submodule", "update", "--init", "--", "EucDomain")
+    if not EUC.is_file():
+        sys.exit("Missing EucDomain. Use a Git checkout with the submodule initialized.")
+    if (ROOT / ".git").exists():
+        state = subprocess.check_output(
+            ["git", "submodule", "status", "--", "EucDomain"], cwd=ROOT, text=True)
+        if not state.startswith(" "):
+            sys.exit("EucDomain differs from the pinned commit. Check local changes "
+                     "before running git submodule update --init -- EucDomain.")
+    print("Agda libraries ready. Try ./check demo or ./check template")
+    if not shutil.which("agda"):
+        sys.exit("Install Agda 2.8.0 and make sure agda is on PATH.")
+
+
+def new_theory(name):
+    """Make an editable module without changing the original template."""
+    if not name or not re.fullmatch(r"[A-Z][A-Za-z0-9]*", name):
+        sys.exit("Use a module name beginning with a capital letter, e.g. ./check new MyTheory")
+    dest = ROOT / (name + ".agda")
+    if (ROOT / "Agda" / dest.name).exists() or (ROOT / name).is_dir() or (ROOT / "Agda" / name).is_dir():
+        sys.exit(f"{name} already names a project module or directory. Pick a different name.")
+    starter = (ROOT / AGDA["template"][0]).read_text(encoding="utf-8")
+    if starter.count("module Templates.Starter where") != 1:
+        sys.exit("Template module declaration missing. Restore Templates/Starter.agda.")
+    try:
+        with dest.open("x", encoding="utf-8") as output:
+            output.write(starter.replace("module Templates.Starter where", f"module {name} where"))
+    except FileExistsError:
+        sys.exit(f"{dest.name} already exists. Your file was left unchanged.")
+    print(f"Created {dest.name}. Run ./check {dest.name} and follow docs/BUILD_YOUR_OWN.md.")
+
+
+def check_agda(target):
+    if not shutil.which("agda"):
+        sys.exit("Agda is missing from PATH. Install Agda 2.8.0 first.")
+    if target in TUTORIALS or target.endswith(".agda"):
+        path = ROOT / AGDA[target][0] if target in TUTORIALS else Path(target).resolve()
+        if ROOT not in path.resolve().parents or not path.is_file():
+            sys.exit("Choose an existing .agda file inside this checkout.")
+        # Expose only this checkout and explicit libraries. --safe rules out
+        # postulates, proof holes and disabled termination checking.
+        args = ["agda", "--safe", "--no-libraries", "-i", ".", "-i", "Agda",
+                "-i", stdlib(demo=True).parent / "src", "-WnoUnsupportedIndexedMatch"]
+        if EUC.is_file():
+            args.extend(["-i", EUC.parent])
+        run(*args, path)
+        return
+    lib = stdlib()
+    if not EUC.is_file():
+        sys.exit("Missing EucDomain. Run ./check setup from the Git checkout.")
+    with tempfile.TemporaryDirectory() as tmp:
+        registry = Path(tmp) / "libraries"
+        registry.write_text(f"{lib}\n{EUC}\n", encoding="utf-8")
+        paths = AGDA[target]
+        for i, path in enumerate(paths, 1):
+            print(f"[{i}/{len(paths)}] {path}", flush=True)
+            run("agda", "--no-default-libraries", f"--library-file={registry}",
+                "+RTS", "-M12G", "-RTS", path)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Try ./check new MyTheory followed by ./check MyTheory.agda")
+    parser.add_argument("target", nargs="?", default="list", help="setup, demo, new, list, a proof or an Agda file")
+    parser.add_argument("name", nargs="?", help="module name for the new command")
+    parser.add_argument("--lean", action="store_true", help="use Lean instead of Agda")
+    args = parser.parse_args()
+    if args.target == "new" and not args.lean:
+        return new_theory(args.name)
+    if args.name:
+        parser.error("Only ./check new takes a second argument.")
+    targets = LEAN if args.lean else AGDA
+    if args.target == "list":
+        for key, value in targets.items():
+            path = value if args.lean else value[-1]
+            if key == "minimality" and not args.lean:
+                path = "Agda/Examples/Independence/ (six fragments)"
+            print(f"{key:14} {'Lean/' if args.lean else ''}{path}")
+        return
+    if args.target == "setup" and not args.lean:
+        return setup()
+    if args.target not in targets and (args.lean or not args.target.endswith(".agda")):
+        parser.error("Choose a target from ./check " + ("--lean " if args.lean else "") + "list")
+    if args.lean:
+        if not shutil.which("lake") and not (Path.home() / ".elan/bin/lake").is_file():
+            sys.exit("Lake is missing. See Lean/README.md to install elan and fetch Mathlib.")
+        run("./check.sh", LEAN[args.target], cwd=ROOT / "Lean")
+    else:
+        check_agda(args.target)
+    print(f"Checked {args.target} with {'Lean' if args.lean else 'Agda'}.")
+    if args.target == "audit":
+        print("Review the printed axiom lists for sorryAx. Build success alone is insufficient.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        sys.exit(error.returncode)
+    except OSError as error:
+        sys.exit(str(error))

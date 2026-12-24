@@ -1,0 +1,68 @@
+{
+  "folders": [{ "name": "EquaCert", "path": "." }],
+  "settings": {
+    "files.exclude": {
+      "**/_build": true,
+      "**/*.agdai": true,
+      "**/.lake": true,
+      "**/__pycache__": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "EquaCert: Set up Agda libraries",
+        "type": "process",
+        "command": "python3",
+        "args": ["${workspaceFolder}/check", "setup"],
+        "problemMatcher": []
+      },
+      {
+        "label": "EquaCert: Create an editable theory",
+        "type": "process",
+        "command": "python3",
+        "args": ["${workspaceFolder}/check", "new", "${input:theory}"],
+        "problemMatcher": []
+      },
+      {
+        "label": "EquaCert: Check current Agda file",
+        "type": "process",
+        "command": "python3",
+        "args": ["${workspaceFolder}/check", "${file}"],
+        "problemMatcher": []
+      },
+      {
+        "label": "EquaCert: Check a proof",
+        "type": "process",
+        "command": "python3",
+        "args": ["${workspaceFolder}/check", "${input:proof}"],
+        "problemMatcher": []
+      }
+    ],
+    "inputs": [
+      {
+        "id": "proof",
+        "type": "pickString",
+        "description": "Choose an Agda proof",
+        "default": "demo",
+        "options": [
+          { "value": "demo", "label": "Cancel a pair of Hadamards" },
+          { "value": "template", "label": "Start with the S gate" },
+          { "value": "solution", "label": "Check the S and Z solution" },
+          { "value": "bitflip", "label": "Prove completeness for X" },
+          { "value": "clifford", "label": "Qubit Clifford" },
+          { "value": "qudit", "label": "Odd-prime qudit Clifford" },
+          { "value": "reversible", "label": "Four-bit reversible circuits" },
+          { "value": "table1", "label": "All of Table 1 (large build)" }
+        ]
+      },
+      {
+        "id": "theory",
+        "type": "promptString",
+        "description": "New Agda module name (without the file extension)",
+        "default": "MyTheory"
+      }
+    ]
+  }
+}

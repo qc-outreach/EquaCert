@@ -1,0 +1,7 @@
+_build/
+*.agdai
+MAlonzo/
+.lake/
+__pycache__/
+.DS_Store
+*~
