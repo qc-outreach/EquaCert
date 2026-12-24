@@ -11,7 +11,7 @@ work in your terminal. The [runner](../check) requires Python 3.8 or later
 and uses only the Python standard library.
 
 ```sh
-git clone https://github.com/SarahMMMLi/EquaCert.git
+git clone https://github.com/qc-outreach/EquaCert.git
 cd EquaCert
 ./check setup
 ./check template

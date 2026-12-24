@@ -20,7 +20,7 @@ Use Git, Python 3.8+ and [Agda 2.8.0](https://github.com/agda/agda/releases/tag/
 on macOS, Linux or WSL. For Lean alone, follow the [Lean guide](Lean/README.md).
 
 ```sh
-git clone https://github.com/SarahMMMLi/EquaCert.git
+git clone https://github.com/qc-outreach/EquaCert.git
 cd EquaCert
 ./check setup
 ./check demo
