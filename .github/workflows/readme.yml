@@ -1,0 +1,157 @@
+name: Reproduce the EquaCert README
+on:
+  push:
+    branches: [test/readme]
+permissions: {}
+env:
+  REVISION: 3e47983c4cf53e3f85b8d48f6071206b7d050ea1
+defaults:
+  run:
+    shell: bash
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - name: Clone the public repository and install elan
+        run: |
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib cache
+        working-directory: EquaCert/Lean
+        id: cache
+        run: |
+          df -h .
+          lake exe cache get
+          lean --version
+          lake --version
+          df -h .
+      - name: Build the introductory module and check the Clifford statement
+        working-directory: EquaCert/Lean
+        run: |
+          lake build QCert.Circuit.Basic
+          lake build QCert.SelingerClifford.Theorem
+          lake env lean --stdin <<'LEAN'
+          import QCert.SelingerClifford.Theorem
+          #check QCert.SelingerClifford.presentation
+          #print axioms QCert.SelingerClifford.presentation
+          LEAN
+      - name: Check Section 6 and its axioms separately
+        if: "!cancelled() && steps.cache.outcome == 'success'"
+        working-directory: EquaCert/Lean
+        run: |
+          lake build QCert.Alt16RevCir.MainTheorem
+          lake env lean --stdin <<'LEAN' | tee "$RUNNER_TEMP/section6.txt"
+          import QCert.Alt16RevCir.MainTheorem
+          #print axioms QCert.Alt16RevCir.MainTheorem.completeR
+          LEAN
+          grep -F 'QCert.Alt16RevCir.MainTheorem.completeR' "$RUNNER_TEMP/section6.txt"
+          if grep -Fq 'sorryAx' "$RUNNER_TEMP/section6.txt"; then exit 1; fi
+      - name: Recheck all sixteen rows of Table 1
+        id: table
+        if: "!cancelled() && steps.cache.outcome == 'success'"
+        working-directory: EquaCert/Lean
+        run: lake build QCert.Table1
+      - name: Audit every listed declaration
+        if: "!cancelled() && steps.table.outcome == 'success'"
+        working-directory: EquaCert/Lean
+        run: |
+          lake build QCert.Audit
+          lake env lean QCert/Audit.lean | tee "$RUNNER_TEMP/table1.txt"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          reports = (Path(os.environ["RUNNER_TEMP"]) / "table1.txt").read_text()
+          section = (Path(os.environ["RUNNER_TEMP"]) / "section6.txt").read_text()
+          names = re.findall(r"^#print axioms (\S+)", Path("QCert/Audit.lean").read_text(), re.M)
+          for name in names:
+              if "'" + name + "'" not in reports:
+                  raise SystemExit(f"Missing axiom report for {name}")
+          for txt, n in [(reports, len(names)), (section, 1)]:
+              groups = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", txt)
+              free = txt.count("does not depend on any axioms")
+              if len(groups) + free != n:
+                  raise SystemExit(f"Expected {n} reports, found {len(groups) + free}")
+              used = {ax.strip() for group in groups for ax in group.split(",") if ax.strip()}
+              print(f"{n} declarations, axioms used: {sorted(used)}")
+              extra = used - {"propext", "Classical.choice", "Quot.sound"}
+              if extra:
+                  raise SystemExit(f"Unexpected axioms: {extra}")
+          PY
+      - name: Check the alternative proof and the entire library
+        if: "!cancelled() && steps.cache.outcome == 'success'"
+        working-directory: EquaCert/Lean
+        run: |
+          lake build QCert.ToffoliHadamardRS.Theorem
+          lake build
+          ./check.sh QCert/Audit.lean
+      - name: Repeat the repository-level commands
+        if: "!cancelled() && steps.table.outcome == 'success'"
+        working-directory: EquaCert
+        run: |
+          ./check --lean list
+          ./check --lean clifford
+          ./check --lean qudit
+          ./check --lean minimality
+          ./check --lean table1
+          ./check --lean reversible
+          git diff --exit-code
+  agda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: Install Agda 2.8.0 and clone the public repository
+        run: |
+          curl -fsSL --retry 3 https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz -o agda.tar.xz
+          echo '824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf  agda.tar.xz' | sha256sum -c -
+          tar -xJf agda.tar.xz -C "$RUNNER_TEMP" agda
+          "$RUNNER_TEMP/agda" --setup
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          git clone https://github.com/SarahMMMLi/EquaCert.git
+          cd EquaCert
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+      - name: Get both dependencies from scratch
+        working-directory: EquaCert
+        id: setup
+        run: |
+          python3 --version
+          agda --version
+          ./check setup
+          git submodule status
+      - name: Try the demo, create a theory and check the tutorial
+        working-directory: EquaCert
+        run: |
+          ./check demo
+          ./check new MyTheory
+          ./check MyTheory.agda
+          ./check template
+          ./check solution
+          ./check bitflip
+          ./check list
+          python3 -m unittest discover -s tests -v
+      - name: Check the qubit Clifford example
+        working-directory: EquaCert
+        run: ./check clifford
+      - name: Check Section 6
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        working-directory: EquaCert
+        run: ./check reversible
+      - name: Recheck all sixteen rows of Table 1
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        working-directory: EquaCert
+        run: ./check table1
+      - name: Check individual targets and the second four-bit proof
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        working-directory: EquaCert
+        run: |
+          ./check qudit
+          ./check minimality
+          ./check Agda/Examples/Groups/XCXCCX-4bit/MainTheorem.agda
+          git diff --exit-code
