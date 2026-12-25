@@ -1,5 +1,5 @@
 import QCert.Examples.ScalarPhase
-import QCert.Delorme.Sectors
+import QCert.Delorme.Placement
 
 /-! Audit both the closed theorem and the concrete analytic witness. -/
 
@@ -58,6 +58,13 @@ example : ∀ (n : ℕ) (u v : TargetWord),
 example (n : ℕ) : QCert.CompleteOn Equation (ordered n) ((fun w => denote (ordered n w))) :=
   theorem3_33_exact n
 
+-- End-to-end native PROP and operator types, with no auxiliary premises.
+example (n : ℕ) (u v : TargetWord)
+    (h : Placement.matrix (Placement.route (ordered n u)) =
+      Placement.matrix (Placement.route (ordered n v))) :
+    Placement.theory.Proves (n+1) (Placement.route (ordered n u)) (Placement.route (ordered n v)) :=
+  Placement.complete (controlWires_nodup n) (last_not_control n) u v h
+
 #check theorem3_33_exact
 
 open Lean in
@@ -65,7 +72,8 @@ run_cmd do
   -- Direct invocation re-reads the Agda source even with cached imports.
   unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
-  for decl in [``QCert.Examples.ScalarPhase.complete, ``QCert.Examples.ScalarPhase.move,
+  for decl in [``Placement.complete, ``Placement.matrix_route, ``Placement.route_derivation,
+      ``QCert.Examples.ScalarPhase.complete, ``QCert.Examples.ScalarPhase.move,
       ``QCert.Minimality.comm_apart_of_scalarsCommute, ``theorem3_33_exact, ``theorem3_33_compiled, ``denote_ordered_level, ``eval_compile,
       ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl

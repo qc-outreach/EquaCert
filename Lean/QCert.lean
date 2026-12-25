@@ -20,4 +20,7 @@ import QCert.XCXCCX4bit.MainTheorem
 import QCert.Alt16RevCir.MainTheorem
 import QCert.Minimality.Comm
 import QCert.Quantum.Rotation
+import QCert.Circuit.Placed
+import QCert.Circuit.Routing
 import QCert.Delorme.Sectors
+import QCert.Delorme.Placement

@@ -18,7 +18,7 @@ From the repository root, use the [pinned Lean toolchain](../Lean/lean-toolchain
 ```sh
 cd Lean
 lake exe cache get
-lake build QCert.Delorme.Sectors QCert.Examples.ScalarPhase QCert.Minimality.Derive
+lake build QCert.Delorme.Placement QCert.Examples.ScalarPhase QCert.Minimality.Derive QCert.Minimality.QutritClifford.Refine
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean
 ```
 

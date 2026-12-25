@@ -69,9 +69,12 @@ jobs:
             Mathlib.Algebra.Group.Subgroup.Lattice Mathlib.Algebra.Group.Submonoid.Membership \
             Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.LinearAlgebra.UnitaryGroup \
             Mathlib.Algebra.BigOperators.Fin Mathlib.Data.Matrix.Basis \
+            Mathlib.Data.Complex.Basic Mathlib.Algebra.Ring.Subring.Basic Mathlib.Data.Rat.Cast.CharZero \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Algebra.Ring.Hom.Defs \
+            Mathlib.NumberTheory.Real.Irrational Mathlib.Analysis.SpecialFunctions.Pow.Real \
             Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
             Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
       - name: Verify the closed completeness theorem and audit its axiom dependencies
         run: |
-          lake build QCert.Delorme.Sectors QCert.Examples.ScalarPhase QCert.Minimality.Derive
+          lake build QCert.Delorme.Placement QCert.Examples.ScalarPhase QCert.Minimality.Derive QCert.Minimality.QutritClifford.Refine
           lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean
