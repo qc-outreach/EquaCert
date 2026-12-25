@@ -322,3 +322,28 @@ to the earlier latch results, with no new axioms.
 Run `./check Agda/Typed/Idempotents.agda`. Regression tests include
 the test accepting only 1, the identity on zero wires, a failed scalar
 and the counterexample SWAP on 01.
+
+## Parity clauses
+
+[ParityClause](../Agda/Typed/ParityClause.agda) implements a
+[clause in Definition C.14, p. 286](https://arxiv.org/pdf/1707.02348#page=29).
+Give it a list of data positions and a target bit. It prepares a zero,
+adds the selected bits into that wire by CX and tests the sum against
+the target. A position may occur repeatedly. On success every data bit
+is returned in its original position. A wrong parity makes the test fail.
+
+The literal follows the action drawn in Definition C.13. With n data
+wires and a clause wire there are n + 1 wires in all. The printed
+CX tensored with n − 2 idle wires accounts for only n. Here a CX on
+two wires has n − 1 idle wires whenever a control exists. We use
+zero-based data positions, route the clause wire with adjacent swaps
+and undo the routing. No literal exists at data width zero. The n + 1
+count applies during the literals. Preparing zero from two ones can
+briefly use n + 2 wires.
+
+`literal-ok` checks the routing and `literals-ok` checks the parity sum.
+`accept` and `only` characterise exactly the successful runs. Using the
+latch criterion and the restriction laws, `clause-idempotent` proves
+[Lemma C.17](https://arxiv.org/pdf/1707.02348#page=30) in the named-control
+calculus. Run `./check Agda/Typed/ParityClause.agda` for direct tests of
+nonadjacent controls, repeated controls, both parity targets and empty lists.

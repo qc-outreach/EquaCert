@@ -51,3 +51,4 @@ import Typed.Restriction
 import Typed.CopyNaturality
 import Typed.UniqueInverse
 import Typed.Idempotents
+import Typed.ParityClause
