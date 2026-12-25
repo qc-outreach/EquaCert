@@ -777,5 +777,27 @@
       "name": "synthesise",
       "url": "https://github.com/qc-outreach/EquaCert/blob/5c9c4099953b1c08bd157f5a4d7303a620ec6831/Agda/Typed/AffineGraph.agda#L16"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Inverse law",
+    "scope": "Lemma B.14 (Inv.2). Every CNOT source circuit U satisfies U ▷ dagger U ▷ U ≋ U after lifting to the named-control calculus of branch 12. This uses the checked faithfulness theorem.",
+    "agda": {
+      "name": "inv₂",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/52b795825c4a5c5a002b7f6899b612acc0d053d4/Agda/Typed/GraphInverse.agda#L35"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Affine graph reversal",
+    "scope": "At all widths a graph followed by its reverse is derivably the identity. The reverse succeeds on (x,y) exactly when y = Ax ⊕ b. See recover-input and reject in the same module.",
+    "agda": {
+      "name": "left-inverse",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/52b795825c4a5c5a002b7f6899b612acc0d053d4/Agda/Typed/GraphInverse.agda#L49"
+    }
   }
 ]
