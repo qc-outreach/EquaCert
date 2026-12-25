@@ -260,3 +260,26 @@ it respects derivable equality.
 Run `./check Agda/Typed/Restriction.agda`. The tests cover the two
 possible failure positions, independent output widths, zero wires and
 the rejection of the invalid SWAP equation by soundness.
+
+## Copy and merge naturality
+
+[CopyNaturality](../Agda/Typed/CopyNaturality.agda) proves the naturality
+equation of [Lemma B.3](https://arxiv.org/pdf/1707.02348#page=13) for the source
+copy circuit constructed from the graph of the identity. The earlier
+proof in [Copy](../Agda/Typed/CNOT/Copy.agda) uses the internal routed
+diagram. The statements below compare pairs of source circuits after
+lifting them to the named-control calculus.
+
+- `copy-natural` proves that running U and copying its output agrees
+  with copying the input and applying U to both blocks. If U fails,
+  both circuits fail. On success they produce the same two blocks.
+- `merge-natural` proves that merging two inputs and running U agrees
+  with applying U to both blocks and merging the outputs. Apply the
+  copy law to the reverse of U, apply `dagger-cong` to obtain a
+  derivation between the reversed circuits and cancel both reversals on U.
+
+Run `./check Agda/Typed/CopyNaturality.agda`. The tests cover preparation,
+assertion, a failed assertion, unequal blocks and the empty register.
+Applying SWAP to only one copy of 01 leaves the second block unchanged.
+Soundness rules out that weakened equation. The source copy laws alone
+do not establish the full categorical structure of B.15.
