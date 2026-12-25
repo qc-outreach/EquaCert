@@ -907,7 +907,7 @@
     "scope": "Pages 260 and 262. Under the derivable restriction order, the source copy, parallel evaluation and merge circuit is the greatest lower bound of two circuits of any common type. Its successful input-output pairs are their intersection.",
     "agda": {
       "name": "universal",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/9f14a9862de97f4e6dc09880008d326b1f0adf33/Agda/Typed/Meets.agda#L75"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/110f805b834780127a2fe78d1dde9ef4c9f555f8/Agda/Typed/Meets.agda#L75"
     }
   }
 ]
