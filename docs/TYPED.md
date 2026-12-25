@@ -72,3 +72,23 @@ respect it. Additional operations will need their own compatibility proofs.
 - [Weights](../Agda/Typed/Weights.agda) builds an invariant from any
   commutative monoid. A parity invariant proves a single minus sign
   cannot be removed by cancelling pairs.
+
+## Control a subcircuit
+
+[Control](../Agda/Typed/Control.agda) extends a signature by a binary
+branch on **whole square circuits**. A controlled circuit is the case
+where the false branch does nothing. Apply `Extend` again to nest controls.
+The body can change widths internally. The model must provide `Choice`,
+including proof that selection respects the chosen equality.
+
+- [BooleanControl](../Agda/Typed/BooleanControl.agda) checks that a disabled
+  partial test cannot fail. It also derives idempotence of the controlled test.
+- [Diagonal](../Agda/Typed/Diagonal.agda) uses a label per basis state.
+  In the sign model, controlling a minus sign once gives Z and twice gives
+  CZ. The proof checks the CZ truth table and derives cancellation of
+  both gates. This concrete model uses ordinary Agda pattern matching on
+  equal natural-number indices. It and the aggregate index use `--safe`
+  without the optional cubical compatibility flag.
+- [RelativePhase](../Agda/Typed/RelativePhase.agda) disproves congruence
+  for equality up to a common sign. The two controlled scalars have
+  diagonals (1,1) and (1,−1). No common sign identifies them.

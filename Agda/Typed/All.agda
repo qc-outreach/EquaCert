@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --safe #-}
 module Typed.All where
 
 import Typed.Arity
@@ -12,3 +12,7 @@ import Typed.PhaseWords
 import Typed.Model
 import Typed.Partial
 import Typed.Weights
+import Typed.Control
+import Typed.BooleanControl
+import Typed.RelativePhase
+import Typed.Diagonal
