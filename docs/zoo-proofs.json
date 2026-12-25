@@ -1030,5 +1030,16 @@
       "name": "add-consequence",
       "url": "https://github.com/qc-outreach/EquaCert/blob/f7b8339225ea5f159fc27b2d5e05e0c1f6a442ec/Agda/Typed/ClauseAddition.agda#L33"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Recovery from graph circuits",
+    "scope": "Bit-string instance of Lemma C.21. Given source circuits for both retained-input graphs of a partial map and its converse, construct a circuit and its dagger that realise the maps at all widths, with both partial inverse equations. No general functor or fullness claim.",
+    "agda": {
+      "name": "graph-recovery",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/728dd0273f9e61e72f8432c1f9e5c7e65e7847d4/Agda/Typed/GraphRecovery.agda#L48"
+    }
   }
 ]
