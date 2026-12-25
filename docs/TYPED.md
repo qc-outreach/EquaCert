@@ -56,3 +56,19 @@ for one-wire words with phase accumulation in a supplied monoid. The
 half-turn example uses addition modulo two and transfers the word proof
 to diagrams. No claim about arbitrary unitary circuits or analytic properties
 of the complex exponential is needed.
+
+## Supply semantics once
+
+[Model](../Agda/Typed/Model.agda) packages arrows, their equality and
+composition laws. Use `Interpret M Gate image` to evaluate circuits from
+the meanings of the gates. Supply `Valid R`, one case per axiom. Then
+`sound R valid` proves that every derivation preserves meaning.
+The equality can be pointwise or a quotient, provided both compositions
+respect it. Additional operations will need their own compatibility proofs.
+
+- [Partial](../Agda/Typed/Partial.agda) gives partial functions on registers
+  over any alphabet. For Boolean registers it proves soundness for every
+  ancilla derivation. The input 01 also refutes reverse cancellation.
+- [Weights](../Agda/Typed/Weights.agda) builds an invariant from any
+  commutative monoid. A parity invariant proves a single minus sign
+  cannot be removed by cancelling pairs.

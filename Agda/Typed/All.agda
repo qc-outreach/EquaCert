@@ -9,3 +9,6 @@ import Typed.Ancilla
 import Typed.Substitution
 import Typed.Parameters
 import Typed.PhaseWords
+import Typed.Model
+import Typed.Partial
+import Typed.Weights
