@@ -32,3 +32,7 @@ import Typed.Spiders
 import Typed.Compilation
 import Typed.Starter
 import Typed.CNOT.Sound
+import Typed.CNOT.Row
+import Typed.CNOT.GraphSpec
+import Typed.CNOT.Graph
+import Typed.AffineGraph

@@ -61,3 +61,33 @@ adjacent unnamed gates.
 4. [Copy](../Agda/Typed/CNOT/Copy.agda) derives the copy law and cancellation.
    Running two copies and merging their outputs permits replacements on both
    sides of a copied input. This removes the retained input from the result.
+
+## Constructing the graph of an affine map
+
+[Typed.AffineGraph.synthesise](../Agda/Typed/AffineGraph.agda) implements
+the construction in [Lemma C.22, pp. 290–291](https://arxiv.org/pdf/1707.02348#page=33)
+when a map over the two-element field is given by its matrix and offset.
+Each of the m rows contains n coefficients in input order and a final
+constant bit. For every input x the circuit succeeds with output
+(x, Ax ⊕ b), including when n or m is zero. Retaining x makes this graph
+injective even when the map itself loses information.
+
+- [Row](../Agda/Typed/CNOT/Row.agda) produces one affine bit and preserves
+  every input. Two prepared ones, a CX and a successful test prepare zero.
+- [Graph](../Agda/Typed/CNOT/Graph.agda) computes the rows on the original
+  inputs. Adjacent swaps put each result after the inputs and before the
+  remaining outputs. The closed value `solution` instantiates the
+  [acceptance tests](../Agda/Typed/CNOT/GraphSpec.agda).
+- `characterise` reuses `Sound.correct` to compare any source circuit to
+  the graph in the named-control proof calculus. The compiler itself uses
+  only the original source gates and composition.
+
+The printed type in C.22 is n to m. The graph pairing in the lemma
+requires n to n + m. In the example on p. 291, the displayed matrix
+routes the third input to the first new output. Reading the drawing from
+top to bottom sends it to the second. The tests evaluate both row tables
+on 001 and obtain 11 and 00 respectively. The compiler example follows
+the matrix. These results do not prove the passage from abstract torsor
+maps to matrix coordinates, fullness (C.23), or equivalence (C.27).
+
+Run `./check Agda/Typed/AffineGraph.agda` or `./check typed` after setup.
