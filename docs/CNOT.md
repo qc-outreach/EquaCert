@@ -212,3 +212,30 @@ Run `./check Agda/Typed/UniformCopy.agda`. The tests cover widths (1,2),
 of 0101. `exchange-needed` uses soundness to rule out a derivation of
 that incorrect equation. These results concern the specific copy laws.
 They do not construct the full categorical structure of Theorem B.15.
+
+## The greatest common restriction of two circuits
+
+[Meets](../Agda/Typed/Meets.agda) implements the
+[restriction order on p. 260](https://arxiv.org/pdf/1707.02348#page=3).
+Write U ⊑ V when U is derivably equal to its domain test followed by V.
+The proofs `extends` and `below` show this is equivalent to V preserving
+every successful input-output pair of U. The comparison is between
+source circuits in the named-control calculus.
+
+For two circuits U and V from n to m, copy the input, apply U and V in
+parallel, then merge the results. This is the [meet on p. 262](https://arxiv.org/pdf/1707.02348#page=5).
+It succeeds with output y exactly when U and V both succeed with y.
+The proof gives the universal property for any third circuit W of the
+same type, with arbitrary n and m.
+
+- `lower` puts the meet below both U and V.
+- `greatest` puts every common lower bound below their meet.
+- `universal` gives both directions of W ⊑ meet U V iff W ⊑ U and W ⊑ V.
+
+The internal meet used earlier in the proof of faithfulness supplies
+no universal property to this argument. Here the source copy and merge
+are circuits built from gates. No categorical equivalence is assumed.
+
+Run `./check Agda/Typed/Meets.agda`. Identity and SWAP agree on 11 and
+disagree on 01. Other tests cover failure on either side, zero wires,
+a change of width and the impossibility of reversing a strict restriction.

@@ -46,3 +46,4 @@ import Typed.Frobenius
 import Typed.CNOT.WireMove
 import Typed.CNOT.Exchange
 import Typed.UniformCopy
+import Typed.Meets
