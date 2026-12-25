@@ -24,7 +24,7 @@ theorem zn (x : ℝ) : A.z x * A.z (-x) = 1 := by rw [f.za, add_neg_cancel, f.z0
 theorem zi : A.z π * A.z π = 1 := by
   rw [f.za, f.zs (show cis (π + π) = cis 0 by rw [← two_mul, cis_two_pi, cis_zero]), f.z0]
 theorem zz (x y : ℝ) : Commute (A.z x) (A.z y) :=
-  show _ * _ = _ * _ by rw [f.za, add_comm, f.za]
+  QCert.Quantum.commute_of_fusion f.za x y
 theorem pc (x : ℝ) {u m} (w : Word A u m) : Commute (A.p x) u :=
   f.same (.mul (.p x) w) (.mul w (.p x)) (pGate_comm x m).eq
 theorem pn (x : ℝ) : A.p (-x) * A.p x = 1 :=

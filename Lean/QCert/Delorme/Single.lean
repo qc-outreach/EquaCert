@@ -14,45 +14,6 @@ open scoped Real
 
 variable {G : Type} [Monoid G]
 
-@[simp] theorem pGate_zero : pGate 0 = 1 := by simp [pGate]
-
-@[simp] theorem zGate_zero : zGate 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [zGate]
-
-@[simp] theorem xGate_zero : xGate 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [xGate, Matrix.one_apply]
-
-theorem pGate_add (a b : ℝ) : pGate a * pGate b = pGate (a + b) := by
-  rw [pGate, pGate, pGate, smul_mul_assoc, one_mul, smul_smul, cis_add]
-
-theorem pGate_comm (a : ℝ) (m : Mat₂) : Commute (pGate a) m := by
-  show pGate a * m = m * pGate a
-  rw [pGate, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
-
-theorem zGate_add (a b : ℝ) : zGate a * zGate b = zGate (a + b) := by
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;>
-    simp [zGate, Matrix.mul_apply, Fin.sum_univ_two, cis_add]
-
-theorem xGate_basis (a : ℝ) : xGate a = hadamard * zGate a * hadamard := by
-  rw [mul_assoc]
-  exact realComplex.basis a
-
-theorem hadamard_self : hadamard * hadamard = 1 := by
-  simpa only [xGate_zero, zGate_zero, mul_one] using (xGate_basis 0).symm
-
-theorem zGate_basis (a : ℝ) : zGate a = hadamard * xGate a * hadamard := by
-  rw [xGate_basis, ← mul_assoc, ← mul_assoc, hadamard_self, one_mul,
-    mul_assoc, hadamard_self, mul_one]
-
-theorem xGate_add (a b : ℝ) : xGate a * xGate b = xGate (a + b) := by
-  rw [xGate_basis, xGate_basis, xGate_basis, ← mul_assoc, ← mul_assoc,
-    mul_assoc _ hadamard hadamard, hadamard_self, mul_one, mul_assoc _ (zGate a),
-    zGate_add]
-
 private theorem cancel_inner {a b c d : G} (h : b * c = 1) (k : a * d = 1) :
     (a * b) * (c * d) = 1 := by
   rw [← mul_assoc, mul_assoc a b c, h, mul_one, k]
@@ -85,15 +46,6 @@ private theorem gate_rules : SingleRules gates where
   convert := by
     intro a b c
     simpa only [gates, pGate, smul_mul_assoc, one_mul] using euler_sound a b c
-
-private theorem periodic_unit (f : ℝ → G) (turn : f (2 * π) = 1)
-    (add : ∀ a b, f a * f b = f (a + b)) {a : ℝ} (h : cis a = 1) : f a = 1 := by
-  have move (t : ℝ) (n : ℕ) : f (turns n t) = f t := by
-    induction n with
-    | zero => rw [turn_zero]
-    | succ n ih => rw [turn_next, ← two_mul, ← add, turn, mul_one, ih]
-  have e := representatives a (2 * π) (h.trans cis_two_pi.symm)
-  rw [← move a (leftTurns a (2 * π)), e, move, turn]
 
 namespace SingleRules
 

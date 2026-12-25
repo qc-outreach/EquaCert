@@ -4,8 +4,6 @@ noncomputable section
 namespace Delorme
 open scoped Real
 
-def pGate (a : ℝ) : Mat₂ := cis a • (1 : Mat₂)
-
 structure Triple (G : Type) where
   p : ℝ → G
   z : ℝ → G

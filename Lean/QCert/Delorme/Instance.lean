@@ -1,3 +1,4 @@
+import QCert.Quantum.Rotation
 import QCert.Delorme.AnalyticModel
 import QCert.Delorme.Euler
 import QCert.Delorme.Periods
@@ -15,23 +16,9 @@ namespace Delorme
 
 open scoped Real
 
-/-- √2/2 is the positive Hadamard coefficient. -/
-def hadEntry : ℂ := (Real.sqrt 2 : ℂ) / 2
-
-private theorem had_square : hadEntry ^ 2 = 1 / 2 := by
-  have h : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
-    exact_mod_cast Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
-  rw [hadEntry, div_pow, h]
-  norm_num
-
-def hadamard : Mat₂ := !![hadEntry, hadEntry; hadEntry, -hadEntry]
-
-private theorem had_basis (a : ℝ) : xGate a = hadamard * (zGate a * hadamard) := by
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;>
-    simp [xGate, hadamard, zGate, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    ring_nf <;> rw [had_square] <;> ring
+export QCert.Quantum (hadEntry hadamard had_square had_basis pGate pGate_zero
+  xGate_zero zGate_zero pGate_add pGate_comm zGate_add xGate_add xGate_basis
+  hadamard_self zGate_basis)
 
 private def bit : Bool → Fin 2
   | false => 0

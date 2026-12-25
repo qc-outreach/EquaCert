@@ -18,4 +18,6 @@ import QCert.Table1
 import QCert.ToffoliHadamardRS.Theorem
 import QCert.XCXCCX4bit.MainTheorem
 import QCert.Alt16RevCir.MainTheorem
+import QCert.Minimality.Comm
+import QCert.Quantum.Rotation
 import QCert.Delorme.Sectors
