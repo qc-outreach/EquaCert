@@ -3,3 +3,6 @@ module Typed.All where
 
 import Typed.Arity
 import Typed.MultiX
+import Typed.Diagram
+import Typed.Words
+import Typed.Ancilla
