@@ -397,3 +397,25 @@ at 0 wrongly rejects 001. Other tests cover nonadjacent rows, linear
 combinations, duplicates, contradictions and invalid self-cancellation
 on zero wires. This verifies a single rewrite, leaving an elimination
 algorithm and the categorical statement of C.19 outside its scope.
+
+## Recovering a map from two graph circuits
+
+[GraphRecovery](../Agda/Typed/GraphRecovery.agda) proves the bit-string
+instance of [Lemma C.21, p. 290](https://arxiv.org/pdf/1707.02348#page=33).
+Let f and g be partial maps with f(x) = y exactly when g(y) = x.
+Supply two source circuits U and V that compute (x, f(x)) and (y, g(y))
+respectively. Each must fail precisely when its map is undefined.
+No circuit for f or g alone is assumed.
+
+`recover U V` runs U, swaps the two blocks and runs V backwards.
+On success U gives (x, y). The converse condition puts (y, x) in the
+image of V, so its reverse returns y. Failure of U propagates.
+`graph-recovery` returns the constructed circuit W, pointwise proofs
+for W and its dagger on all inputs, and the two derivable partial
+inverse equations from [UniqueInverse](../Agda/Typed/UniqueInverse.agda).
+
+Run `./check Agda/Typed/GraphRecovery.agda`. For x ↦ (1, x), omitting
+the block swap fails on 0. The reverse rejects (0, 1). Further examples
+cover a zero-width output, the nowhere-defined scalar and a one-sided
+inverse with an extra point. The result assumes both graph circuits.
+The general functor lemma and categorical fullness remain outside scope.
