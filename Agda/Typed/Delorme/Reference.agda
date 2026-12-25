@@ -95,29 +95,40 @@ module Presentation (Euler : Angle → Angle → Angle → Angle × Angle × Ang
         product = trans assoc (seq refl (trans assoc
                     (trans (seq refl (remove _)) (sym assoc))))
 
-    module Proof (coeff : Q.Coefficients)
+    module Width (coeff : Q.Coefficients)
                  (data₀ : Coeff.For.Data coeff Euler)
                  (half-neg : ∀ a → half (neg a) ≈θ neg (half a))
-                 (prior : Admits) where
+                 where
       module K = Coeff.For coeff Euler
       module Build = K.Build data₀
       module Old = A₀.Target Laws
-      module Derive = Old.Derive coeff data₀ (λ p → prior (core p))
 
       private
         pad-cong : ∀ {i j} (e : i + 1 Eq.≡ j) {f g : End i} → f ≈ g →
           Eq.subst End e (f ⊗ id {1}) ≈ Eq.subst End e (g ⊗ id {1})
         pad-cong Eq.refl p = par p refl
 
-      module At (n : ℕ) where
+        pad-erase : ∀ {i j} (e : i + 1 Eq.≡ j) {f g : End i} → f ▷ g ≈ id →
+          Eq.subst End e (f ⊗ id {1}) ▷ Eq.subst End e (g ⊗ id {1}) ≈ id
+        pad-erase Eq.refl p = trans (sym interchange) (trans (par p left-unit) tensor-id)
+
+      -- Only the preceding width enters the Z expansion. In particular
+      -- this proof cannot use the sign equation it will help to derive.
+      module At (n : ℕ)
+                (lower : ∀ {u v} → u B.≈ v → compile n u ≈ compile n v)
+                (hh′ : last (suc n) ▷ last (suc n) ≈ id)
+                (cx² : cx n ▷ cx n ≈ id)
+                (fix′ : ∀ a → last n ▷ compile n (P a) ▷ last n ≈ compile n (P a))
+                (scalar′ : ∀ a → cx n ▷ id {1} ⊗ compile n (P a) ▷ cx n ≈ id {1} ⊗ compile n (P a))
+                (swap′ : ∀ a → last n ▷ compile n (X a) ▷ last n ≈ compile n (Z a)) where
         module U₀ = Successor n (compile n)
         module Raw = Successor n (controlled n)
-        module H = Around (last (suc n)) (prior (hh (suc n)))
-        module N = Around (cx n) (prior (core (A₀.twice n)))
+        module H = Around (last (suc n)) hh′
+        module N = Around (cx n) cx²
         open U₀ using (up)
 
         lift-derivation : ∀ {a b} → a B.≈ b → up a ≈ up b
-        lift-derivation p = par refl (Derive.induction n p)
+        lift-derivation p = par refl (lower p)
 
         merge : ∀ a b → up a ▷ up b ≈ up (a • b)
         merge a b = trans (sym interchange) (par left-unit (sym (Old.equal (Code.seq n a b))))
@@ -129,8 +140,8 @@ module Presentation (Euler : Angle → Angle → Angle → Angle × Angle × Ang
         -- Two identical involutions on the two sides of the CX.
         cz² : cz n ▷ cz n ≈ id
         cz² = trans (sym (H.pair refl refl))
-          (trans (H.exchange (prior (core (A₀.twice n)))) (trans (seq refl left-unit)
-            (prior (hh (suc n)))))
+          (trans (H.exchange cx²) (trans (seq refl left-unit)
+            hh′))
 
         module Echo = Around (cz n) cz²
 
@@ -139,9 +150,9 @@ module Presentation (Euler : Angle → Angle → Angle → Angle × Angle × Ang
 
         fix-scalar : ∀ t → Echo.wrap (up (P t)) ≈ up (P t)
         fix-scalar t =
-          let fixed = h-up (P t) (P t) (prior (fix n t)) in
+          let fixed = h-up (P t) (P t) (fix′ t) in
           trans (sym (H.twice _)) (trans (H.exchange (trans (conjugate _)
-            (trans (N.exchange fixed) (prior (core (A₀.scalar n t)))))) fixed)
+            (trans (N.exchange fixed) (scalar′ t)))) fixed)
 
         -- Scalar contributions of the two opposite Rx half-angles cancel.
         cancel-phases : ∀ t → up (P (neg (half t))) ▷ up (P (neg (half (neg t)))) ≈ id
@@ -172,20 +183,31 @@ module Presentation (Euler : Angle → Angle → Angle → Angle × Angle × Ang
 
         z-form : ∀ a → H.wrap (U₀.rotation a) ≈ up (Z (half a)) ▷ N.wrap (up (Z (neg (half a))))
         z-form a = trans (H.exchange (strip a))
-          (H.pair (h-up _ _ (prior (swap n (half a))))
-            (trans (conjugate _) (N.exchange (h-up _ _ (prior (swap n (neg (half a))))))))
+          (H.pair (h-up _ _ (swap′ (half a)))
+            (trans (conjugate _) (N.exchange (h-up _ _ (swap′ (neg (half a)))))))
 
-        x-form : ∀ a → U₀.rotation a ≈
+        EchoLaw : Set
+        EchoLaw = ∀ a → Echo.wrap (up (X a)) ≈
+          compile (suc n) (Z π) ▷ up (X a) ▷ compile (suc n) (Z π)
+
+        x-form : EchoLaw → ∀ a → U₀.rotation a ≈
           up (X (half a)) ▷ compile (suc n) (Z π) ▷ up (X (neg (half a))) ▷ compile (suc n) (Z π)
-        x-form a = trans (strip a) (seq refl (prior (echo n (neg (half a)))))
+        x-form e a = trans (strip a) (seq refl (e (neg (half a))))
+
+        -- Changing basis at the next width follows from the same
+        -- rotation expansion. The guard phase is fixed by target H.
+        swap-next : EchoLaw → (∀ a → H.wrap (guardZ n a) ≈ guardZ n a) →
+                    ∀ a → H.wrap (compile (suc n) (X a)) ≈ compile (suc n) (Z a)
+        swap-next e fixed a = H.pair (fixed (half a))
+          (trans (H.exchange (sym (x-form e a))) (z-form a))
 
         erase-guard : ∀ t → guardZ n (neg t) ▷ guardZ n t ≈ id
-        erase-guard t = trans (O.gseq ob (neg t) t)
-          (trans (O.gperiod ob inv) (O.gunit ob))
+        erase-guard t = pad-erase (+-comm (suc n) 1) (trans (sym (Old.equal
+          (Code.seq n (Z (neg t)) (Z t)))) (trans (lower cancel) (Old.equal (Code.unit n))))
           where
-          module O = Old.AtR.Obligations n
-          ob = Old.lift (λ p → prior (core p)) n (Derive.induction n)
           inv = Monoid.trans A (Build.comm (neg t) t) (K.Data.inverse data₀ t)
+          cancel = B.trans (B.axiom (B.z+ (neg t) t))
+            (B.trans (B.axiom (B.zθ inv)) (B.axiom B.z₀))
 
         module Replace (ih : ∀ w → controlled n w ≈ compile n w) where
           guard-ok : ∀ a → Raw.control-phase a ≈ guardZ n a
@@ -194,20 +216,31 @@ module Presentation (Euler : Angle → Angle → Angle → Angle × Angle × Ang
           rotation-ok : ∀ a → Raw.rotation a ≈ U₀.rotation a
           rotation-ok a = seq (par refl (ih _)) (seq refl (seq (par refl (ih _)) refl))
 
-          gate-ok : ∀ g → Raw.gate g ≈ compile (suc n) [ g ]ʷ
-          gate-ok (phase a) = guard-ok a
-          gate-ok (z a) = seq (guard-ok (half a))
-            (trans (H.exchange (rotation-ok a)) (z-form a))
-          gate-ok (x a) = seq (guard-ok (half a)) (trans (rotation-ok a) (x-form a))
-          gate-ok (rx a) = trans (rotation-ok a)
-            (trans (x-form a)
+          z-ok : ∀ a → controlled (suc n) (Z a) ≈ compile (suc n) (Z a)
+          z-ok a = seq (guard-ok (half a)) (trans (H.exchange (rotation-ok a)) (z-form a))
+
+          gate-ok : EchoLaw → ∀ g → Raw.gate g ≈ compile (suc n) [ g ]ʷ
+          gate-ok e (phase a) = guard-ok a
+          gate-ok e (z a) = z-ok a
+          gate-ok e (x a) = seq (guard-ok (half a)) (trans (rotation-ok a) (x-form e a))
+          gate-ok e (rx a) = trans (rotation-ok a)
+            (trans (x-form e a)
             (sym (trans (sym assoc) (trans (seq (erase-guard (half a)) refl) left-unit))))
 
-          word-ok : ∀ w → controlled (suc n) w ≈ compile (suc n) w
-          word-ok ε = refl
-          word-ok [ g ]ʷ = gate-ok g
-          word-ok (u • v) = seq (word-ok u) (word-ok v)
+          word-ok : EchoLaw → ∀ w → controlled (suc n) w ≈ compile (suc n) w
+          word-ok e ε = refl
+          word-ok e [ g ]ʷ = gate-ok e g
+          word-ok e (u • v) = seq (word-ok e u) (word-ok e v)
+
+    module Proof (coeff : Q.Coefficients)
+                 (data₀ : Coeff.For.Data coeff Euler)
+                 (half-neg : ∀ a → half (neg a) ≈θ neg (half a))
+                 (prior : Admits) where
+      module Derive = A₀.Target.Derive Laws coeff data₀ (λ p → prior (core p))
+      module At (n : ℕ) = Width.At coeff data₀ half-neg n (Derive.induction n)
+        (prior (hh (suc n))) (prior (core (A₀.twice n))) (λ a → prior (fix n a))
+        (λ a → prior (core (A₀.scalar n a))) (λ a → prior (swap n a))
 
       bridge : ∀ n w → controlled n w ≈ compile n w
       bridge 0 w = refl
-      bridge (suc n) = At.Replace.word-ok n (bridge n)
+      bridge (suc n) = At.Replace.word-ok n (bridge n) (λ a → prior (echo n a))

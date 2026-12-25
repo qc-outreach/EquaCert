@@ -37,3 +37,4 @@ import Typed.Delorme
 import Typed.Delorme.Examples
 import Typed.Delorme.Thesis
 import Typed.Delorme.Local
+import Typed.DelormeQC

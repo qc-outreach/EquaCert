@@ -143,7 +143,7 @@ module Theory (Euler : Angle → Angle → Angle → Angle × Angle × Angle × 
   move-H n = trans (sym T.right-unit) (trans (seq refl (sym (fb n)))
     (trans (sym T.assoc) (trans (seq (slide-H n) refl) T.assoc)))
 
-  -- Only these two placement lemmas are left to discharge.
+  -- Full.With.routing supplies both lemmas in this encoding.
   record PlacementLemmas : Set where
     field
       orient : ∀ n → Place.Hguard n ▷ Place.reverse-CX n ▷ Place.Hguard n ≈

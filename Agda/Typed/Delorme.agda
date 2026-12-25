@@ -18,8 +18,8 @@ import Typed.Delorme.Bridge A neg half π as Bridge
 import Typed.Delorme.Coefficients A neg half π S as Coeff
 
 -- Delorme, Wielding Quantum Circuits, §3.2.4 (Theorem 3.33).
--- See docs/DELORME.md for the precise scope and the remaining work
--- to instantiate the real coefficients and eliminate the auxiliary laws.
+-- This module handles the auxiliary presentation. Typed.DelormeQC
+-- derives the result in Figure 2. See docs/DELORME.md for parameters.
 import Typed.Delorme.Derivation A neg half π S as Derivation
 import Typed.Delorme.Compiler A neg half π S as Compiler
 import Typed.BlockControl S as Block

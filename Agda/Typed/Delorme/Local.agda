@@ -59,8 +59,10 @@ module With (Euler : Angle → Angle → Angle → Angle × Angle × Angle × An
                  (trans (sym (T.commute (box (Q.scalar a)) f)) (seq refl unitor))
     where unitor = axiom (wire (left f))
 
-  module One (period : τ ≈θ zeroθ) (hyp : Requirements) where
-    open Requirements hyp
+  module Single (period : τ ≈θ zeroθ)
+                (p-label : ∀ {a b} → a ≈θ b → short (P a) ≈ short (P b))
+                (z-label : ∀ {a b} → a ≈θ b → short (Z a) ≈ short (Z b))
+                (z-add : ∀ a b → short (Z a) ▷ short (Z b) ≈ short (Z (a +θ b))) where
     z-zero : short (Z zeroθ) ≈ id
     z-zero = trans (sym (z-label period)) (axiom (ax z-period))
 
@@ -79,6 +81,9 @@ module With (Euler : Angle → Angle → Angle → Angle × Angle × Angle × An
     valid (B.central g a) = central (Code.atom g) a
     valid (B.expand a) = refl
     valid (B.euler a b c eq) = axiom (ax (e a b c eq))
+
+  module One (period : τ ≈θ zeroθ) (hyp : Requirements) =
+    Single period (Requirements.p-label hyp) (Requirements.z-label hyp) (Requirements.z-add hyp)
 
   hh-all : ∀ n → last n ▷ last n ≈ id
   hh-all 0 = axiom (ax hh)
@@ -131,37 +136,31 @@ module With (Euler : Angle → Angle → Angle → Angle × Angle × Angle × An
 
   -- The two-wire cases need only interchange, scalar naturality and
   -- the CX-phase rule. No induction hypothesis at larger widths is used.
-  private
-    plain₀ : ∀ a b → read 0 (U b • G a) ≈ read 0 (G a • U b)
-    plain₀ a b = sym (T.commute (short (Z a)) (short b))
-
-    cx-pass : ∀ a → CX ▷ read 0 (G a) ≈ read 0 (G a) ▷ CX
-    cx-pass a = trans (sym T.right-unit) (trans (seq refl (sym cx²))
-      (trans T.assoc (trans (seq refl (sym T.assoc))
-        (trans (sym T.assoc) (seq (axiom (ax (cx-phase a))) refl)))))
-
-    product : ∀ {f g h : End 2} → f ▷ h ≈ h ▷ f → g ▷ h ≈ h ▷ g →
-              (f ▷ g) ▷ h ≈ h ▷ f ▷ g
-    product x₀ y₀ = trans T.assoc (trans (seq refl y₀)
-      (trans (sym T.assoc) (trans (seq x₀ refl) T.assoc)))
-
-    parity₀ : ∀ a b → read 0 (V b • G a) ≈ read 0 (G a • V b)
-    parity₀ a b = product (cx-pass a) (product (plain₀ a b) (cx-pass a))
-
-    scalar₀ : ∀ a → read 0 (V (P a)) ≈ read 0 (U (P a))
-    scalar₀ a = trans (seq refl (seq widen refl))
-      (trans (sym T.assoc) (trans (seq (central CX a) refl)
-        (trans T.assoc (trans (seq refl cx²) (trans T.right-unit (sym widen))))))
-      where
-      s = box (Q.scalar a)
-      across : id {1} ⊗ s ≈ s ⊗ id {1}
-      across = trans (sym T.left-unit)
-        (trans (sym (axiom (wire (natural s)))) T.right-unit)
-      widen : read 0 (U (P a)) ≈ s ⊗ id {2}
-      widen = trans (sym (axiom (wire (regroup (id {1}) s (id {1})))))
-        (trans (par across refl)
-        (trans (axiom (wire (regroup s (id {1}) (id {1})))) (par refl T.tensor-id)))
-
+  plain₀ : ∀ a b → read 0 (U b • G a) ≈ read 0 (G a • U b)
+  plain₀ a b = sym (T.commute (short (Z a)) (short b))
+  cx-pass : ∀ a → CX ▷ read 0 (G a) ≈ read 0 (G a) ▷ CX
+  cx-pass a = trans (sym T.right-unit) (trans (seq refl (sym cx²))
+    (trans T.assoc (trans (seq refl (sym T.assoc))
+      (trans (sym T.assoc) (seq (axiom (ax (cx-phase a))) refl)))))
+  product : ∀ {f g h : End 2} → f ▷ h ≈ h ▷ f → g ▷ h ≈ h ▷ g →
+            (f ▷ g) ▷ h ≈ h ▷ f ▷ g
+  product x₀ y₀ = trans T.assoc (trans (seq refl y₀)
+    (trans (sym T.assoc) (trans (seq x₀ refl) T.assoc)))
+  parity₀ : ∀ a b → read 0 (V b • G a) ≈ read 0 (G a • V b)
+  parity₀ a b = product (cx-pass a) (product (plain₀ a b) (cx-pass a))
+  scalar₀ : ∀ a → read 0 (V (P a)) ≈ read 0 (U (P a))
+  scalar₀ a = trans (seq refl (seq widen refl))
+    (trans (sym T.assoc) (trans (seq (central CX a) refl)
+      (trans T.assoc (trans (seq refl cx²) (trans T.right-unit (sym widen))))))
+    where
+    s = box (Q.scalar a)
+    across : id {1} ⊗ s ≈ s ⊗ id {1}
+    across = trans (sym T.left-unit)
+      (trans (sym (axiom (wire (natural s)))) T.right-unit)
+    widen : read 0 (U (P a)) ≈ s ⊗ id {2}
+    widen = trans (sym (axiom (wire (regroup (id {1}) s (id {1})))))
+      (trans (par across refl)
+      (trans (axiom (wire (regroup s (id {1}) (id {1})))) (par refl T.tensor-id)))
   admit : τ ≈θ zeroθ → Requirements → Prior.Admits
   admit period hyp (Pr.core (Base.one law)) = One.valid period hyp law
   admit _ _ (Pr.core (Base.twice 0)) = cx²
@@ -181,7 +180,7 @@ module With (Euler : Angle → Angle → Angle → Angle × Angle × Angle × An
   admit _ _ (Pr.fix n a) = fix-all n a
   admit _ hyp (Pr.echo n t) = Requirements.echo hyp n t
 
-  -- Entry point with the remaining earlier lemmas listed explicitly.
+  -- Full.With supplies both records for this relative entry point.
   module RelativeQC (coeff : Q.Coefficients)
                     (data₀ : Coeff.For.Data coeff Euler)
                     (half-neg : ∀ a → half (neg a) ≈θ neg (half a)) where

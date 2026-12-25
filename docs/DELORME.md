@@ -1,34 +1,40 @@
 # Controlled one-qubit completeness
 
-[Noé Delorme, *Wielding Quantum Circuits*, §3.2.4, Theorem 3.33](https://arxiv.org/pdf/2612.08764#page=89) concerns two gate sequences on one target with the same **n** positive controls. It includes n = 0. Equality means equality of the entire matrix, including the phase.
+[Delorme, *Wielding Quantum Circuits*, Theorem 3.33](https://arxiv.org/pdf/2612.08764#page=89) concerns two words on one target with the same number of positive controls, including zero. The words can mix scalars, Z, X and Rₓ at arbitrary angles. Equality includes the global phase.
 
-**Status.** Agda proves the induction and a sound and complete auxiliary presentation. The transfer to the thesis's ten axiom schemas is conditional. The hypotheses below remain visible in the types. The Zoo entry stays in *Related examples*.
+[**Theorem.theorem3-33**](../Agda/Typed/DelormeQC.agda) turns equality of the controlled matrices into a derivation using the ten schemas of [Figure 2](../Agda/Typed/Delorme/Original.agda) and structural wire laws. It takes **no auxiliary circuit equations or routing hypotheses**. The result is parametric in the scalar and angle facts below. The concrete real-angle and complex-matrix instance remains open.
 
-## What to check
+## Using the result
 
-| Entry point | Claim |
+- Use `theorem3-33` if you already have equality of the controlled matrices.
+- Use `under-controls` if you have equality of the two one-qubit matrices. The library lifts that equality through the controls.
+- See `phase-fusion` and `full-turn` in the same file. They prove controlled Z fusion for arbitrary angles and controlled Rₓ(2π) = controlled scalar π for every control count. Dropping the scalar would change the relative phase between the two sectors.
+
+In Agda, `P` denotes a scalar, `Z` denotes diag(1, exp(iα)), `X` denotes H Z H and `R` denotes Rₓ. Words run left to right. The compiler halves raw labels before reducing phases modulo 2π.
+
+## How the proof fits together
+
+1. [Normalise the target](../Agda/Typed/Delorme/Base.agda) to a scalar and three rotations. [Compress one more control](../Agda/Typed/Delorme/Compress.agda) and [compare the two sectors](../Agda/Typed/Delorme/Projection.agda). The [remaining diagonal equation](../Agda/Typed/Delorme/Detect.agda) forces both phases to be zero or both to be π modulo 2π.
+2. [Start with zero and one control](../Agda/Typed/Delorme/First.agda). The one-control sign follows from (cz). This makes it possible to [use (z₂)](../Agda/Typed/Delorme/Link.agda) for the three-wire identity without invoking two-control completeness.
+3. [Induct over control count](../Agda/Typed/Delorme/Full.agda). At each step the smaller proof gives the [diagonal expansion](../Agda/Typed/Delorme/Stage.agda) before the new sign is needed. The sign then closes the local equations used to lift word derivations. The CZ replacement finishes the basis change and the new certificate.
+4. [Translate every derivation](../Agda/Typed/Delorme/Translate.agda) from the internal forward-CX alphabet to QC with primitive crossings. [CX reversal and the three-CX swap](../Agda/Typed/Delorme/OriginalSwap.agda) follow independently from Figure 2 and wire coherence. [OriginalLayout](../Agda/Typed/Delorme/OriginalLayout.agda) preserves Definition 3.9, including the order of the controls in (zₙ). [OriginalSemantics](../Agda/Typed/Delorme/OriginalSemantics.agda) interprets the primitive swap directly as a basis permutation.
+
+The [local](../Agda/Typed/Delorme/Local.agda) and [routing](../Agda/Typed/Delorme/Thesis.agda) records remain reusable interfaces. [Full.With](../Agda/Typed/Delorme/Full.agda) supplies both records.
+
+| Fields | Main derivations |
 |---|---|
-| [Theorem.Rotations.complete-rotations](../Agda/Typed/Delorme.agda) | Equal matrices give derivations for all n in the explicit [auxiliary theory](../Agda/Typed/Delorme/Reference.agda). Its converse is `sound-rotations`. |
-| [With.RelativeQC.theorem3-33](../Agda/Typed/Delorme/Local.agda) | Transfer to the ordered expansion and the encoded QC presentation, given the earlier lemmas below. |
-| [Compiler.With.correct](../Agda/Typed/Delorme/Compiler.agda) | Independent multiplication of the expanded gates produces the iterated control matrix. |
-| [RoutingMatrix.With.ordered](../Agda/Typed/Delorme/RoutingMatrix.agda) | The ordered circuit realises the intended controlled matrix. This proof uses neither QC soundness nor any auxiliary derivability assumption. |
-| [Examples](../Agda/Typed/Delorme/Examples.agda) | Controlled Z(2π) cancels. Controlled Rₓ(2π) retains the phase π under the stated half-angle and nontriviality conditions. |
+| `p-label`, `z-label`, `z-add` | [Angles](../Agda/Typed/Delorme/Angles.agda) |
+| `distant`, `orient` | [Distance](../Agda/Typed/Delorme/Distance.agda) |
+| `plain-pass`, `parity-pass`, `scalar` | [Overlap](../Agda/Typed/Delorme/Overlap.agda), [Guard](../Agda/Typed/Delorme/Guard.agda), [Scalar](../Agda/Typed/Delorme/Scalar.agda) |
+| `axis`, `commuteZ`, `sign` | [Axis](../Agda/Typed/Delorme/Axis.agda), [Commute](../Agda/Typed/Delorme/Commute.agda), [Sign](../Agda/Typed/Delorme/Sign.agda), [Stage](../Agda/Typed/Delorme/Stage.agda) |
+| `swap` (basis change), `echo` | [Reference](../Agda/Typed/Delorme/Reference.agda), [Restrict](../Agda/Typed/Delorme/Restrict.agda), [Echo](../Agda/Typed/Delorme/Echo.agda) |
+| `symmetry` | [RSym](../Agda/Typed/Delorme/RSym.agda), [ZSym](../Agda/Typed/Delorme/ZSym.agda) |
 
-Run `./check typed` with Agda 2.8.0 and standard-library 2.4. The aggregate imports the proofs and examples. Run `python3 -m unittest discover -s tests` for the additional numerical checks. These compare Definition 3.6 with complex matrix multiplication, including both Euler poles and the exact scalar. Numerical checks do not prove the real-angle formula.
+## Parameters and verification
 
-## Proof
+- [Qubit.Coefficients](../Agda/Typed/Qubit.agda) and [Coefficients.For.Data](../Agda/Typed/Delorme/Coefficients.agda) require the Hadamard and phase identities, a faithful phase character, angle and sign facts, classification of square roots of unity on the phase image and a sound Euler conversion.
+- [Angles.With.Arithmetic](../Agda/Typed/Delorme/Angles.agda) requires witnesses for equality modulo full turns and identical raw Euler coordinates for (a, 2π, b) and (a+b, 2π, 2π). Halving must commute with negation modulo 2π and send 2π to π modulo 2π.
 
-1. [Normalise the target](../Agda/Typed/Delorme/Base.agda) to a scalar followed by Z, X and Z. It suffices to recognise the identity among such forms and use inverses. This avoids choosing unique Euler angles at a pole.
-2. [Compress one more control](../Agda/Typed/Delorme/Compress.agda) to a guard phase, a lower-width word, one CX-conjugated Z, and a final lower-width word. Both Euler conversions occur at the smaller width.
-3. [Read the two sectors](../Agda/Typed/Delorme/Projection.agda). In the identity case, cancellation leaves one diagonal equation. Its [matrix entries](../Agda/Typed/Delorme/Detect.agda) force the two phases to be both zero or both π, modulo 2π. This is the diagonal instance of Lemma 1.14.
-4. [Lift the derivation](../Agda/Typed/Delorme/Derivation.agda) using tensor and sequential congruence from EquaCert. No axiom places an arbitrary equation under control. [Reference](../Agda/Typed/Delorme/Reference.agda) proves the change to the rotation expansion. [Placement](../Agda/Typed/Delorme/Placement.agda) handles the wire order on page 65 under explicit routing hypotheses. For matrix equality, [Permute](../Agda/Typed/Delorme/Permute.agda) checks the three-CX swap and the symmetry of the controls directly.
+The proof covers the completeness implication in §3.2.4. General QC completeness (Theorem 3.35), soundness of the entire presentation and construction of the analytic inputs are separate questions. The Zoo index lists this narrower result under *Related examples*.
 
-In the Agda source `P` is a scalar on the target, `Z` is diag(1, exp(iα)), `X` is H Z H, and `R` is Rₓ. Words run left to right. Angles are raw labels with a separate relation for equality modulo a period. Halving is applied to the raw label.
-
-## What remains for the published theorem
-
-- **Coefficients.** [Coefficients.For.Data](../Agda/Typed/Delorme/Coefficients.agda) and `half-neg` require an actual phase character, scalar facts, halving laws and a sound choice of Euler map. The intended instance uses real labels and complex matrices. The project does not yet construct this analytic instance.
-- **Earlier derivations.** [Local.With.admit](../Agda/Typed/Delorme/Local.agda) reduces the auxiliary rules to the 12 fields of `Requirements`. These include changing scalar and Z labels by a period, Z fusion, and local commutation, sign and conjugation identities. Their matrix soundness is already checked. The remaining task is to derive them syntactically in QC.
-- **Wire conventions.** The two [placement lemmas](../Agda/Typed/Delorme/Thesis.agda) require QC derivations of the orientation of a distant CZ and symmetry of the controls of a single Rₓ. Swap cancellation and moving the Hadamard are proved. The code expands an upward CX by Hadamard conjugation and a swap by three directed CX gates. A formal comparison of this encoding with the original free symmetric PROP is still open.
-
-The ordered transfer proves that equal matrices imply derivability under the listed hypotheses. It neither assumes completeness nor establishes general soundness of QC. The proof of the earlier derivations must be independent of this theorem.
+Run `./check typed` with Agda 2.8.0 and standard-library 2.4. The aggregate imports the theorem and both examples in safe mode. Run `python3 -m unittest discover -s tests` for additional numerical checks of the Euler formula, including both poles. Those checks do not establish the analytic inputs.

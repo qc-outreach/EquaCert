@@ -92,9 +92,10 @@ including proof that selection respects the chosen equality.
 - [RelativePhase](../Agda/Typed/RelativePhase.agda) disproves congruence
   for equality up to a common sign. The two controlled scalars have
   diagonals (1,1) and (1,−1). No common sign identifies them.
-- [Controlled one-qubit words](DELORME.md) proves completeness for an
-  auxiliary presentation at every control count. It separates the checked
-  induction from the remaining derivations for Delorme’s Theorem 3.33.
+- [Controlled one-qubit words](DELORME.md) proves the completeness
+  implication of Delorme’s Theorem 3.33 from the ten QC schemas and
+  wire coherence for every control count. The proof takes explicit
+  coefficient, Euler and angle hypotheses.
 
 ## Choose a proof strategy
 

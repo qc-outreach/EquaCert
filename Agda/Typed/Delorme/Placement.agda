@@ -110,25 +110,30 @@ module Layout (F B : Routing) where
         pair : ∀ {a c u v} → wrap a ≈ u → wrap c ≈ v → wrap (a ▷ c) ≈ u ▷ v
         pair p q = trans (sym product) (seq p q)
 
-      module At (laws : Obligations) (n : ℕ)
+      module At (n : ℕ)
+                (fb : F n ▷ B n ≈ id) (bf : B n ▷ F n ≈ id)
+                (hh : H ▷ H ≈ id)
+                (move-H : Hguard n ≈ F n ▷ H ⊗ id {suc n} ▷ B n)
+                (orient : Hguard n ▷ reverse-CX n ▷ Hguard n ≈ F n ▷ cz n ▷ B n)
+                (symmetry : ∀ a → F n ▷ Ref.controlled (suc n) (R a)
+                          ≈ Ref.controlled (suc n) (R a) ▷ F n)
                 (ih : ∀ w → ordered n w ≈ Ref.controlled n w) where
-        open Obligations laws
-        module P₀ = Conjugate (F n) (B n) (fb n) (bf n)
+        module P₀ = Conjugate (F n) (B n) (fb) (bf)
         module Raw = Ref.Successor n (Ref.controlled n)
         module New = Successor n (ordered n)
 
         square : Hguard n ▷ Hguard n ≈ id
-        square = trans (seq (move-H n) (move-H n)) (trans P₀.product
+        square = trans (seq (move-H) (move-H)) (trans P₀.product
           (trans (P₀.exchange (trans (sym interchange) (trans (par hh left-unit) tensor-id)))
-                 (trans (seq refl left-unit) (fb n))))
+                 (trans (seq refl left-unit) (fb))))
 
         module Guard = Conjugate (Hguard n) (Hguard n) square square
 
         -- In front order the guard is disjoint from the smaller circuit.
         disjoint : ∀ w → Hguard n ▷ New.placed w ≈ New.placed w ▷ Hguard n
-        disjoint w = trans (seq (move-H n) refl) (trans P₀.product
+        disjoint w = trans (seq (move-H) refl) (trans P₀.product
           (trans (P₀.exchange (commute H (ordered n w)))
-                 (trans (sym P₀.product) (seq refl (sym (move-H n))))))
+                 (trans (sym P₀.product) (seq refl (sym (move-H))))))
 
         place : ∀ w → New.placed w ≈ P₀.wrap (Raw.up w)
         place w = P₀.exchange (par refl (ih w))
@@ -136,9 +141,9 @@ module Layout (F B : Routing) where
         rotation : ∀ a → New.rotation a ≈ Raw.rotation a
         rotation a = trans (seq (place (R t))
                        (trans (seq refl (trans (seq refl (sym assoc)) (sym assoc)))
-                              (Guard.pair (orient n) (Guard.pair middle (orient n)))))
+                              (Guard.pair (orient) (Guard.pair middle (orient)))))
           (trans (seq refl (trans (seq refl P₀.product) P₀.product))
-                 (trans P₀.product (P₀.fixed (symmetry n a))))
+                 (trans P₀.product (P₀.fixed (symmetry a))))
           where
           t = half a
           middle : Guard.wrap (New.placed (R (neg t))) ≈ P₀.wrap (Raw.up (R (neg t)))
@@ -158,6 +163,18 @@ module Layout (F B : Routing) where
         word-ok [ g ]ʷ = gate-ok g
         word-ok (u • v) = seq (word-ok u) (word-ok v)
 
+    -- Expose the width-local step for proofs by simultaneous induction.
+    next : ∀ n → F n ▷ B n ≈ id → B n ▷ F n ≈ id → H ▷ H ≈ id →
+           Hguard n ≈ F n ▷ H ⊗ id {suc n} ▷ B n →
+           Hguard n ▷ reverse-CX n ▷ Hguard n ≈ F n ▷ cz n ▷ B n →
+           (∀ a → F n ▷ Ref.controlled (suc n) (R a)
+             ≈ Ref.controlled (suc n) (R a) ▷ F n) →
+           (∀ w → ordered n w ≈ Ref.controlled n w) →
+           ∀ w → ordered (suc n) w ≈ Ref.controlled (suc n) w
+    next = At.word-ok
+
     bridge : Obligations → ∀ n w → ordered n w ≈ Ref.controlled n w
     bridge laws 0 w = refl
-    bridge laws (suc n) = At.word-ok laws n (bridge laws n)
+    bridge laws (suc n) = next n (fb n) (bf n) hh (move-H n)
+      (orient n) (symmetry n) (bridge laws n)
+      where open Obligations laws
