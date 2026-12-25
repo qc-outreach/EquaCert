@@ -843,5 +843,38 @@
       "name": "idempotent",
       "url": "https://github.com/qc-outreach/EquaCert/blob/f49f9945e175552001d6e249108fd80a68e16183/Agda/Typed/Latch.agda#L75"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Coassociativity",
+    "scope": "Lemma B.6 (DInv.2). The two ways of copying a register twice agree after explicit regrouping, at all widths, in the named-control calculus.",
+    "agda": {
+      "name": "coassoc",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/b820dda97f8089b059af0192ebb8c404279a6016/Agda/Typed/Frobenius.agda#L18"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · First semi-Frobenius path",
+    "scope": "Lemma B.7 (DInv.3). Copy the first block, regroup and merge the final two blocks. This equals merging then copying, including failure on unequal blocks.",
+    "agda": {
+      "name": "frobenius-first",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/b820dda97f8089b059af0192ebb8c404279a6016/Agda/Typed/Frobenius.agda#L40"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Second semi-Frobenius path",
+    "scope": "Lemma B.7 (DInv.3). Copy the second block, reverse the regrouping and merge the first two blocks. This equals merging then copying at all widths.",
+    "agda": {
+      "name": "frobenius-second",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/b820dda97f8089b059af0192ebb8c404279a6016/Agda/Typed/Frobenius.agda#L52"
+    }
   }
 ]
