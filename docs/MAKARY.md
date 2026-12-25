@@ -39,3 +39,25 @@ matrix completeness theorem. Soundness goes in the opposite direction.
 `forward` checks the two sides of each new axiom by the existing normaliser
 at its displayed width, then pads the derivation to any larger width.
 None of those soundness checks are premises of the reduced derivations.
+
+## Symmetric wires
+
+Proposition 6.1 allows structural wire permutations. The
+[real](../Agda/Typed/Makary/Sym/Real.agda) and
+[complex](../Agda/Typed/Makary/Sym/Complex.agda) signatures each
+contain seven equations. These modules use the diagram order of
+[EquaCert’s PROP syntax](../Agda/Examples/Independence/Prop.agda).
+The first gate written is the first gate applied.
+
+The argument goes through the ordered results above. It derives
+the binary rules, including the symmetry of CZ and a three-CNOT
+expansion of SWAP, in the respective seven-rule theories.
+[RealTernary](../Agda/Typed/Makary/Sym/RealTernary.agda) recovers R16
+using the real ternary relations. The
+[real](../Agda/Typed/Makary/Sym/RealTheorem.agda) and
+[complex](../Agda/Typed/Makary/Sym/ComplexTheorem.agda) proofs then
+translate an ordered derivation back to a symmetric one. In each,
+`back` proves that encoding a circuit with the SWAP expansion and
+decoding it gives a derivably equal circuit at the same width.
+`valid` checks the defining and structural equations in the ordered
+matrix semantics. This route does not require Supplement B.

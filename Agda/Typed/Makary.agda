@@ -29,3 +29,26 @@ ordered-complex = CT.complete
 ordered-complex-sound : ∀ {n : ℕ} {u v : C.Circuit n} →
   n Complex.⊢ u ≈ v → C.⟦ u ⟧ C.≈ᵁ C.⟦ v ⟧
 ordered-complex-sound = CT.sound
+
+-- Proposition 6.1. Seven rules in each symmetric signature. Words in
+-- these two modules are in chronological (diagram) order.
+import Typed.Makary.Sym.Real as SR
+import Typed.Makary.Sym.Complex as SC
+import Typed.Makary.Sym.RealTheorem as SRT
+import Typed.Makary.Sym.ComplexTheorem as SCT
+
+symmetric-real : ∀ {n : ℕ} {u v : SR.Circuit n} →
+  SRT.⟦ u ⟧ R.≈ᵁ SRT.⟦ v ⟧ → n SR.⊢ u ≈ v
+symmetric-real = SRT.complete
+
+symmetric-real-sound : ∀ {n : ℕ} {u v : SR.Circuit n} →
+  n SR.⊢ u ≈ v → SRT.⟦ u ⟧ R.≈ᵁ SRT.⟦ v ⟧
+symmetric-real-sound = SRT.sound
+
+symmetric-complex : ∀ {n : ℕ} {u v : SC.Circuit n} →
+  SCT.⟦ u ⟧ C.≈ᵁ SCT.⟦ v ⟧ → n SC.⊢ u ≈ v
+symmetric-complex = SCT.complete
+
+symmetric-complex-sound : ∀ {n : ℕ} {u v : SC.Circuit n} →
+  n SC.⊢ u ≈ v → SCT.⟦ u ⟧ C.≈ᵁ SCT.⟦ v ⟧
+symmetric-complex-sound = SCT.sound
