@@ -35,3 +35,5 @@ import Typed.Starter
 import Typed.ControlledMatrix
 import Typed.Delorme
 import Typed.Delorme.Examples
+import Typed.Delorme.Thesis
+import Typed.Delorme.Local

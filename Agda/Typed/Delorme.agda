@@ -27,6 +27,10 @@ import Typed.ControlledMatrix S as CM
 open import Typed.Matrices S hiding (B)
 open import Data.Bool.Base using (true ; false)
 
+import Typed.Delorme.Reference A neg half π S as Ref
+import Typed.Delorme.Target A neg half π S as Target
+open Ref using () renaming (controlled to λⁿ)
+
 module Theorem (coeff : Q.Coefficients)
                (Euler : Angle → Angle → Angle → Angle × Angle × Angle × Angle)
                (data₀ : Coeff.For.Data coeff Euler) where
@@ -91,3 +95,56 @@ module Theorem (coeff : Q.Coefficients)
 
   sound : ∀ {m n} {f g : C.Circuit m n} → f ≈ g → f ≃ g
   sound = J.sound Rules check
+
+  -- Rotation-based expansion, with symmetric CZ oriented toward the target.
+  -- Halving is applied to raw parameters, before taking phases modulo 2π.
+  module Rotations (half-neg : ∀ a → half (neg a) ≈θ neg (half a)) where
+    module Aux = Ref.Presentation Euler
+    module P = Aux.In Aux.Rules
+    module D₁ = P.Proof coeff data₀ half-neg P.T.axiom
+    module H₁ = Target.With coeff Euler data₀
+    private
+      valid : J.Valid Aux.Rules
+      valid (Aux.core p) = check p
+      valid (Aux.hh n) = H₁.HH n
+      valid (Aux.swap n a) = H₁.swap n a
+      valid (Aux.fix n a) = H₁.fix n a
+      valid (Aux.echo n t) = H₁.echo n t
+
+    sound-rotations : ∀ {i j} {f g : C.Circuit i j} → f P.T.≈ g → f ≃ g
+    sound-rotations = J.sound Aux.Rules valid
+
+    semantics : ∀ n w → J.eval (λⁿ n w) ∼ CM.lift n (K.Sem.eval w)
+    semantics n w = M.trans (sound-rotations (D₁.bridge n w)) (Check.correct n w)
+
+    -- The obligation for QC/Aᵤ is to supply its derivations of the
+    -- auxiliary equations. Neither soundness nor completeness of R
+    -- is assumed here.
+    module Transfer (R : C.Rule) (prior : Aux.In.Admits R) where
+      module T = C.Theory R
+      module Proof = Aux.In.Proof R coeff data₀ half-neg prior
+      module Compiled = Over R (λ p → prior (Aux.core p))
+
+      theorem3-33 : ∀ n u v → λⁿ n u ≃ λⁿ n v → λⁿ n u T.≈ λⁿ n v
+      theorem3-33 n u v eq =
+        T.trans (Proof.bridge n u)
+          (T.trans (Compiled.complete-expanded n u v on-compiled)
+                   (T.sym (Proof.bridge n v)))
+        where
+        on-compiled = M.trans (M.sym (sound-rotations (D₁.bridge n u)))
+                     (M.trans eq (sound-rotations (D₁.bridge n v)))
+
+    -- The local auxiliary presentation has a concrete proof in both
+    -- directions for all shared control counts and all four gate families.
+    complete-rotations : ∀ n u v → λⁿ n u ≃ λⁿ n v → λⁿ n u P.T.≈ λⁿ n v
+    complete-rotations = Transfer.theorem3-33 Aux.Rules P.T.axiom
+
+    -- Corollary 3.32, including the scalar on the active sector.
+    module EulerLaw where
+      open import Relation.Binary.PropositionalEquality using (_≡_)
+      controlled-euler : ∀ n a b c {s i j k} → Euler a b c ≡ (s , i , j , k)
+        → λⁿ n (X a • Z b • X c) P.T.≈ λⁿ n (zxz s i j k)
+      controlled-euler n a b c e = complete-rotations n _ _
+        (M.trans (semantics n (X a • Z b • X c))
+         (M.trans (Check.lift-proof n (K.B.axiom (K.B.euler a b c e)))
+                  (M.sym (semantics n _))))
