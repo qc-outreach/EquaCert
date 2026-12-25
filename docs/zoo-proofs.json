@@ -964,5 +964,27 @@
       "name": "merge-natural",
       "url": "https://github.com/qc-outreach/EquaCert/blob/8cebadf08415446a96f28ca60a04dd875b7a17fe/Agda/Typed/CopyNaturality.agda#L27"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Partial inverse existence",
+    "scope": "Definition 2.3. Reversing any CNOT source circuit satisfies both partial inverse equations at all input and output widths.",
+    "agda": {
+      "name": "exists-inverse",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f96922907a725368a5b5961b7efcf54ce9b1bcba/Agda/Typed/UniqueInverse.agda#L19"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Partial inverse uniqueness",
+    "scope": "Page 261. Both partial inverse equations force the candidate to be derivably equal to the reversed circuit in the named-control calculus. The first equation alone need not suffice.",
+    "agda": {
+      "name": "unique",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f96922907a725368a5b5961b7efcf54ce9b1bcba/Agda/Typed/UniqueInverse.agda#L33"
+    }
   }
 ]
