@@ -48,6 +48,12 @@ example (n : ℕ) (a b : ℝ) :
   apply theorem3_33_fin
   exact TargetWord.controlled_iff.mpr (zGate_add a b)
 
+-- collectAxioms cannot detect extra hypotheses quantified in a type.
+-- Require the closed statement as well as the dependency audit.
+example : ∀ (n : ℕ) (u v : TargetWord),
+    denote (ordered n u) = denote (ordered n v) →
+    Derivable (ordered n u) (ordered n v) := theorem3_33_exact
+
 #check theorem3_33_exact
 
 open Lean in

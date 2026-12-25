@@ -15,7 +15,7 @@ def rGate (x : ℝ) : Mat₂ := pGate (-(x / 2)) * xGate x
 
 theorem pGate_apply (x : ℝ) (i j : Fin 2) :
     pGate x i j = if i = j then cis x else 0 := by
-  by_cases h : i = j <;> simp [pGate, Matrix.one_apply, h]
+  by_cases h : i = j <;> simp [pGate, h]
 
 private theorem rAdd (a b : ℝ) : rGate a * rGate b = rGate (a + b) := by
   unfold rGate
