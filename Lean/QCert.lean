@@ -26,4 +26,5 @@ import QCert.Control.Level
 import QCert.Control.Conjugation
 import QCert.Control.Induction
 import QCert.Delorme.Sectors
-import QCert.Delorme.Placement
+import QCert.Circuit.Agreement
+import QCert.Delorme.EquaCert

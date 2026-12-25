@@ -33,6 +33,17 @@ The [circuit definitions](QCert/Circuit/Basic.lean) and the
 used in these proofs. The repository includes generated Lean proof terms.
 You can check them without running their generators.
 
+## Prove completeness for a fragment
+
+Start with [ScalarPhase](QCert/Examples/ScalarPhase.lean). It gives a complete
+example of a real-angle language in one file. [CompleteOn](QCert/CompleteOn.lean)
+separates the family of words from the ambient rewrite theory.
+
+For circuits with controls, the [Delorme walkthrough](../docs/DELORME.md)
+explains how to reuse the local gate calculations, routing, induction and
+sector proofs. The [native theorem](QCert/Delorme/EquaCert.lean) uses
+`GateOps.eval` and `PropPresentation.Proves` directly.
+
 ## Choose a larger build
 
 | Scope | Command |

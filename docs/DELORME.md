@@ -11,6 +11,47 @@ denote (ordered n u) = denote (ordered n v) →
 
 The premise compares the complex matrices of the **expanded primitive circuits**. The conclusion is a derivation on the same `Fin (n+1)` wires. No additional angle, Euler, coefficient, routing or circuit hypotheses remain. This is the completeness implication in §3.2.4. It makes no claim about general QC completeness (Theorem 3.35) or soundness of every axiom.
 
+## EquaCert circuit interface
+
+[**Delorme.Placement.theorem3_33_native**](../Lean/QCert/Delorme/EquaCert.lean#L48)
+is the same implication for the routed circuits. After opening
+`Delorme.Placement`, its statement reads
+
+```lean
+ops.eval (n+1) (circuit n u) = ops.eval (n+1) (circuit n v) →
+  theory.Proves (n+1) (circuit n u) (circuit n v)
+```
+
+[Placement](../Lean/QCert/Delorme/Placement.lean) routes a gate on any two
+distinct wires through adjacent swaps on the same register. The PROP uses
+one instance per *source equation* at its original width, including the
+wire laws, together with the standard PROP structure. The translation
+takes proof steps forward. It does not assert minimality or an equivalence
+of the two presentations. The named-wire theorem still derives its conclusion
+from the original source rules alone.
+
+The source matrix uses input indices first. EquaCert uses output indices first.
+`eval_route_eq` proves that transposing the native matrix gives exactly the
+source matrix for **every** primitive word. The proof uses no complex
+conjugation or quotient by global phase. `complete_native` allows spectator
+wires and arbitrary placements.
+
+## Reusing the proof
+
+| What a new language supplies | What EquaCert provides |
+|---|---|
+| An encoding and equations | [CompleteOn](../Lean/QCert/CompleteOn.lean) and equality in the presented monoid |
+| Labels and gate identities | [Real phases](../Lean/QCert/Quantum/Phase.lean), [periods](../Lean/QCert/Quantum/Periods.lean), [rotations](../Lean/QCert/Quantum/Rotation.lean) and [scalar interchange](../Lean/QCert/Minimality/Comm.lean) |
+| The empty case and a fresh-control step | [Induction for a family of invariants](../Lean/QCert/Control/Induction.lean) |
+| The action of each compiled gate | [Sector composition and target recovery](../Lean/QCert/Control/Sector.lean) and [two-level embedding](../Lean/QCert/Control/Level.lean) |
+| Local gates and their behaviour under swap | [Routing](../Lean/QCert/Circuit/Routing.lean) and [proof translation](../Lean/QCert/Circuit/Placed.lean) |
+| Agreement on local gate actions | [Agreement for whole circuits](../Lean/QCert/Circuit/Agreement.lean) |
+
+[ScalarPhase](../Lean/QCert/Examples/ScalarPhase.lean) is a small independent
+example with two equations. Delorme's Euler convention, the controlled
+expansion and the induction step specific to the ten schemas stay in the
+Delorme modules.
+
 ## Checking the concrete theorem
 
 From the repository root, use the [pinned Lean toolchain](../Lean/lean-toolchain).
@@ -18,7 +59,7 @@ From the repository root, use the [pinned Lean toolchain](../Lean/lean-toolchain
 ```sh
 cd Lean
 lake exe cache get
-lake build QCert.Delorme.Placement QCert.Examples.ScalarPhase QCert.Minimality.Derive QCert.Minimality.QutritClifford.Refine
+lake build QCert.Delorme.EquaCert QCert.Examples.ScalarPhase QCert.Minimality.Derive QCert.Minimality.QutritClifford.Refine
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean
 ```
 

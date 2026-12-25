@@ -1,5 +1,5 @@
 import QCert.Examples.ScalarPhase
-import QCert.Delorme.Placement
+import QCert.Delorme.EquaCert
 
 /-! Audit both the closed theorem and the concrete analytic witness. -/
 
@@ -55,7 +55,7 @@ example : ∀ (n : ℕ) (u v : TargetWord),
     denote (ordered n u) = denote (ordered n v) →
     QCert.Derivable Equation (ordered n u) (ordered n v) := theorem3_33_exact
 
-example (n : ℕ) : QCert.CompleteOn Equation (ordered n) ((fun w => denote (ordered n w))) :=
+example (n : ℕ) : QCert.CompleteOn Equation (ordered n) (fun w => denote (ordered n w)) :=
   theorem3_33_exact n
 
 -- End-to-end native PROP and operator types, with no auxiliary premises.
@@ -65,18 +65,34 @@ example (n : ℕ) (u v : TargetWord)
     Placement.theory.Proves (n+1) (Placement.route (ordered n u)) (Placement.route (ordered n v)) :=
   Placement.complete (controlWires_nodup n) (last_not_control n) u v h
 
+open Placement in
+example : ∀ (n : ℕ) (u v : TargetWord),
+    ops.eval (n+1) (circuit n u) = ops.eval (n+1) (circuit n v) →
+    theory.Proves (n+1) (circuit n u) (circuit n v) := theorem3_33_native
+
+-- Pin the transpose convention on every routed word, including spectator wires.
+example (n : ℕ) (w : Circuit (Fin n)) :
+    (Placement.ops.eval n (Placement.route w)).transpose = denote w :=
+  Placement.eval_route_eq w
+
 #check theorem3_33_exact
+#check Placement.theorem3_33_native
 
 open Lean in
 run_cmd do
   -- Direct invocation re-reads the Agda source even with cached imports.
   unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
-  for decl in [``completeOrdered, ``QCert.Control.complete_of_sectors,
-      ``QCert.Control.Controlled.toLevel, ``Placement.complete, ``Placement.matrix_route, ``Placement.route_derivation,
+  for decl in [``Placement.theorem3_33_native, ``Placement.complete_native,
+      ``Placement.completeOn, ``Placement.agrees, ``Placement.eval_route_eq,
+      ``completeOrdered, ``QCert.Control.complete_of_sectors,
+      ``QCert.Control.Controlled.toLevel, ``Placement.complete, ``Placement.matrix_route,
+      ``Placement.route_derivation,
       ``QCert.Examples.ScalarPhase.complete, ``QCert.Examples.ScalarPhase.move,
-      ``QCert.Minimality.comm_apart_of_scalarsCommute, ``theorem3_33_exact, ``theorem3_33_compiled, ``denote_ordered_level, ``eval_compile,
-      ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
+      ``QCert.Minimality.comm_apart_of_scalarsCommute, ``theorem3_33_exact, ``theorem3_33_compiled,
+      ``denote_ordered_level, ``eval_compile,
+      ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex,
+      ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl
     for ax in used do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
