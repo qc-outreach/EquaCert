@@ -31,3 +31,4 @@ import Typed.DyadicTests
 import Typed.Spiders
 import Typed.Compilation
 import Typed.Starter
+import Typed.Rig
