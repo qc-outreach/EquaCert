@@ -570,6 +570,50 @@
     }
   },
   {
+    "family": "qubit",
+    "result": "orderedQ",
+    "kind": "circuit-presentation",
+    "title": "Makary · Ordered complex Clifford",
+    "scope": "Propositions 3.1 and 3.2. Eight equations, exact phase, all widths. No minimality claim.",
+    "agda": {
+      "name": "ordered-complex",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/831dcaede72533c7b5cbcc383d2279626f0cfd3a/Agda/Typed/Makary.agda#L25"
+    }
+  },
+  {
+    "family": "real",
+    "result": "orderedR",
+    "kind": "circuit-presentation",
+    "title": "Makary · Ordered real Clifford",
+    "scope": "Propositions 3.1 and 3.2. Ten equations, exact sign, all widths. No minimality claim.",
+    "agda": {
+      "name": "ordered-real",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/831dcaede72533c7b5cbcc383d2279626f0cfd3a/Agda/Typed/Makary.agda#L17"
+    }
+  },
+  {
+    "family": "qubit",
+    "result": "makqubit",
+    "kind": "circuit-presentation",
+    "title": "Makary · Symmetric complex Clifford",
+    "scope": "Proposition 6.1. Seven equations, structural SWAP, exact phase, all widths. No minimality claim.",
+    "agda": {
+      "name": "symmetric-complex",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/831dcaede72533c7b5cbcc383d2279626f0cfd3a/Agda/Typed/Makary.agda#L48"
+    }
+  },
+  {
+    "family": "real",
+    "result": "makreal",
+    "kind": "circuit-presentation",
+    "title": "Makary · Symmetric real Clifford",
+    "scope": "Proposition 6.1. Seven equations, structural SWAP, exact sign, all widths. No minimality claim.",
+    "agda": {
+      "name": "symmetric-real",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/831dcaede72533c7b5cbcc383d2279626f0cfd3a/Agda/Typed/Makary.agda#L40"
+    }
+  },
+  {
     "family": "mixedtoffoli",
     "result": null,
     "kind": "pilot",
