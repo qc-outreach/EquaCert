@@ -909,5 +909,38 @@
       "name": "universal",
       "url": "https://github.com/qc-outreach/EquaCert/blob/110f805b834780127a2fe78d1dde9ef4c9f555f8/Agda/Typed/Meets.agda#L75"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Restriction laws R.1 and R.2",
+    "scope": "Definition 2.1, p. 260. Domain tests respect derivability. Testing a source circuit before running it preserves that circuit, and domain tests on a common input commute (restrict₂).",
+    "agda": {
+      "name": "restrict₁",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/dae43062333579c6070616e1cb3f4d220f6c7873/Agda/Typed/Restriction.agda#L19"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Restriction law R.3",
+    "scope": "The domain of a test followed by a circuit is the intersection of their domains. The tested circuit and the following circuit may have different output widths.",
+    "agda": {
+      "name": "restrict₃",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/dae43062333579c6070616e1cb3f4d220f6c7873/Agda/Typed/Restriction.agda#L28"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Restriction law R.4",
+    "scope": "For composable source circuits U and V, moving the domain test for V before U requires testing the domain of the composite. The equation is derived in the named-control calculus.",
+    "agda": {
+      "name": "restrict₄",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/dae43062333579c6070616e1cb3f4d220f6c7873/Agda/Typed/Restriction.agda#L44"
+    }
   }
 ]
