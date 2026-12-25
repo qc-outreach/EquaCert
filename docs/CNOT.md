@@ -140,8 +140,9 @@ including differing output widths, failures in both orders and zero inputs.
 affine graph of the identity. Its reverse merges equal blocks and rejects
 unequal ones. It uses only source gates. The lemma `copy-agrees` compares
 its action on bits with the earlier routed copy diagram. This is a semantic
-comparison across the two languages. Within the source presentation,
-`copy-merge` derives the special law by reusing the graph left inverse.
+comparison across the two languages. For these source circuits,
+`copy-merge` uses the graph left inverse to derive the special law in
+the named-control calculus.
 
 For an endomorphism E, copy the input, apply E to the first block and
 merge the blocks. [Definition B.9](https://arxiv.org/pdf/1707.02348#page=18)
