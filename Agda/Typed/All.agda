@@ -39,3 +39,5 @@ import Typed.AffineGraph
 import Typed.CNOT.Dagger
 import Typed.GraphInverse
 import Typed.DomainTests
+import Typed.CNOT.SourceCopy
+import Typed.Latch

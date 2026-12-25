@@ -133,3 +133,33 @@ the calculus has inverse products.
 
 Run `./check Agda/Typed/DomainTests.agda` for the proof and direct tests,
 including differing output widths, failures in both orders and zero inputs.
+
+## Latchable circuits
+
+[SourceCopy](../Agda/Typed/CNOT/SourceCopy.agda) implements copying as the
+affine graph of the identity. Its reverse merges equal blocks and rejects
+unequal ones. It uses only source gates. The lemma `copy-agrees` compares
+its action on bits with the earlier routed copy diagram. This is a semantic
+comparison across the two languages. Within the source presentation,
+`copy-merge` derives the special law by reusing the graph left inverse.
+
+For an endomorphism E, copy the input, apply E to the first block and
+merge the blocks. [Definition B.9](https://arxiv.org/pdf/1707.02348#page=18)
+calls E latchable if this circuit is derivably equal to E.
+[Latch](../Agda/Typed/Latch.agda) uses this equation with the source
+copy and merge above. Its `fixes` and `latchable` prove both directions of
+a useful criterion. Every successful run must return the original input.
+Failed runs are allowed.
+
+- [Proposition B.12](https://arxiv.org/pdf/1707.02348#page=19).
+  `domain-latchable` applies the criterion to U followed by its reverse.
+- [Lemma B.10](https://arxiv.org/pdf/1707.02348#page=18).
+  `idempotent` proves that repeating a latchable circuit has no effect
+  beyond the first run. For `commute`, replace each latchable circuit by
+  its domain test using `as-domain`, then use Inv.3. That proof on branch
+  12c is independent of the latch equations.
+
+Run `./check Agda/Typed/Latch.agda`. Regression tests include successful
+and failed assertions, both zero-wire outcomes and the counterexample
+SWAP on 01. The proof does not establish all the inverse product laws
+of Theorem B.15.
