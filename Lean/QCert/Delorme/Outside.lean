@@ -51,10 +51,10 @@ private theorem outside {s : List I} {d : G} (h : Away q d s) (hl : l.Nodup)
     have guard (y : ℝ) := (ih hl hb tail y).2.1
     have rotation (y : ℝ) : Commute d (q.rx l t y) := (ih hl ht old y).2.2.2
     have hh := h.had b mb
-    have cz : Commute d (q.cz t b) :=
-      (hh.mul_right (h.cx t mt b mb tb)).mul_right hh
+    have c := h.cx t mt b mb tb
+    have mid := ((rotation (x/2)).mul_right hh).mul_right c
     have he : Commute d (q.rx (b :: l) t x) :=
-      (((rotation (x/2)).mul_right cz).mul_right (rotation (-(x/2)))).mul_right cz
+      ((mid.mul_right (rotation (-(x/2)))).mul_right c).mul_right hh
     have th := h.had t mt
     exact ⟨guard x, (guard (x/2)).mul_right ((th.mul_right he).mul_right th),
       (guard (x/2)).mul_right he, he⟩
@@ -89,6 +89,10 @@ private theorem awayCX (ha : a ∉ l) (hb : b ∉ l) (ab : a ≠ b) : Away q (q.
 
 private theorem awayCZ (ha : a ∉ l) (hb : b ∉ l) (ab : a ≠ b) : Away q (q.cz a b) l :=
   mulAway (mulAway (r.awayH hb) (r.awayCX ha hb ab)) (r.awayH hb)
+
+theorem farRx (hl : l.Nodup) (ht : t ∉ l) (ha : a ∉ l) (ne : a ≠ t) (x : ℝ) :
+    Commute (q.h a) (q.rx l t x) :=
+  (outside (r.awayH (a := a) (l := t :: l) (by simp [ne, ha])) hl ht (fun _ e => e) x).2.2.2
 
 theorem farH (hl : l.Nodup) (ht : t ∉ l) (ha : a ∉ l) (ne : a ≠ t) (x : ℝ) :
     Commute (q.h a) ((q.ctrl l t).z x) :=

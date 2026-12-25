@@ -38,13 +38,13 @@ private theorem zCancel (a : ℝ) : zGate a * zGate (-a) = 1 := by
   rw [zAdd, add_neg_cancel]
   apply Matrix.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [zGate, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [zGate]
 
 private theorem xCancel (a : ℝ) : xGate a * xGate (-a) = 1 := by
   rw [xAdd, add_neg_cancel]
   apply Matrix.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [xGate, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [xGate]
 
 private theorem oppositeZ (a : ℝ) :
     xGate π * zGate (-a) * xGate π = cis (-a) • zGate a := by

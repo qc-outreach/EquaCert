@@ -18,7 +18,7 @@ variable {G : Type} [Monoid G]
 
 @[simp] theorem zGate_zero : zGate 0 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [zGate, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [zGate]
 
 @[simp] theorem xGate_zero : xGate 0 = 1 := by
   ext i j
@@ -231,8 +231,8 @@ private theorem paired_word (A : Triple G) {u m} (w : Word A u m) :
 private theorem detect {s a b c : ℝ} (h : pGate s * zGate a * xGate b * zGate c = 1) :
     cis s = 1 ∧ cis b = 1 ∧ cis (a + c) = 1 := by
   have off := congrArg (fun m : Mat₂ => m 0 1) h
-  simp [pGate, smul_mul_assoc, zGate, xGate, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.one_apply, sub_eq_zero] at off
+  simp [pGate, zGate, xGate, Matrix.mul_apply, Fin.sum_univ_two,
+    sub_eq_zero] at off
   have hb : cis b = 1 := by symm; exact off
   have hx : xGate b = 1 := gate_rules.xUnit hb
   rw [hx, mul_one, mul_assoc, zGate_add, pGate, smul_mul_assoc, one_mul] at h

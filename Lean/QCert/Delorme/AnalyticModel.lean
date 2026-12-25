@@ -14,10 +14,11 @@ abbrev Same {α : Type} (x y : α) := x = y
 abbrev suc := Nat.succ
 local notation "ℕ" => Nat
 
+def sharedSource : String := include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda"
+
 open Lean Elab Command in
 run_cmd do
-  let src := include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda"
-  let [_, fields] := src.splitOn "record AnalyticModel : Set₁ where\n  field\n"
+  let [_, fields] := sharedSource.splitOn "record AnalyticModel : Set₁ where\n  field\n"
     | throwError "expected one complete AnalyticModel field block"
   let decl := "structure AnalyticModel where\n" ++ fields
   match Parser.runParserCategory (← getEnv) `command decl with

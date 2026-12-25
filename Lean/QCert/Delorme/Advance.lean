@@ -45,7 +45,7 @@ theorem rotationCore (good : Faithful (q.ctrl l t)) (hl : l.Nodup) (ha : a ∉ l
   have hv : Commute (U.p (y/2)) (U.x y * q.cz a t) :=
     (Faithful.pc good _ (.x y)).mul_right (r.scalarFar hl ha ht ne _).symm
   have canc := Faithful.pn good (y/2)
-  rw [rx, rx_eq_rot good, rx_eq_rot good, r.orient ne]
+  rw [q.rx_echo x (wfix (r.hhId a) (r.farRx hl ht ha ne _)), rx_eq_rot good, rx_eq_rot good, r.orient ne]
   change U.p (-(y/2)) * U.x y * q.cz a t * (U.p (-(-y/2)) * U.x (-y)) * q.cz a t =
     U.x y * wrap (q.cz a t) (U.x (-y))
   rw [neg_div, neg_neg, mul_assoc (U.p _), ← mul_assoc _ (U.p _),

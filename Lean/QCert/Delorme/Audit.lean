@@ -1,4 +1,4 @@
-import QCert.Delorme.Completeness
+import QCert.Delorme.Sectors
 
 /-! Audit both the closed theorem and the concrete analytic witness. -/
 
@@ -33,11 +33,30 @@ example (f : Mat₂) : realComplex.entry f false true = f 0 1 := rfl
 example (f : Mat₂) : realComplex.entry f true false = f 1 0 := rfl
 example (f : Mat₂) : realComplex.entry f true true = f 1 1 := rfl
 
-#check theorem3_33_fin
+-- A full turn becomes a relative phase under a positive control.
+open scoped Real in
+example (n : ℕ) : Derivable (ordered n (.rx (2 * π))) (ordered n (.scalar π)) := by
+  apply theorem3_33_fin
+  apply TargetWord.controlled_iff.mpr
+  have x : xGate (2 * π) = 1 := by
+    simpa only [xGate, cis_zero, cis_two_pi] using xGate_zero
+  rw [TargetWord.matrix, TargetWord.matrix, x, mul_one, mul_div_cancel_left₀ _ (by norm_num)]
+  simp [pGate, cis_neg]
+
+example (n : ℕ) (a b : ℝ) :
+    Derivable (ordered n (.seq (.z a) (.z b))) (ordered n (.z (a+b))) := by
+  apply theorem3_33_fin
+  exact TargetWord.controlled_iff.mpr (zGate_add a b)
+
+#check theorem3_33_exact
 
 open Lean in
 run_cmd do
-  for decl in [``theorem3_33_fin, ``theorem3_33, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
+  -- Direct invocation re-reads the Agda source even with cached imports.
+  unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
+    throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
+  for decl in [``theorem3_33_exact, ``theorem3_33_compiled, ``eval_compile,
+      ``theorem3_33_fin, ``theorem3_33, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl
     for ax in used do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

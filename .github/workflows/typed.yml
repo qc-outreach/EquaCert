@@ -69,4 +69,6 @@ jobs:
             Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
             Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
       - name: Verify the closed completeness theorem and audit its axiom dependencies
-        run: lake build QCert.Delorme.Audit
+        run: |
+          lake build QCert.Delorme.Sectors
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean

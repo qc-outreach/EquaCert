@@ -29,7 +29,7 @@ theorem bank (l : List I) (hl : l.Nodup) : Bank q l := by
       plain := fun ha ht => r.nextPlain r.links d hl hb ha ht
       par := fun ha ht => r.nextPar r.links d hl hb ha ht
       raw := fun ha ht => r.nextRaw r.links d hl hb ha ht
-      old := fun ha ht => r.nextOld r.links d hl hb ha ht }
+      old := fun ha ht => r.nextOld hl hb ha ht }
 
 theorem complete (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l) :
     Faithful (q.ctrl l t) := (r.bank l hl).good ht

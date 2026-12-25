@@ -71,7 +71,15 @@ def rot (A : Triple G) (a : ℝ) := A.p (-(a/2)) * A.x a
 /-- Definition 3.9 uses the two literal lower-width rotations. -/
 def rx : List I → I → ℝ → G
   | [], t, x => rot (q.base t) x
-  | b :: l, t, x => rx l t (x/2) * q.cz t b * rx l t (-(x/2)) * q.cz t b
+  | b :: l, t, x => rx l t (x/2) * q.h b * q.c t b * rx l t (-(x/2)) * q.c t b * q.h b
+
+theorem rx_echo {b t : I} {l : List I} (x : ℝ)
+    (fix : wrap (q.h b) (q.rx l t (-(x/2))) = q.rx l t (-(x/2))) :
+    q.rx (b :: l) t x = q.rx l t (x/2) * q.cz t b * q.rx l t (-(x/2)) * q.cz t b := by
+  calc
+    _ = q.rx l t (x/2) * q.h b * q.c t b * wrap (q.h b) (q.rx l t (-(x/2))) * q.c t b * q.h b := by
+      rw [fix, rx]
+    _ = _ := by simp only [cz, wrap, mul_assoc]
 
 def ctrl : List I → I → Triple G
   | [], t => q.base t

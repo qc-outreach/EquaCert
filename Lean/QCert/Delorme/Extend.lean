@@ -72,9 +72,8 @@ theorem nextPlain (L : Links q) (d : Bank q l) (hl : l.Nodup) (hb : b ∉ l)
   rw [r.diagonal d hl hb ha ab.symm]
   exact (guard.mul_left (target _)).mul_left (wpush (r.csq ab.symm) cx (target _).symm).symm
 
--- Keep the same arguments as the other steps. Here disjointness alone suffices.
-set_option linter.unusedVariables false in
-theorem nextOld (L : Links q) (d : Bank q l) (hl : l.Nodup) (hb : b ∉ l)
+-- The old scalar only requires disjointness.
+theorem nextOld (hl : l.Nodup) (hb : b ∉ l)
     (ha : a ∉ b :: l) (ht : t ∉ b :: l) (ne : a ≠ t) (x : ℝ) :
     Commute (q.c a t) ((q.ctrl (b :: l) t).p x) := by
   obtain ⟨ab, ha⟩ := splitCons ha

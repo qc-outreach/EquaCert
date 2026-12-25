@@ -110,7 +110,7 @@ theorem Gates.map_rx (q : Gates I G) (f : G →* H) (l : List I) (t : I) (a : �
   | nil => simp only [rx, base, rot, map, wrap, map_mul]
   | cons b l ih =>
     rw [rx, rx, ih, ih]
-    simp only [cz, map, wrap, map_mul]
+    simp only [map, map_mul]
 
 /-- Control expansion commutes with any interpretation of concatenation. -/
 theorem Gates.map_ctrl (q : Gates I G) (f : G →* H) (l : List I) (t : I) :
