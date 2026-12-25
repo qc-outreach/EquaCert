@@ -986,5 +986,16 @@
       "name": "unique",
       "url": "https://github.com/qc-outreach/EquaCert/blob/f96922907a725368a5b5961b7efcf54ce9b1bcba/Agda/Typed/UniqueInverse.agda#L33"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Idempotent circuits",
+    "scope": "Page 261 and Definition B.9. At every width a source endomorphism is idempotent iff it equals its own domain test iff it satisfies the latch equation, using named-control derivability.",
+    "agda": {
+      "name": "characterise",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/278277acd3dfd8a72441988697e7d815f81fab77/Agda/Typed/Idempotents.agda#L44"
+    }
   }
 ]
