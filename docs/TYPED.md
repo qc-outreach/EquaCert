@@ -87,7 +87,7 @@ including proof that selection respects the chosen equality.
   In the sign model, controlling a minus sign once gives Z and twice gives
   CZ. The proof checks the CZ truth table and derives cancellation of
   both gates. This concrete model uses ordinary Agda pattern matching on
-  equal natural-number indices. It, PhaseLayers and the aggregate index use `--safe`
+  equal natural-number indices. It, PhaseLayers, Optics and the aggregate index use `--safe`
   without the optional cubical compatibility flag.
 - [RelativePhase](../Agda/Typed/RelativePhase.agda) disproves congruence
   for equality up to a common sign. The two controlled scalars have
@@ -122,3 +122,23 @@ Three examples illustrate the scope of these methods.
 To prove a **minimum** count, apply the lower bound to every permitted
 competitor and exhibit a matching complete presentation. Independence
 by itself gives no such bound.
+
+## Applications and limits
+
+| Entry point | Checked claim | Scope |
+| --- | --- | --- |
+| [Matrices](../Agda/Typed/Matrices.agda) and [BlockControl](../Agda/Typed/BlockControl.agda) | A model and a compatible controlled operation | Rectangular binary-register matrices over a commutative semiring, including zero wires |
+| [Qubit](../Agda/Typed/Qubit.agda) | Sound cancellation of H and CX, phase and scalar fusion and units | Six rule schemata under the explicit `Coefficients` assumptions. No proof of analytic identities or universal QC completeness |
+| [Dyadic](../Agda/Typed/Dyadic.agda) | Soundness, normalisation, completeness and a proof-producing decision procedure | CX and Rₖ at any width and precision. Two block comparison rules with semantic side conditions |
+| [ValueControl](../Agda/Typed/ValueControl.agda) | Value-selected branches respect identity, composition and equality | Partial basis maps on registers over Fin d |
+| [Channels](../Agda/Typed/Channels.agda) | Measurement and re-encoding give idempotent dephasing, which preserves trace | Matrix indices encode classical bits and one-qubit matrix units. No type-level separation of classical and quantum wires or general CPTP theorem |
+| [Spiders](../Agda/Typed/Spiders.agda) | Z-spider identity and serial fusion across any positive number of shared wires | Arbitrary exterior arities, multiplicative coefficients. A subset of ZX |
+| [Optics](../Agda/Typed/Optics.agda) | Soundness and completeness for independent number-phase shifts | Any finite number of modes, unbounded number-basis occupations, no mode mixing or analytic completion |
+
+The dyadic algorithm first derives a diagonal block followed by a linear
+block. The rules compare linear blocks by their action on bits and
+diagonal blocks by their exponents modulo 2ᵏ. Neither rule directly
+compares mixed circuits. These comparisons can take exponential time.
+This is a different presentation from the finite lists in the Zoo.
+[Four executable checks](../Agda/Typed/DyadicTests.agda) distinguish
+control and target phases and check the period of T.

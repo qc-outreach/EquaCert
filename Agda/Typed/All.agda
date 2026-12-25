@@ -20,3 +20,12 @@ import Typed.Proofs
 import Typed.PhaseLayers
 import Typed.Independence
 import Typed.LowerBound
+import Typed.Matrices
+import Typed.BlockControl
+import Typed.Qubit
+import Typed.Channels
+import Typed.Optics
+import Typed.Dyadic
+import Typed.ValueControl
+import Typed.DyadicTests
+import Typed.Spiders
