@@ -23,28 +23,11 @@ def lifted (U V : Triple G) (g : ℝ → G) : Triple G where
   z := tz U V g
   x := fun a => g (a / 2) * U.x (a / 2) * tz U V g π * U.x (-(a / 2)) * tz U V g π
 
-private theorem zAdd (a b : ℝ) : zGate a * zGate b = zGate (a + b) := by
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [zGate, Matrix.mul_apply, Fin.sum_univ_two, cis_add]
-
-private theorem xAdd (a b : ℝ) : xGate a * xGate b = xGate (a + b) := by
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;>
-    simp [xGate, Matrix.mul_apply, Fin.sum_univ_two, cis_add] <;> ring
-
 private theorem zCancel (a : ℝ) : zGate a * zGate (-a) = 1 := by
-  rw [zAdd, add_neg_cancel]
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [zGate]
+  rw [zGate_add, add_neg_cancel, zGate_zero]
 
 private theorem xCancel (a : ℝ) : xGate a * xGate (-a) = 1 := by
-  rw [xAdd, add_neg_cancel]
-  apply Matrix.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [xGate]
+  rw [xGate_add, add_neg_cancel, xGate_zero]
 
 private theorem oppositeZ (a : ℝ) :
     xGate π * zGate (-a) * xGate π = cis (-a) • zGate a := by
@@ -70,7 +53,7 @@ private theorem zSectors {U V : Triple G} {g : ℝ → G} (a : ℝ) :
     Sectors U V g (tz U V g a) 1 (zGate a) := by
   have w : Sectors U V g (tz U V g a) _ _ :=
     ((Sectors.guard (a / 2)).mul (.plain (.z (a / 2)))).mul (.parity (.z (-(a / 2))))
-  rw [one_mul, zCancel, oppositeZ, factor zGate zAdd] at w
+  rw [one_mul, zCancel, oppositeZ, factor zGate zGate_add] at w
   exact w
 
 private theorem xSectors {U V : Triple G} {g : ℝ → G} (a : ℝ) :
@@ -80,7 +63,7 @@ private theorem xSectors {U V : Triple G} {g : ℝ → G} (a : ℝ) :
       (.plain (.x (-(a / 2))))).mul (zSectors π)
   rw [one_mul, mul_one, mul_one, xCancel,
       mul_assoc (pGate _ * xGate _ * zGate _), mul_assoc (pGate _ * xGate _),
-      ← mul_assoc (zGate _), oppositeX, factor xGate xAdd] at w
+      ← mul_assoc (zGate _), oppositeX, factor xGate xGate_add] at w
   exact w
 
 theorem liftedWord {U V : Triple G} {g : ℝ → G} {u m}

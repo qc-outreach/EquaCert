@@ -22,5 +22,8 @@ import QCert.Minimality.Comm
 import QCert.Quantum.Rotation
 import QCert.Circuit.Placed
 import QCert.Circuit.Routing
+import QCert.Control.Level
+import QCert.Control.Conjugation
+import QCert.Control.Induction
 import QCert.Delorme.Sectors
 import QCert.Delorme.Placement

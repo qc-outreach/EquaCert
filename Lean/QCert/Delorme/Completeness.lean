@@ -1,3 +1,4 @@
+import QCert.Control.Level
 import QCert.CompleteOn
 import QCert.Delorme.Derive
 import QCert.Delorme.Induction
@@ -109,9 +110,11 @@ end TargetWord
 uncontrolled target matrix as the observable. -/
 theorem completeOnTarget (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l) :
     QCert.CompleteOn Equation (fun w : TargetWord => w.compile l t) TargetWord.matrix := by
-  have f : Faithful ((quotientGates I).ctrl l t) := (quotientRules I).complete l t hl ht
-  apply QCert.CompleteOn.of_quotient
-  exact fun u v h => f.same (u.projected f) (v.projected f) h
+  refine (quotientRules I).bankInvariant.completeOn (Γ := Equation)
+    (fun l t w => w.compile l t) TargetWord.matrix ?_ l t hl ht
+  intro l' t' d h u v e
+  have f : Faithful ((quotientGates I).ctrl l' t') := d.good h
+  exact f.same (u.projected f) (v.projected f) e
 
 /-- For distinct controls and a fresh target, exact equality of the controlled
     matrices gives a derivation between the two primitive circuits. -/
@@ -121,13 +124,7 @@ theorem theorem3_33 (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l)
   exact (completeOnTarget l t hl ht).of_reflection
     (fun w => w.controlled l.length) (fun _ _ => TargetWord.controlled_iff.mp) u v h
 
-def controlWires (n : ℕ) := ((List.finRange n).map Fin.castSucc).reverse
-
-theorem controlWires_nodup (n : ℕ) : (controlWires n).Nodup :=
-  List.nodup_reverse.mpr ((List.nodup_finRange n).map (Fin.castSucc_injective n))
-
-theorem last_not_control (n : ℕ) : Fin.last n ∉ controlWires n := by
-  simp [controlWires, Fin.castSucc_ne_last]
+export QCert.Control (controlWires controlWires_nodup last_not_control)
 
 /-- The ordered instance uses exactly n controls and one target, so even
     intermediate steps of a derivation cannot introduce ancillary wires. -/

@@ -70,7 +70,7 @@ def matrix (w : QCert.Circuit Gate n) : QCert.Op ℂ 2 n :=
   fun i j => (actions n).eval id w (fun k => if k = j then 1 else 0) i
 
 theorem matrix_route (w : Circuit (Fin n)) : matrix (route w) = denote w := by
-  unfold matrix denote
+  unfold matrix denote QCert.Control.toMatrix
   rw [eval_route]
   funext i j
   apply congrArg (fun f => runCircuit w f i)

@@ -17,48 +17,10 @@ open scoped Real Classical
 open Function (update)
 variable {I : Type} [DecidableEq I] {t b : I} {l : List I}
 
-def live (l : List I) (s : Bits I) := ∀ i ∈ l, s i = 1
-
-def block (l : List I) (s : Bits I) (m : Mat₂) : Mat₂ :=
-  if live l s then m else 1
-
-theorem block_update (ht : t ∉ l) (s : Bits I) (j : Fin 2) (m : Mat₂) :
-    block l (update s t j) m = block l s m := by
-  have h (i : I) (hi : i ∈ l) : update s t j i = s i :=
-    Function.update_of_ne (by rintro rfl; exact ht hi) _ _
-  have e : live l (update s t j) ↔ live l s :=
-    ⟨fun p i hi => (h i hi).symm.trans (p i hi), fun p i hi => (h i hi).trans (p i hi)⟩
-  simp only [block, e]
-
-def Sector (t : I) (s : Bits I) (u : Op I) (m : Mat₂) : Prop :=
-  ∀ (f : State I) (i : Fin 2), u f (update s t i) = act t m f (update s t i)
-
+export QCert.Control (live block block_update Sector activeRow)
 namespace Sector
-variable {s : Bits I} {u v : Op I} {m n : Mat₂}
-
-theorem apply (p : Sector t s u m) (f : State I) : u f s = act t m f s := by
-  simpa only [Function.update_eq_self] using p f (s t)
-
-theorem mul (p : Sector t s u m) (q : Sector t s v n) : Sector t s (u * v) (m * n) := by
-  intro f i
-  change u (v f) _ = _
-  rw [p, ← act_mul]
-  simp only [act, Function.update_idem, q f]
-
-theorem one (t : I) (s : Bits I) : Sector t s 1 1 := by
-  intro f i
-  rw [act_one]
-  rfl
-
-theorem self (t : I) (s : Bits I) (m : Mat₂) : Sector t s (action t m) m :=
-  fun _ _ => rfl
+export QCert.Control.Sector (apply mul one self)
 end Sector
-
-private theorem apart (ne : b ≠ t) (m n : Mat₂) (f : State I) (s : Bits I) :
-    act b m (act t n f) s = act t n (act b m f) s := by
-  simp only [act, Function.update_of_ne ne, Function.update_of_ne ne.symm,
-    Function.update_comm ne]
-  ring
 
 local notation "Q" => gatesOp I
 
@@ -69,7 +31,7 @@ private theorem quiet (hb : b ∉ l) (ne : b ≠ t)
     show (Q).h b * u = u * (Q).h b
     funext f s
     change act b hadamard (u f) s = u (act b hadamard f) s
-    rw [(p s).apply, ← apart ne]
+    rw [(p s).apply, ← QCert.Control.apart ne]
     simp only [act, fun z => (p z).apply f, block_update hb]
   apply wfix _ h
   funext f s
@@ -151,108 +113,54 @@ private theorem gateSectors (hl : l.Nodup) (ht : t ∉ l) (x : ℝ) (s : Bits I)
 theorem eval_compile (hl : l.Nodup) (ht : t ∉ l) (w : TargetWord) (s : Bits I) :
     Sector t s (runCircuit (w.compile l t)) (block l s w.matrix) := by
   rw [TargetWord.compile, ← TargetWord.map_emit, map_run]
+  revert s
+  change QCert.Control.Controlled l t (w.emit (gatesOp I) l t) w.matrix
   induction w with
-  | scalar x => exact (gateSectors hl ht x s).1
-  | z x => exact (gateSectors hl ht x s).2.1
-  | x x => exact (gateSectors hl ht x s).2.2
-  | rx x => exact echoSector hl ht x s
-  | unit =>
-    simp only [TargetWord.emit, TargetWord.matrix, block, ite_self]
-    exact Sector.one t s
-  | seq u v a b =>
-    by_cases h : live l s <;>
-      simpa only [TargetWord.emit, TargetWord.matrix, block, h, if_true, if_false, mul_one]
-        using a.mul b
+  | scalar x => exact fun s => (gateSectors hl ht x s).1
+  | z x => exact fun s => (gateSectors hl ht x s).2.1
+  | x x => exact fun s => (gateSectors hl ht x s).2.2
+  | rx x => exact echoSector hl ht x
+  | unit => exact QCert.Control.Controlled.one l t
+  | seq u v a b => exact a.mul b
 
 /-- The matrix of a primitive list. A basis column selects one output. -/
 def denote (u : Circuit I) : Matrix (Bits I) (Bits I) ℂ :=
-  fun i j => runCircuit u (fun k => if k = j then 1 else 0) i
-
-def activeRow (t : I) (i : Fin 2) : Bits I := update (fun _ => 1) t i
+  QCert.Control.toMatrix (runCircuit u)
 
 theorem activeEntry (hl : l.Nodup) (ht : t ∉ l) (w : TargetWord) (i j : Fin 2) :
-    denote (w.compile l t) (activeRow t i) (activeRow t j) = w.matrix i j := by
-  have on : live l (fun _ => 1) := fun _ _ => rfl
-  have inj (a b : Fin 2) : activeRow t a = activeRow t b ↔ a = b :=
-    ⟨fun e => by simpa [activeRow] using congrFun e t, fun e => e ▸ rfl⟩
-  rw [denote]
-  change runCircuit (w.compile l t) _ (update (fun _ => 1) t i) = _
-  rw [eval_compile hl ht w (fun _ => 1), block, if_pos on]
-  unfold activeRow at inj ⊢
-  simp only [act, Function.update_self, Function.update_idem, inj]
-  fin_cases j <;> simp
+    denote (w.compile l t) (activeRow t i) (activeRow t j) = w.matrix i j :=
+  QCert.Control.Controlled.activeEntry (l := l) (eval_compile hl ht w) i j
 
 /-- Delorme 3.33 on any set of named wires. -/
 theorem theorem3_33_compiled (hl : l.Nodup) (ht : t ∉ l) (u v : TargetWord)
     (h : denote (u.compile l t) = denote (v.compile l t)) :
     Derivable (u.compile l t) (v.compile l t) := by
-  apply theorem3_33 l t hl ht u v
-  apply TargetWord.controlled_iff.mpr
-  apply Matrix.ext
-  intro i j
-  rw [← activeEntry hl ht u, ← activeEntry hl ht v, h]
+  exact QCert.Control.complete_of_sectors (l := l) (t := t) (completeOnTarget l t hl ht)
+    runCircuit (eval_compile hl ht) u v h
 
 /-- The order in Definition 3.9, with exactly n controls and one target. -/
 def ordered (n : ℕ) (u : TargetWord) : Circuit (Fin (n+1)) :=
   u.compile (controlWires n) (Fin.last n)
 
-
-/-- The basis indices of the two states on which the target acts. -/
-def activeIndex (n : ℕ) (i : Fin 2) : Fin (2^(n+1)) :=
-  finFunctionFinEquiv (activeRow (Fin.last n) i)
-
-theorem activeIndex_inj (n : ℕ) : Function.Injective (activeIndex n) := by
-  intro i j h
-  have k : activeRow (Fin.last n) i = activeRow (Fin.last n) j := finFunctionFinEquiv.injective h
-  simpa [activeRow] using congrFun k (Fin.last n)
-
-private theorem activeRow_of_live (n : ℕ) (s : Bits (Fin (n+1))) (h : live (controlWires n) s) :
-    activeRow (Fin.last n) (s (Fin.last n)) = s := by
-  funext i
-  cases i using Fin.lastCases with
-  | last => simp [activeRow]
-  | cast j =>
-    rw [activeRow, Function.update_of_ne (Fin.castSucc_ne_last j)]
-    exact (h _ (by simp [controlWires])).symm
+export QCert.Control (activeIndex activeIndex_inj)
 
 /-- Entrywise agreement, including the inactive identity and the two off-block regions. -/
 theorem denote_ordered_level (n : ℕ) (u : TargetWord) :
-    denote (ordered n u) = QCert.ofMat (d:= 2) (k:= n+1) (QCert.levelMat (activeIndex n) u.matrix) := by
-  let t := Fin.last n
-  have hl := controlWires_nodup n
-  have ht : t ∉ controlWires n := last_not_control n
-  apply Matrix.ext
-  intro s r
-  change denote (u.compile (controlWires n) t) s r = QCert.levelMat (activeIndex n) u.matrix (finFunctionFinEquiv s) (finFunctionFinEquiv r)
-  by_cases on : live (controlWires n) s
-  · obtain ⟨i, rfl⟩ : ∃ i, s = activeRow t i := ⟨_, (activeRow_of_live n s on).symm⟩
-    by_cases out : ∃ j, r = activeRow t j
-    · obtain ⟨j, rfl⟩ := out
-      exact (activeEntry hl ht u i j).trans (QCert.levelMat_apply_apply (activeIndex_inj n) u.matrix i j).symm
-    · have off : ∀ j, activeIndex n j ≠ finFunctionFinEquiv r := fun j e => out ⟨j, (finFunctionFinEquiv.injective e).symm⟩
-      have neq (j : Fin 2) : activeRow t j ≠ r := fun e => out ⟨j, e.symm⟩
-      rw [QCert.levelMat_apply_of_right _ _ off, Matrix.one_apply, if_neg (show finFunctionFinEquiv (activeRow t i) ≠ finFunctionFinEquiv r from off i)]
-      rw [denote, (eval_compile hl ht u _).apply, block, if_pos on]
-      unfold activeRow at neq ⊢
-      simp only [act,Function.update_idem,if_neg (neq _),mul_zero,add_zero]
-  · have off : ∀ j, activeIndex n j ≠ finFunctionFinEquiv s := by
-      intro j e
-      have eq : activeRow t j = s := finFunctionFinEquiv.injective e
-      apply on
-      intro k hk
-      have kt : k ≠ t := by rintro rfl; exact ht hk
-      rw [← eq, activeRow, Function.update_of_ne kt]
-    rw [QCert.levelMat_apply_of_left _ off, Matrix.one_apply, denote, (eval_compile hl ht u _).apply,
-      block, if_neg on, act_one]
-    by_cases e : s = r <;> simp [e]
+    denote (ordered n u) = QCert.ofMat (d:= 2) (k:= n+1) (QCert.levelMat (activeIndex n) u.matrix) :=
+  QCert.Control.Controlled.toLevel (n := n)
+    (eval_compile (controlWires_nodup n) (last_not_control n) u)
+
+theorem completeOrdered (n : ℕ) :
+    QCert.CompleteOn Equation (ordered n) (fun w => denote (ordered n w)) :=
+  QCert.Control.complete_of_level (n := n)
+    (completeOnTarget _ _ (controlWires_nodup n) (last_not_control n))
+    _ (denote_ordered_level n)
 
 /-- Delorme, Theorem 3.33. Equality of the actual primitive-circuit matrices
 gives a derivation on the same wires from the ten schemas and wire laws. -/
 theorem theorem3_33_exact (n : ℕ) (u v : TargetWord)
     (h : denote (ordered n u) = denote (ordered n v)) :
-    Derivable (ordered n u) (ordered n v) := by
-  rw [denote_ordered_level, denote_ordered_level] at h
-  apply theorem3_33_fin
-  exact TargetWord.controlled_iff.mpr (QCert.ofMat_level_injective (activeIndex_inj n) h)
+    Derivable (ordered n u) (ordered n v) :=
+  completeOrdered n u v h
 
 end Delorme

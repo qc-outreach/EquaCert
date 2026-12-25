@@ -1,3 +1,4 @@
+import QCert.Control.Sector
 import QCert.Delorme.Derive
 import QCert.Delorme.Single
 
@@ -13,39 +14,8 @@ noncomputable section
 namespace Delorme
 open scoped Real
 
-abbrev Bits (I : Type) := I → Fin 2
-abbrev State (I : Type) := Bits I → ℂ
-abbrev Op (I : Type) := Function.End (State I)
-
+export QCert.Control (Bits State Op act action act_mul act_one act_p act_z act_congr)
 variable {I : Type} [DecidableEq I]
-
-def act (t : I) (m : Mat₂) (f : State I) (s : Bits I) : ℂ :=
-  m (s t) 0 * f (Function.update s t 0) + m (s t) 1 * f (Function.update s t 1)
-
-def action (t : I) (m : Mat₂) : Op I := act t m
-
-theorem act_mul (t : I) (m n : Mat₂) (f : State I) (s : Bits I) :
-    act t m (act t n f) s = act t (m * n) f s := by
-  simp only [act, Function.update_self, Function.update_idem, Matrix.mul_apply, Fin.sum_univ_two]
-  ring
-
-theorem act_one (t : I) (f : State I) (s : Bits I) : act t 1 f s = f s := by
-  have e := Function.update_eq_self t s
-  unfold act
-  generalize s t = i at e ⊢
-  fin_cases i <;> simp [Matrix.one_apply] <;> exact congrArg f e
-
-theorem act_p (t : I) (x : ℝ) (f : State I) (s : Bits I) :
-    act t (pGate x) f s = cis x * f s := by
-  rw [← act_one t f s]
-  simp only [act, pGate, Matrix.smul_apply, smul_eq_mul, mul_add, mul_assoc]
-
-theorem act_z (t : I) (x : ℝ) (f : State I) (s : Bits I) :
-    act t (zGate x) f s = (if s t = 1 then cis x else 1) * f s := by
-  have e := Function.update_eq_self t s
-  unfold act
-  generalize s t = i at e ⊢
-  fin_cases i <;> simp [zGate] <;> exact congrArg f e
 
 /-- A repeated index is the empty circuit, just as in `rawGates`. -/
 def gatesOp (I : Type) [DecidableEq I] : Gates I (Op I) where
@@ -67,13 +37,6 @@ theorem act_c {a t : I} (ne : a ≠ t) (f : State I) (s : Bits I) :
     generalize s t = i
     fin_cases i <;> norm_num [xGate]
   · exact (act_one t f s).symm
-
-/-- For a fixed input, the inner action may be replaced on just the
-two assignments obtained by varying the active wire. -/
-theorem act_congr (t : I) (m : Mat₂) {f g : State I} {s : Bits I}
-    (h : ∀ i, f (Function.update s t i) = g (Function.update s t i)) :
-    act t m f s = act t m g s := by
-  rw [act, act, h, h]
 
 theorem act_cz {a t : I} (ne : a ≠ t) (f : State I) (s : Bits I) :
     (gatesOp I).cz t a f s = act t (if s a = 1 then zGate π else 1) f s := by

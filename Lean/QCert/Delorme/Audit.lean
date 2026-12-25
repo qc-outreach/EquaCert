@@ -72,7 +72,8 @@ run_cmd do
   -- Direct invocation re-reads the Agda source even with cached imports.
   unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
-  for decl in [``Placement.complete, ``Placement.matrix_route, ``Placement.route_derivation,
+  for decl in [``completeOrdered, ``QCert.Control.complete_of_sectors,
+      ``QCert.Control.Controlled.toLevel, ``Placement.complete, ``Placement.matrix_route, ``Placement.route_derivation,
       ``QCert.Examples.ScalarPhase.complete, ``QCert.Examples.ScalarPhase.move,
       ``QCert.Minimality.comm_apart_of_scalarsCommute, ``theorem3_33_exact, ``theorem3_33_compiled, ``denote_ordered_level, ``eval_compile,
       ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
