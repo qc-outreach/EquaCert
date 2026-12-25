@@ -10,6 +10,7 @@ equality between circuits with the same meaning.
 | --- | --- |
 | See how a rewrite works | [Cancel two Hadamards in a three-gate circuit](Agda/Examples/FirstRewrite.agda) |
 | Write my own proof | [Add a Z gate to a theory of S gates](docs/BUILD_YOUR_OWN.md) |
+| Extend the circuit language | [Typed circuits and checked examples](docs/TYPED.md) |
 | Prove a result with an AI agent | [Try an example prompt](#prove-a-new-result-with-an-ai-agent) |
 | Check a published result | [Find the Agda and Lean statements for all 16 rows of Table 1](docs/PROOFS.md#table-1) |
 | Explore the seven rules for four-bit reversible circuits | [Read the rules and the Section 6 theorem](docs/PROOFS.md#section-6) |

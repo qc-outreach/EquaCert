@@ -1,0 +1,28 @@
+name: EquaCert typed circuits
+on:
+  push:
+    branches: ['extend/**', main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  agda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Agda 2.8.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz -o agda.tar.xz
+          echo '824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf  agda.tar.xz' | sha256sum -c -
+          tar -xJf agda.tar.xz agda
+          ./agda --setup
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check proofs with safe mode enabled
+        run: |
+          ./check setup
+          ./check typed
+          ./check bitflip
