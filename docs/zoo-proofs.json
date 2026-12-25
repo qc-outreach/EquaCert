@@ -942,5 +942,27 @@
       "name": "restrict₄",
       "url": "https://github.com/qc-outreach/EquaCert/blob/dae43062333579c6070616e1cb3f4d220f6c7873/Agda/Typed/Restriction.agda#L44"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Copy naturality",
+    "scope": "Lemma B.3 for source circuits. Copying after U agrees with applying U on both copies of the input, even on failed runs. Derivations use the named-control calculus.",
+    "agda": {
+      "name": "copy-natural",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8cebadf08415446a96f28ca60a04dd875b7a17fe/Agda/Typed/CopyNaturality.agda#L16"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Dual merge law",
+    "scope": "For any source circuit U, merging then applying U agrees with applying U to each block then merging the two results. Derived from the copy law for the reverse of U.",
+    "agda": {
+      "name": "merge-natural",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8cebadf08415446a96f28ca60a04dd875b7a17fe/Agda/Typed/CopyNaturality.agda#L27"
+    }
   }
 ]
