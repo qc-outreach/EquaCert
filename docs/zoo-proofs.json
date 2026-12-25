@@ -810,5 +810,38 @@
       "name": "inv₃",
       "url": "https://github.com/qc-outreach/EquaCert/blob/0f8490fc057e01355f6aa7c4e52f8c0ea0a11e66/Agda/Typed/DomainTests.agda#L25"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Latchable domain tests",
+    "scope": "Proposition B.12. Every source circuit followed by its reverse is latchable. Copying is the graph of the identity and merging is its reverse.",
+    "agda": {
+      "name": "domain-latchable",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f49f9945e175552001d6e249108fd80a68e16183/Agda/Typed/Latch.agda#L47"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Commuting latches",
+    "scope": "Lemma B.10. Endomorphisms satisfying the latch equation of Definition B.9 with the source copy and merge commute at every width.",
+    "agda": {
+      "name": "commute",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f49f9945e175552001d6e249108fd80a68e16183/Agda/Typed/Latch.agda#L68"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Idempotent latches",
+    "scope": "Lemma B.10. A latchable source circuit is derivably idempotent, including on inputs where a test fails.",
+    "agda": {
+      "name": "idempotent",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f49f9945e175552001d6e249108fd80a68e16183/Agda/Typed/Latch.agda#L75"
+    }
   }
 ]
