@@ -799,5 +799,16 @@
       "name": "left-inverse",
       "url": "https://github.com/qc-outreach/EquaCert/blob/52b795825c4a5c5a002b7f6899b612acc0d053d4/Agda/Typed/GraphInverse.agda#L49"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Commuting domain tests",
+    "scope": "Proposition B.13 (Inv.3). For any two source circuits with the same input width, their forward-then-reverse tests commute in the named-control calculus. The two output widths may differ.",
+    "agda": {
+      "name": "inv₃",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/0f8490fc057e01355f6aa7c4e52f8c0ea0a11e66/Agda/Typed/DomainTests.agda#L25"
+    }
   }
 ]
