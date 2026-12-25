@@ -169,4 +169,3 @@ PS-Xb false (a ∷ x) = Eq.trans (⟦⟧-ε (a ∷ x)) (Eq.cong (λ c → c ∷ 
 PS-Xc : (b : Bits n) → PS (Xc b) (λ x → zipWith _xor_ x b)
 PS-Xc []      []      = ⟦⟧-ε []
 PS-Xc (b ∷ v) (a ∷ x) = PS-• {a = Xb b} {Xc v ↑} (PS-Xb b) (PS-↑ {a = Xc v} (PS-Xc v)) (a ∷ x)
-

@@ -123,4 +123,3 @@ up-⊙ M N (a ∷ x) = Eq.refl
 
 up-Id : up (Idₒ {n}) ≐ Idₒ
 up-Id (a ∷ x) = Eq.refl
-

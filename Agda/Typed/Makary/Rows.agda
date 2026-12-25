@@ -111,4 +111,3 @@ L-conj {n} ℓ L = sym (begin
   M≈ = cong (refl' (Eq.sym (r-⌊⌋ ℓ))) (rev-⁻¹ L)
   M⁻¹≈ : (₁₊ n) ⊢ ⌊ M ⌋ ⁻¹ ≈ ⌊ L ⌋ • r ℓ ⁻¹
   M⁻¹≈ = trans (Inv.⁻¹-cong (₁₊ n) M≈) (front _ (Inv.⁻¹-involutive (₁₊ n)))
-

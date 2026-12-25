@@ -73,4 +73,3 @@ abstract
   up-word ε       = ≐-sym up-Id
   up-word (w • v) =
     ≐-trans (⊙-cong (up-word w) (up-word v)) (≐-sym (up-⊙ ⟦ w ⟧ ⟦ v ⟧))
-
