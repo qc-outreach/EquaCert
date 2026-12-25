@@ -43,3 +43,6 @@ import Typed.CNOT.SourceCopy
 import Typed.Latch
 import Typed.CNOT.Regroup
 import Typed.Frobenius
+import Typed.CNOT.WireMove
+import Typed.CNOT.Exchange
+import Typed.UniformCopy

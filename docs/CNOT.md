@@ -187,3 +187,28 @@ named-control calculus.
 Run `./check Agda/Typed/Frobenius.agda`. The tests cover equal two-bit
 blocks, unequal blocks in both orientations, zero wires and a regrouping
 with an empty middle register. Uniform copying is a separate equation.
+
+## Copying pairs of registers
+
+[WireMove](../Agda/Typed/CNOT/WireMove.agda) shares the adjacent-swap
+insertion and empty-block circuits previously local to the graph compiler.
+[Exchange](../Agda/Typed/CNOT/Exchange.agda) uses them to swap blocks
+of arbitrary widths. Its four-block exchange follows the composite on
+[p. 262](https://arxiv.org/pdf/1707.02348#page=5) with explicit regrouping.
+It sends (x,y,z,w) to (x,z,y,w) and preserves the order within each block.
+
+[UniformCopy](../Agda/Typed/UniformCopy.agda) derives two source circuit
+equations in the named-control calculus.
+
+- [B.4](https://arxiv.org/pdf/1707.02348#page=14). Swapping the two
+  copies leaves the output unchanged.
+- [B.8](https://arxiv.org/pdf/1707.02348#page=17). Copying the combined
+  register gives the same circuit up to derivation as copying each block
+  separately and exchanging the two middle blocks. This holds for any
+  pair of widths, including zero.
+
+Run `./check Agda/Typed/UniformCopy.agda`. The tests cover widths (1,2),
+(0,1), (1,0) and (0,0). Omitting the exchange sends 01 to 0011 instead
+of 0101. `exchange-needed` uses soundness to rule out a derivation of
+that incorrect equation. These results concern the specific copy laws.
+They do not construct the full categorical structure of Theorem B.15.
