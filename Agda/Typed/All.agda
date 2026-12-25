@@ -49,3 +49,4 @@ import Typed.UniformCopy
 import Typed.Meets
 import Typed.Restriction
 import Typed.CopyNaturality
+import Typed.UniqueInverse

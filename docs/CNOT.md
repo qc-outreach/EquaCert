@@ -283,3 +283,21 @@ assertion, a failed assertion, unequal blocks and the empty register.
 Applying SWAP to only one copy of 01 leaves the second block unchanged.
 Soundness rules out that weakened equation. The source copy laws alone
 do not establish the full categorical structure of B.15.
+
+## Uniqueness of the partial inverse
+
+[UniqueInverse](../Agda/Typed/UniqueInverse.agda) implements
+[Definition 2.3 and the observation following it, p. 261](https://arxiv.org/pdf/1707.02348#page=4).
+For U from n to m, a candidate V from m to n must satisfy both
+D(U) ≋ U ▷ V and D(V) ≋ V ▷ U in the named-control calculus.
+
+- `exists-inverse` shows that reversing U satisfies both conditions.
+- `unique` shows that any candidate satisfying both is derivably equal
+  to that reverse. The first equation determines V on outputs of U.
+  The second forbids V from succeeding anywhere else.
+- `same-inverse` compares any two such candidates, up to derivation.
+
+Run `./check Agda/Typed/UniqueInverse.agda`. The identity circuit is a
+one-sided candidate for the test accepting only 1. It also accepts 0,
+so it fails the second equation. The tests prove both facts and cover
+an empty register, a failed assertion and a change of width.
