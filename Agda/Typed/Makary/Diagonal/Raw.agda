@@ -1,0 +1,144 @@
+{-# OPTIONS --safe --cubical-compatible #-}
+open import Data.Bool.Base using (Bool ; false ; true ; _xor_)
+open import Data.Nat.Base using (ℕ)
+module Typed.Makary.Diagonal.Raw (κ₀ : ℕ) (aff : Bool) where
+
+open import Data.Product.Base using (_,_ ; proj₁ ; proj₂)
+open import Data.Vec.Base using (_∷_ ; head)
+open import Data.Nat.Base using (zero ; suc ; _*_ ; _∸_ ; _≤_ ; pred) renaming (_+_ to _⊞_)
+import Data.Nat.Properties as N
+open import Data.Nat.DivMod using (m*n%n≡0)
+open import Data.Fin.Properties using (toℕ-injective)
+open import Relation.Binary.PropositionalEquality using (_≡_ ; refl ; cong ; cong₂ ; trans ; sym)
+open import Word.Base using (ε ; _•_ ; _^_)
+open import Typed.Makary.Semantics κ₀
+open import Typed.Makary.Syntactics κ₀ aff
+open import Typed.Makary.Interpretation κ₀ aff
+open import Typed.Makary.Basic κ₀ aff
+open import Typed.Makary.Count κ₀ aff
+open import Typed.Makary.Linear.Base κ₀ aff using (NZ ; e₀ ; sw ; cx ; r)
+open import Typed.Makary.Linear.Semantics κ₀ aff using (dot ; r-head)
+private variable n m : ℕ
+
+At : Bits n → Circuit n → ℕ → Set
+At x w e = ⟦ w ⟧ x ≡ (x , res e)
+
+follow : {a b : Circuit n} {x y z : Bits n} {i j : Residue} →
+         ⟦ a ⟧ y ≡ (z , i) → ⟦ b ⟧ x ≡ (y , j) → ⟦ a • b ⟧ x ≡ (z , j + i)
+follow {a = a} {j = j} p q = trans (cong (λ u →
+    proj₁ (⟦ a ⟧ (proj₁ u)) , proj₂ u + proj₂ (⟦ a ⟧ (proj₁ u))) q)
+    (cong (λ u → proj₁ u , j + proj₂ u) p)
+
+combine : ∀ {x : Bits n} {a b : Circuit n} {i j} → At x a i → At x b j → At x (a • b) (i ⊞ j)
+combine {x = x} {a} {b} {i} {j} p q =
+  trans (follow {a = a} {b} p q) (cong (x ,_) (trans (+-comm (res j) (res i)) (sym (sum i j))))
+
+powAt : ∀ {x : Bits n} {a : Circuit n} {i} → At x a i → ∀ k → At x (a ^ k) (k * i)
+powAt p zero = refl
+powAt {x = x} {a} {i} p (suc zero) = trans p (cong (λ v → x , res v) (sym (N.+-identityʳ i)))
+powAt {x = x} {a} {i} p (suc (suc k)) =
+  combine {a = a} {a ^ suc k} {i} {suc k * i} p (powAt {a = a} {i} p (suc k))
+
+-- The linear ladder and its literal reversal. The argument here is
+-- semantic and independent of the derivation of invertibility.
+forward : (s : NZ n) (x : Bits n) → ⟦ r s ⟧ x ≡ (fn (r s) x , 𝟘)
+forward e₀ x = refl
+forward (sw s) (a ∷ x) rewrite up-word (r s) (a ∷ x) | forward s x with fn (r s) x
+... | b ∷ y = refl
+forward (cx s) (a ∷ x) rewrite up-word (r s) (a ∷ x) | forward s x with fn (r s) x
+... | b ∷ y = refl
+
+reverseUp : (w : Circuit n) → rev (w ↑) ≡ rev w ↑
+reverseUp Word.Base.[ x ]ʷ = refl
+reverseUp ε = refl
+reverseUp (a • b) = cong₂ _•_ (reverseUp b) (reverseUp a)
+
+xor-inv : ∀ a b → b xor (b xor a) ≡ a
+xor-inv false false = refl
+xor-inv true false = refl
+xor-inv true true = refl
+xor-inv false true = refl
+
+backward : (s : NZ n) (x : Bits n) → ⟦ rev (r s) ⟧ (fn (r s) x) ≡ (x , 𝟘)
+backward e₀ x = refl
+backward (sw s) (a ∷ x) rewrite reverseUp (r s) | up-word (r s) (a ∷ x)
+  with fn (r s) x | backward s x
+... | b ∷ y | ih rewrite up-word (rev (r s)) (a ∷ b ∷ y) | ih = refl
+backward (cx s) (a ∷ x) rewrite reverseUp (r s) | up-word (r s) (a ∷ x)
+  with fn (r s) x | backward s x
+... | b ∷ y | ih rewrite xor-inv a b | up-word (rev (r s)) (a ∷ b ∷ y) | ih = refl
+
+u-at : ∀ a b (y : Bits n) → At (a ∷ b ∷ y) U (digit (b xor a))
+u-at false false y = refl
+u-at true  false y = cong ((true ∷ false ∷ y) ,_) (trans (+-identityʳ (𝟘 + 𝟙)) (+-identityˡ 𝟙))
+u-at false true  y = cong ((false ∷ true ∷ y) ,_) (trans (+-identityʳ (𝟘 + 𝟙)) (+-identityˡ 𝟙))
+u-at true  true  y = refl
+
+parityAt : (s : NZ n) (x : Bits n) → At x (parity s) (odd x s)
+parityAt e₀ (true ∷ x) = refl
+parityAt e₀ (false ∷ x) = refl
+parityAt (sw s) (a ∷ x) rewrite up-word (parity s) (a ∷ x) | parityAt s x = refl
+parityAt (cx s) (a ∷ x) = trans (follow {a = rev (r s) ↑} {U • r s ↑}
+  {y = a ∷ fn (r s) x} {i = 𝟘} {j = res e} back first) (cong ((a ∷ x) ,_) (+-identityʳ (res e)))
+  where
+  e = digit (dot s x xor a)
+  back : ⟦ rev (r s) ↑ ⟧ (a ∷ fn (r s) x) ≡ (a ∷ x , 𝟘)
+  back rewrite up-word (rev (r s)) (a ∷ fn (r s) x) | backward s x = refl
+  first : ⟦ U • r s ↑ ⟧ (a ∷ x) ≡ (a ∷ fn (r s) x , res e)
+  first rewrite up-word (r s) (a ∷ x) | forward s x
+    with fn (r s) x | r-head s x
+  ... | b ∷ y | eq = trans (cong (λ p → proj₁ p , 𝟘 + proj₂ p) (u-at a b y))
+      (cong ((a ∷ b ∷ y) ,_) (trans (+-identityˡ _) (cong (λ c → res (digit (c xor a))) eq)))
+
+triple : (x : Bits m) (k : ℕ) (a b c : Circuit m) (i j l : ℕ) →
+         At x a (k * i) → At x b (k * j) → At x c (k * l) → At x (a • b • c) (k * (i ⊞ (j ⊞ l)))
+triple x k a b c i j l p q r rewrite N.*-distribˡ-+ k i (j ⊞ l) | N.*-distribˡ-+ k j l =
+  combine {a = a} {b • c} {k * i} {(k * j) ⊞ k * l} p
+    (combine {a = b} {c} {k * j} {k * l} q r)
+
+cubeAt : (s : NZ n) (x : Bits m) (f : NZ n → Circuit m)
+                  (g : NZ n → ℕ) (k : ℕ) → (∀ t → At x (f t) (k * g t)) →
+                  At x (cube s f) (k * allSum s g)
+cubeAt e₀ x f g k h = h e₀
+cubeAt (sw s) x f g k h = cubeAt s x (λ t → f (sw t)) (λ t → g (sw t)) k (λ t → h (sw t))
+cubeAt (cx s) x f g k h = triple x k (f e₀) (cube s (λ t → f (sw t))) (cube s (λ t → f (cx t))) (g e₀) (allSum s (λ t → g (sw t))) (allSum s (λ t → g (cx t)))
+  (h e₀) (cubeAt s x (λ t → f (sw t)) (λ t → g (sw t)) k (λ t → h (sw t)))
+         (cubeAt s x (λ t → f (cx t)) (λ t → g (cx t)) k (λ t → h (cx t)))
+
+properAt : (s : NZ n) (x : Bits m) (f : NZ n → Circuit m)
+                  (g : NZ n → ℕ) (k : ℕ) → (∀ t → At x (f t) (k * g t)) →
+                  At x (proper s f) (k * omitted s g)
+properAt e₀ x f g k h rewrite N.*-zeroʳ k = refl
+properAt (sw s) x f g k h = properAt s x (λ t → f (sw t)) (λ t → g (sw t)) k (λ t → h (sw t))
+properAt (cx s) x f g k h = triple x k (f e₀) (cube s (λ t → f (sw t))) (proper s (λ t → f (cx t))) (g e₀) (allSum s (λ t → g (sw t))) (omitted s (λ t → g (cx t)))
+  (h e₀) (cubeAt s x (λ t → f (sw t)) (λ t → g (sw t)) k (λ t → h (sw t)))
+         (properAt s x (λ t → f (cx t)) (λ t → g (cx t)) k (λ t → h (cx t)))
+
+wrapN : ∀ i → res (M * i) ≡ 𝟘
+wrapN i = trans (cong res (N.*-comm M i)) (toℕ-injective (trans (val (i * M)) (m*n%n≡0 i M)))
+
+total : (s : NZ n) → weight s ≤ suc level → (x : Bits n) →
+         res (bound (weight s) * allSum s (odd x)) ≡ 𝟘
+total s hi x rewrite count s x with some s x
+... | false = cong res (N.*-zeroʳ (bound (weight s)))
+... | true = trans (cong res (capacity (weight s) (nonempty s) hi)) wrap
+
+convert : ∀ d i j → d ≤ M → res (d * (i ⊞ j)) ≡ 𝟘 → res (d * j) ≡ res ((M ∸ d) * i)
+convert d i j le e = +-cancelˡ (res (d * i)) _ _
+  (trans (sym (sum (d * i) (d * j)))
+  (trans (cong res (sym (N.*-distribˡ-+ d i j)))
+  (trans e (sym (trans (sym (sum (d * i) ((M ∸ d) * i)))
+  (trans (cong res (sym (N.*-distribʳ-+ i d (M ∸ d))))
+  (trans (cong (λ l → res (l * i)) (trans (N.+-comm d (M ∸ d)) (N.m∸n+n≡m le))) (wrapN i))))))))
+
+validF : (s : NZ n) → weight s ≤ suc level → (x : Bits n) →
+  ⟦ parity s ^ bound (weight s) ⟧ x ≡
+  ⟦ proper s (λ t → parity t ^ (M ∸ bound (weight s))) ⟧ x
+validF s hi x = trans (powAt {a = parity s} {odd x s} (parityAt s x) d)
+  (trans (cong (x ,_) (convert d (omitted s (odd x)) (odd x s) (bounded (weight s) (nonempty s))
+     (trans (cong (λ i → res (d * i)) (sym (partition s (odd x)))) (total s hi x))))
+   (sym (properAt s x (λ t → parity t ^ q) (odd x) q
+     (λ t → powAt {a = parity t} {odd x t} (parityAt t x) q))))
+  where
+  d = bound (weight s)
+  q = M ∸ d
