@@ -301,3 +301,24 @@ Run `./check Agda/Typed/UniqueInverse.agda`. The identity circuit is a
 one-sided candidate for the test accepting only 1. It also accepts 0,
 so it fails the second equation. The tests prove both facts and cover
 an empty register, a failed assertion and a change of width.
+
+## Idempotents, domain tests and latches
+
+[Idempotents](../Agda/Typed/Idempotents.agda) proves the observation
+[following Theorem 2.4, p. 261](https://arxiv.org/pdf/1707.02348#page=4)
+for every CNOT source endomorphism E. In the named-control calculus,
+the following conditions are equivalent.
+
+1. Repeating E is derivably equal to running E once.
+2. E is derivably equal to its own domain test D(E).
+3. E satisfies the latch equation of Definition B.9.
+
+The key proof `own-domain` reduces E ▷ D(E) in two ways. By R.4 it is
+D(E ▷ E) ▷ E, which reduces to E by idempotence and R.1. On expanding
+D(E), the same circuit is E ▷ E ▷ dagger E, which reduces to D(E).
+The converse uses R.1. The proof `characterise` connects these equations
+to the earlier latch results, with no new axioms.
+
+Run `./check Agda/Typed/Idempotents.agda`. Regression tests include
+the test accepting only 1, the identity on zero wires, a failed scalar
+and the counterexample SWAP on 01.
