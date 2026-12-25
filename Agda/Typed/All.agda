@@ -54,3 +54,4 @@ import Typed.Idempotents
 import Typed.ParityClause
 import Typed.CNOT.ClauseRows
 import Typed.ClausalForm
+import Typed.ClauseAddition

@@ -374,3 +374,26 @@ Run `./check Agda/Typed/ClausalForm.agda`. The two-input example applies
 CX and tests the second output for 1. Its extracted list consists of
 one odd-parity test on positions 0 and 1. Further tests cover zero
 wires, duplicates, contradictions and the SWAP counterexample.
+
+## Adding equations to parity clauses
+
+[ClauseAddition](../Agda/Typed/ClauseAddition.agda) proves the elementary
+row addition in the [proof of C.19, pp. 288–289](https://arxiv.org/pdf/1707.02348#page=31).
+An augmented row includes the target bit. Given a retained row a, the
+rewrite replaces b with a ⊞ b. It preserves the source circuit up to
+derivation in the named-control calculus.
+
+- `add-row` permits arbitrary lists before, between and after the rows.
+- `add-consequence` accepts a witness that a is a linear combination
+  of the **other** rows. These can occur on either side of b. Including
+  b itself could erase a constraint. Adding the same a twice undoes
+  the change, giving both directions without assuming a solution.
+- `same-tests` turns mutual implication of the two systems into a circuit
+  derivation using the clause compiler and the C.26 comparison theorem.
+
+Run `./check Agda/Typed/ClauseAddition.agda`. The paper's example keeps
+x₁ ⊕ x₃ = 1 and changes x₁ ⊕ x₂ = 0 to x₂ ⊕ x₃ = 1. Keeping the target
+at 0 wrongly rejects 001. Other tests cover nonadjacent rows, linear
+combinations, duplicates, contradictions and invalid self-cancellation
+on zero wires. This verifies a single rewrite, leaving an elimination
+algorithm and the categorical statement of C.19 outside its scope.
