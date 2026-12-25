@@ -5,9 +5,8 @@
 --
 -- An X on the target of a CNOT commutes with it, one on the control
 -- copies itself onto the target, and a swap exchanges the wires of the
--- X's in front of it.  Derivations from DX, BX, derived CNOT involutivity, the naturality
--- of the swap for X and the bifunctorial law, found by a breadth-first
--- search over single rewrites.
+-- X's in front of it.  These use DX, BX, derived CNOT involutivity
+-- and the structural rules.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --cubical-compatible --safe #-}

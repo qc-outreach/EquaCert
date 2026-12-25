@@ -29,7 +29,7 @@ private
 -- The structural rules
 
 private
-  -- The operator of two letters (⟦_⟧ is abstract).
+  -- The operator of two letters.
   gen² : (a b : Gen n) → ⟦ [ a ]ʷ • [ b ]ʷ ⟧ ≐ (⟦ a ⟧ᵍ ⊙ ⟦ b ⟧ᵍ)
   gen² a b = ≐-trans (⟦⟧-• [ a ]ʷ [ b ]ʷ) (⊙-cong (⟦⟧-gen a) (⟦⟧-gen b))
 
@@ -131,7 +131,7 @@ axiom-sound (comm₃ () g)
 axiom-sound (ω↑=ω (ω-gate v)) (a ∷ x) = Eq.refl
 
 ------------------------------------------------------------------------
--- Soundness of the congruence (Proposition 3.7)
+-- Soundness of the congruence
 --
 -- Closing under the monoid congruence is the library's job
 -- (StarInterp.Extend.Cong), for the reading built from the monoid,

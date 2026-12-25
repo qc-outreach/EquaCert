@@ -9,11 +9,8 @@
 -- identities below are the finitely many local facts the step lemmas
 -- of Linear.Steps rest on: how a representative's gadget on the bottom
 -- wires absorbs a bottom generator, and how it commutes with the
--- letters the level below emits.  Each is a derivation from R₄, R₅,
--- R₆ and the laws of the symmetry; the chains were found by a
--- breadth-first search over single rewrites and are written out in
--- full, every intermediate word being a regrouping or one rule
--- applied in context.
+-- letters the level below emits.  These use c², three-CX and
+-- classical from Units, together with the structural rules.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --cubical-compatible --safe #-}
@@ -68,7 +65,7 @@ CX01² {n} = begin
   ε ∎
   where open Width (₂₊ n)
 
--- R₅ read as a commutation.
+-- The three-CNOT identity read as a commutation.
 R5a : (₂₊ n) ⊢ CNOT • SWAP ≈ CX01 • CNOT
 R5a {n} = begin
   CNOT • SWAP

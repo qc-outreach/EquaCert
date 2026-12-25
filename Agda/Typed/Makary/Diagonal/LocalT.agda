@@ -5,9 +5,8 @@
 -- gates
 --
 -- T on the control of a CNOT commutes with it, T commutes with U, and
--- conjugating T by a swap moves it up a wire.  Derivations from R₄,
--- R₅, R₁₂, the naturality of the swap for T and the bifunctorial law,
--- found by a breadth-first search over single rewrites.
+-- conjugating T by a swap moves it up a wire.  These use c², three-CX
+-- and control-phase from Units, together with the structural rules.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --cubical-compatible --safe #-}

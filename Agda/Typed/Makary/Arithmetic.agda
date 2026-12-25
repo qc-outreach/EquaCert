@@ -1,14 +1,4 @@
-------------------------------------------------------------------------
--- Presentations of groups
---
--- Powers of circuits
---
--- The laws of w ^ k used by the diagonal calculus: powers add and
--- multiply, a word of order 8 has its powers modulo 8, powers of
--- commuting words commute, and a power of a conjugate is the conjugate
--- of the power.
-------------------------------------------------------------------------
-
+-- Powers and reduction modulo an arbitrary positive period.
 {-# OPTIONS --cubical-compatible --safe #-}
 
 open import Data.Bool.Base using (Bool)

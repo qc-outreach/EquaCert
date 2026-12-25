@@ -59,7 +59,7 @@ CNOT = [ CNOT-gen ]ʷ
 SWAP = [ SWAP-gen ]ʷ
 
 ------------------------------------------------------------------------
--- Derived gates (Definition 3.2)
+-- Derived gates
 --
 -- U = CNOT · T · CNOT with T on the target: the phase ω^(x₀ ⊕ x₁).
 -- V = CNOT₂₁ · CNOT₁₀ · T₀ · CNOT₁₀ · CNOT₂₁: the phase ω^(x₀ ⊕ x₁ ⊕ x₂).
@@ -76,11 +76,10 @@ V = CNOT ↑ • CNOT • T • CNOT • CNOT ↑
 -- Conjugated by the swaps that bring their wires together.  Subscripts
 -- list the wires the gate acts on, from the bottom.
 
--- CNOT with control wire 2 and target wire 0 (the left side of R₆).
+-- CNOT with control wire 2 and target wire 0.
 CNOT₂₀ : Circuit (₃₊ n)
 CNOT₂₀ = SWAP • CNOT ↑ • SWAP
 
 
 CX01 : Circuit (₂₊ n)
 CX01 = SWAP • CNOT • SWAP
-

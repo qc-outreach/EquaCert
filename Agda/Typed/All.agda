@@ -28,6 +28,7 @@ import Typed.Optics
 import Typed.Dyadic
 import Typed.ValueControl
 import Typed.DyadicTests
+import Typed.DyadicCNOT
 import Typed.Spiders
 import Typed.Compilation
 import Typed.Starter

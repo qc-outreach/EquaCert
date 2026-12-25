@@ -130,6 +130,7 @@ by itself gives no such bound.
 | [Matrices](../Agda/Typed/Matrices.agda) and [BlockControl](../Agda/Typed/BlockControl.agda) | A model and a compatible controlled operation | Rectangular binary-register matrices over a commutative semiring, including zero wires |
 | [Qubit](../Agda/Typed/Qubit.agda) | Sound cancellation of H and CX, phase and scalar fusion and units | Six rule schemata under the explicit `Coefficients` assumptions. No proof of analytic identities or universal QC completeness |
 | [Dyadic](../Agda/Typed/Dyadic.agda) | Soundness, normalisation, completeness and a proof-producing decision procedure | CX and Rₖ at any width and precision. Two block comparison rules with semantic side conditions |
+| [DyadicCNOT](DYADIC_CNOT.md) | Makary Theorem 8.4, soundness and completeness of the linear and affine lists | Every width and precision κ ≥ 2 with exact global phase |
 | [ValueControl](../Agda/Typed/ValueControl.agda) | Value-selected branches respect identity, composition and equality | Partial basis maps on registers over Fin d |
 | [Channels](../Agda/Typed/Channels.agda) | Measurement and re-encoding give idempotent dephasing, which preserves trace | Matrix indices encode classical bits and one-qubit matrix units. No type-level separation of classical and quantum wires or general CPTP theorem |
 | [Spiders](../Agda/Typed/Spiders.agda) | Z-spider identity and serial fusion across any positive number of shared wires | Arbitrary exterior arities, multiplicative coefficients. A subset of ZX |

@@ -1,18 +1,4 @@
-------------------------------------------------------------------------
--- Presentations of groups
---
--- Evaluating circuits on basis states
---
--- A circuit's operator sends x to (fn w x , ph w x): the basis state
--- it lands on and the phase picked up on the way.  The interpretation
--- is abstract (Interpretation); here are the equations that let one
--- compute fn and ph on products, shifts and gates, together with the
--- two facts about operators of circuits that come from their being
--- invertible: a circuit can be cancelled on the right of an equation
--- of operators, and fn w is injective.  Both come from soundness and
--- the syntactic inverse of Presentation.GroupLike.
-------------------------------------------------------------------------
-
+-- Semantic cancellation by the derived circuit inverses.
 {-# OPTIONS --cubical-compatible --safe #-}
 
 open import Data.Bool.Base using (Bool)
