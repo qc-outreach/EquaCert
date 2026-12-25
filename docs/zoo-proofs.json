@@ -997,5 +997,16 @@
       "name": "characterise",
       "url": "https://github.com/qc-outreach/EquaCert/blob/278277acd3dfd8a72441988697e7d815f81fab77/Agda/Typed/Idempotents.agda#L44"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Parity clauses",
+    "scope": "Lemma C.17. A clause with a zero ancilla, any list of CX controls and either final bit test is idempotent in the named-control calculus. The source routing preserves all n data wires and uses one clause wire as drawn in C.13.",
+    "agda": {
+      "name": "clause-idempotent",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/216831516c62522dc34c12c28d8b1bc2a1936ae3/Agda/Typed/ParityClause.agda#L89"
+    }
   }
 ]
