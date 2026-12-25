@@ -115,3 +115,21 @@ a partial inverse of the graph, even if the affine map loses information.
 The regression tests reduce these circuits and the zero-wire case directly.
 
 Run `./check Agda/Typed/GraphInverse.agda` or `./check typed`.
+
+## Commuting domain tests
+
+[DomainTests.inv₃](../Agda/Typed/DomainTests.agda) proves the equation of
+[Proposition B.13 (Inv.3)](https://arxiv.org/pdf/1707.02348#page=21).
+For U from n to m and V from n to k, write D(U) for U followed by its
+reverse. Then D(U) followed by D(V) is derivably equal to D(V) followed
+by D(U) in the named-control calculus. The output widths m and k can
+differ. The order of U and V themselves need not be interchangeable.
+
+The lemma `test-at` uses `reverse-ok` to show that each test either fails
+or returns the input unchanged. The composite returns the input exactly
+when both tests succeed. `Sound.correct` converts agreement in all four
+cases into a derivation. This proves Inv.3 alone, without assuming that
+the calculus has inverse products.
+
+Run `./check Agda/Typed/DomainTests.agda` for the proof and direct tests,
+including differing output widths, failures in both orders and zero inputs.

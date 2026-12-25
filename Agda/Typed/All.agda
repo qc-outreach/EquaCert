@@ -38,3 +38,4 @@ import Typed.CNOT.Graph
 import Typed.AffineGraph
 import Typed.CNOT.Dagger
 import Typed.GraphInverse
+import Typed.DomainTests
