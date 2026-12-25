@@ -35,8 +35,10 @@ theorem swap_wrap_c (h : i ≠ j) (a b : I) :
     simp [gatesOp]
     exact congrArg f (swap_bits_twice i j s)
   · have ne := (Equiv.swap i j).injective.ne hab
-    simp only [gatesOp, if_pos hab, if_pos ne, Function.comp_apply,
-      Function.update_comp_equiv, Equiv.symm_swap, swap_bits_twice]
+    by_cases ha : s (Equiv.swap i j a) = 1 <;> by_cases hb : s (Equiv.swap i j b) = 0 <;>
+      simp only [gatesOp, if_pos hab, if_pos ne, Function.comp_apply,
+        Function.update_comp_equiv, Equiv.symm_swap, swap_bits_twice, ha, hb,
+        if_true, if_false, not_false_eq_true, zero_ne_one, one_ne_zero]
 
 theorem swap_wrap_swap (h : i ≠ j) (a b : I) :
     wrap ((gatesOp I).swap i j) ((gatesOp I).swap a b) =
