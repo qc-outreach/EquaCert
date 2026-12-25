@@ -239,3 +239,24 @@ are circuits built from gates. No categorical equivalence is assumed.
 Run `./check Agda/Typed/Meets.agda`. Identity and SWAP agree on 11 and
 disagree on 01. Other tests cover failure on either side, zero wires,
 a change of width and the impossibility of reversing a strict restriction.
+
+## Restriction laws
+
+[Restriction](../Agda/Typed/Restriction.agda) proves the four equations
+of [Definition 2.1, p. 260](https://arxiv.org/pdf/1707.02348#page=3)
+for source circuits with the named-control derivability relation.
+The operation D(U) runs U and then its reverse. `domain-cong` shows
+it respects derivable equality.
+
+- R.1 and R.2 follow from Inv.2 and Inv.3. Testing U before running it
+  has no effect, and any two domain tests on a common input commute.
+- R.3 identifies D(D(V) ▷ U) with D(U) ▷ D(V). Both U and V need to
+  accept the input, but their output widths can differ.
+- R.4 identifies U ▷ D(V) with D(U ▷ V) ▷ U. Moving an output test to
+  the input requires testing the composite. In particular, SWAP sends
+  01 to 10. Testing the first wire after SWAP succeeds on this input,
+  while testing that same wire before SWAP fails.
+
+Run `./check Agda/Typed/Restriction.agda`. The tests cover the two
+possible failure positions, independent output widths, zero wires and
+the rejection of the invalid SWAP equation by soundness.
