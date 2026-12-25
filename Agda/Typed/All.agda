@@ -16,3 +16,7 @@ import Typed.Control
 import Typed.BooleanControl
 import Typed.RelativePhase
 import Typed.Diagonal
+import Typed.Proofs
+import Typed.PhaseLayers
+import Typed.Independence
+import Typed.LowerBound

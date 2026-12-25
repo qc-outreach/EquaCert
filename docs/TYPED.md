@@ -87,8 +87,38 @@ including proof that selection respects the chosen equality.
   In the sign model, controlling a minus sign once gives Z and twice gives
   CZ. The proof checks the CZ truth table and derives cancellation of
   both gates. This concrete model uses ordinary Agda pattern matching on
-  equal natural-number indices. It and the aggregate index use `--safe`
+  equal natural-number indices. It, PhaseLayers and the aggregate index use `--safe`
   without the optional cubical compatibility flag.
 - [RelativePhase](../Agda/Typed/RelativePhase.agda) disproves congruence
   for equality up to a common sign. The two controlled scalars have
   diagonals (1,1) and (1,−1). No common sign identifies them.
+
+## Choose a proof strategy
+
+| Goal | Reusable result | What you supply |
+| --- | --- | --- |
+| Completeness by normal forms | [Normalise.complete](../Agda/Typed/Proofs.agda) | A derivation to a representative and a way to join representatives for equal inputs |
+| Completeness by translation | [Via.complete](../Agda/Typed/Proofs.agda) | A complete target, preservation of semantic equality, the reverse derivation of each target rule and a round trip on generators via `section` |
+| Independence | [Labels.Separator](../Agda/Typed/Independence.agda) | A model satisfying the remaining labels and separating an omitted equation |
+| Minimality under deletion | [Intended.minimal](../Agda/Typed/Independence.agda) | Validity, completeness and independence of every label |
+| Lower bound on label count | [Count.lower-bound](../Agda/Typed/LowerBound.agda) | A complete competitor. Each model violates a true equation, validity per label is decidable and each label breaks at most one model.|
+
+A label may represent a whole schema. For control extensions, rebuild
+the control language **after** deleting the source rule. Otherwise a
+congruence premise could carry the deleted rule back into a proof.
+
+Three examples illustrate the scope of these methods.
+
+- `Proofs.Boxes` gives a reference presentation for every model. Its
+  alphabet contains every arrow and its rules include equality of atomic
+  arrows. It gives no finite presentation or equality algorithm.
+- [PhaseLayers](../Agda/Typed/PhaseLayers.agda) proves completeness at
+  every positive width for words of uniform layers when phase labels are
+  canonical. Each layer applies one label to every wire. The input
+  `10…0` recovers the accumulated label.
+- `Independence.Ancilla` proves both ancilla axioms necessary via counts
+  of individual gates. Completeness of these two axioms is not assumed.
+
+To prove a **minimum** count, apply the lower bound to every permitted
+competitor and exhibit a matching complete presentation. Independence
+by itself gives no such bound.
