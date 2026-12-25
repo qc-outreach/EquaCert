@@ -766,5 +766,16 @@
       "name": "Shifts.Modes.completeness",
       "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Optics.agda#L105"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Affine graphs",
+    "scope": "Lemma C.22 in matrix coordinates. For every binary matrix A and offset b, a source circuit maps x to (x, Ax ⊕ b) at all widths. No claim of fullness or categorical equivalence.",
+    "agda": {
+      "name": "synthesise",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/5c9c4099953b1c08bd157f5a4d7303a620ec6831/Agda/Typed/AffineGraph.agda#L16"
+    }
   }
 ]

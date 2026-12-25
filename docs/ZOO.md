@@ -76,6 +76,7 @@ Each link opens the declaration at a fixed commit. The typed workflow checks all
 | [Quantum channels](https://qc-outreach.github.io/rewrite-zoo/#families/results/channelk) | Discard | Trace after dephasing equals trace. | [Agda](https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Channels.agda#L94) |
 | [Qubit ZX](https://qc-outreach.github.io/rewrite-zoo/#families/results/allzx) | Z-spider fusion | Positive number of shared wires, serial composition, arbitrary exterior arities. | [Agda](https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Spiders.agda#L72) |
 | [Passive optics](https://qc-outreach.github.io/rewrite-zoo/#families/results/cvpassiveminimal) | Optical phase shifts | Independent modes, unbounded number-basis occupations, no mode mixing. | [Agda](https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Optics.agda#L105) |
+| [CNOT with ancillas](https://qc-outreach.github.io/rewrite-zoo/#families/results/cnotcat) | Cockett–Comfort–Srinivasan · Affine graphs | Lemma C.22 in matrix coordinates. For every binary matrix A and offset b, a source circuit maps x to (x, Ax ⊕ b) at all widths. No claim of fullness or categorical equivalence. | [Agda](https://github.com/qc-outreach/EquaCert/blob/5c9c4099953b1c08bd157f5a4d7303a620ec6831/Agda/Typed/AffineGraph.agda#L16) |
 
 ## How to add a theorem
 
