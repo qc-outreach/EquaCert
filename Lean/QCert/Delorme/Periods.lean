@@ -1,3 +1,4 @@
+import QCert.Delorme.Gates
 import QCert.Quantum.Periods
 
 namespace Delorme
