@@ -36,3 +36,5 @@ import Typed.CNOT.Row
 import Typed.CNOT.GraphSpec
 import Typed.CNOT.Graph
 import Typed.AffineGraph
+import Typed.CNOT.Dagger
+import Typed.GraphInverse

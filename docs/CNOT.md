@@ -91,3 +91,27 @@ the matrix. These results do not prove the passage from abstract torsor
 maps to matrix coordinates, fullness (C.23), or equivalence (C.27).
 
 Run `./check Agda/Typed/AffineGraph.agda` or `./check typed` after setup.
+
+## Reversing a circuit
+
+[Dagger](../Agda/Typed/CNOT/Dagger.agda) reverses sequential composition,
+retains the tensor order and exchanges preparation with testing. A source
+circuit U succeeds on x with output y exactly when its reverse succeeds
+on y with output x. Reversing twice returns the original syntax.
+
+[GraphInverse](../Agda/Typed/GraphInverse.agda) uses this fact and
+`Sound.correct` to derive two equations in the existing named-control
+calculus. Reversal respects derivable equality, and
+`U ▷ dagger U ▷ U` is derivably equal to U for any source circuit.
+The latter is the equation of [Lemma B.14 (Inv.2)](https://arxiv.org/pdf/1707.02348#page=21).
+This proof uses the previously checked faithfulness result without
+replaying the paper's inductive proof. It makes no claim to Theorem B.15.
+
+For the total affine graph G, `G ▷ dagger G` is derivably the identity.
+On a pair (x,y) the reverse returns x precisely if y = Ax ⊕ b.
+Otherwise the test fails. For example, with the two-bit parity row,
+the reverse rejects (00,1) and accepts (11,0). Thus the reverse is
+a partial inverse of the graph, even if the affine map loses information.
+The regression tests reduce these circuits and the zero-wire case directly.
+
+Run `./check Agda/Typed/GraphInverse.agda` or `./check typed`.
