@@ -38,3 +38,21 @@ bits fail the test. This is a partial map, distinct from discarding a wire.
 [Words](../Agda/Typed/Words.agda) translates placed gates and reuses
 word proofs. Give `Transfer.derive` the images of the axioms to obtain
 the translated derivation. It makes no claim that every proof translates back.
+
+## Derive once, specialise later
+
+[Substitution](../Agda/Typed/Substitution.agda) replaces each gate by
+a diagram of the same type. Identity and composition are proved for this
+operation. For `Translate.derive`, show that each original axiom becomes
+derivable, including its side conditions. All proof steps then transfer.
+
+[Parameters](../Agda/Typed/Parameters.agda) derives fusion of two parallel
+phase layers for every width. `Instantiate.specialize` evaluates variables
+in a symbolic proof. This is a syntactic transformation. To claim semantic
+soundness choose a model in which the equations hold.
+
+[PhaseWords](../Agda/Typed/PhaseWords.agda) proves soundness and completeness
+for one-wire words with phase accumulation in a supplied monoid. The
+half-turn example uses addition modulo two and transfers the word proof
+to diagrams. No claim about arbitrary unitary circuits or analytic properties
+of the complex exponential is needed.
