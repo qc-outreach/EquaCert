@@ -1,6 +1,6 @@
 # Rewrite Zoo proof index
 
-The [catalogue snapshot](https://github.com/qc-outreach/rewrite-zoo/blob/fbbdb84c8be58fe7b0ee8054fb4d9c2b4c785774/family-results.js) lists 48 families. This index links 21 of 81 family and result pairs to one or more EquaCert claims. A link applies only to the stated scope. Some results occur under several families.
+The [catalogue snapshot](https://github.com/qc-outreach/rewrite-zoo/blob/fbbdb84c8be58fe7b0ee8054fb4d9c2b4c785774/family-results.js) lists 48 families. This index links 22 of 81 family and result pairs to one or more EquaCert claims. A link applies only to the stated scope. Some results occur under several families.
 
 The [machine-readable claims](zoo-proofs.json) use the pair of family and result IDs. Matrix presentations and related examples have no result ID. Keep them separate from proofs of a catalogue presentation. [Normal forms](zoo-families.json) use a separate set of IDs.
 
@@ -42,6 +42,7 @@ Each link opens the declaration at a fixed commit. The typed workflow checks all
 | [X, CX, CCX](https://qc-outreach.github.io/rewrite-zoo/#families/results/rev) | X, CX, CCX · completeness on 2 bits | Width 2. Seven rules without ancillas. Equality is pointwise on bit strings. | [Agda](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/Width2.agda#L160) · [Lean](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L200) |
 | [X, CX, CCX](https://qc-outreach.github.io/rewrite-zoo/#families/results/rev) | X, CX, CCX · completeness on 3 bits | Width 3. Seven rules without ancillas. Equality is pointwise on bit strings. | [Agda](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/Width3.agda#L243) · [Lean](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L202) |
 | [X, CX, CCX](https://qc-outreach.github.io/rewrite-zoo/#families/results/rev) | X, CX, CCX · completeness on 4 bits | Width 4. The unmarked complete theorem uses the intermediate relations. Seven rules without ancillas. Equality is pointwise on bit strings. | [Agda](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/MainTheorem.agda#L199) · [Lean](https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L169) |
+| [CNOT with ancillas](https://qc-outreach.github.io/rewrite-zoo/#families/results/cnotcat) | Cockett–Comfort–Srinivasan · The category CNOT | Proposition C.26. Agreement as partial maps iff derivable, for all input and output widths. CNT.1–9 with named control wires. No claim of fullness. | [Agda](https://github.com/qc-outreach/EquaCert/blob/6dfb7e524a4e094ce484bdde363fd7e21b45238a/Agda/Typed/CNOT/Sound.agda#L78) |
 
 ## Matrix presentations
 

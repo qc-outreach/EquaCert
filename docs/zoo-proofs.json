@@ -570,6 +570,17 @@
     }
   },
   {
+    "family": "cnotcat",
+    "result": "cnotcat",
+    "kind": "completeness",
+    "title": "Cockett–Comfort–Srinivasan · The category CNOT",
+    "scope": "Proposition C.26. Agreement as partial maps iff derivable, for all input and output widths. CNT.1–9 with named control wires. No claim of fullness.",
+    "agda": {
+      "name": "correct",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/6dfb7e524a4e094ce484bdde363fd7e21b45238a/Agda/Typed/CNOT/Sound.agda#L78"
+    }
+  },
+  {
     "family": "mixedtoffoli",
     "result": null,
     "kind": "pilot",
