@@ -47,3 +47,23 @@ jobs:
             ./check reversible
             ./check table1
           fi
+  delorme:
+    name: Check Delorme's real and complex arithmetic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Lean
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib dependencies
+        run: |
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Check the real phase character and polar decomposition
+        run: lake build QCert.Delorme.Polar
