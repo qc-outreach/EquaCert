@@ -94,8 +94,8 @@ including proof that selection respects the chosen equality.
   diagonals (1,1) and (1,−1). No common sign identifies them.
 - [Controlled one-qubit words](DELORME.md) proves the completeness
   implication of Delorme’s Theorem 3.33 from the ten QC schemas and
-  wire coherence for every control count. The proof takes explicit
-  coefficient, Euler and angle hypotheses.
+  wire coherence for every control count. Agda takes one analytic model.
+  Lean checks the concrete theorem over real angles and complex matrices.
 
 ## Choose a proof strategy
 

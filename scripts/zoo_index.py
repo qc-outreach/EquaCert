@@ -82,7 +82,7 @@ def render(snapshot, claims):
              "Matrix presentations and related examples have no result ID. Keep them separate from "
              "proofs of a catalogue presentation. [Normal forms](zoo-families.json) use a separate set of IDs.", "",
              "Each link opens the declaration at a fixed commit. The typed workflow checks all new Agda "
-             "modules and verifies the locations of earlier Agda and Lean declarations. "
+             "modules, builds and audits the [Lean proof of Delorme 3.33](DELORME.md), and verifies the locations of earlier declarations. "
              "The original Agda suite runs when its sources change or on a manual dispatch. "
              "See [reproduction commands](PROOFS.md) for individual Agda and Lean checks.", ""]
     for title, include in groups:

@@ -2,9 +2,38 @@
 
 [Delorme, *Wielding Quantum Circuits*, Theorem 3.33](https://arxiv.org/pdf/2612.08764#page=89) concerns two words on one target with the same number of positive controls, including zero. The words can mix scalars, Z, X and Rₓ at arbitrary angles. Equality includes the global phase.
 
-[**Theorem.theorem3-33**](../Agda/Typed/DelormeQC.agda) turns equality of the controlled matrices into a derivation using the ten schemas of [Figure 2](../Agda/Typed/Delorme/Original.agda) and structural wire laws. It takes **no auxiliary circuit equations or routing hypotheses**. The result is parametric in the scalar and angle facts below. The concrete real-angle and complex-matrix instance remains open.
+[**Delorme.theorem3_33_exact**](../Lean/QCert/Delorme/Sectors.lean#L200) is the closed Lean theorem. For every natural number `n` and every two target words `u` and `v`, it proves
 
-## Using the result
+```lean
+denote (ordered n u) = denote (ordered n v) →
+  Derivable (ordered n u) (ordered n v)
+```
+
+The premise compares the complex matrices of the **expanded primitive circuits**. The conclusion is a derivation on the same `Fin (n+1)` wires. No additional angle, Euler, coefficient, routing or circuit hypotheses remain. This is the completeness implication in §3.2.4. It makes no claim about general QC completeness (Theorem 3.35) or soundness of every axiom.
+
+## Checking the concrete theorem
+
+From the repository root, use the [pinned Lean toolchain](../Lean/lean-toolchain).
+
+```sh
+cd Lean
+lake exe cache get
+lake build QCert.Delorme.Sectors
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean
+```
+
+The [audit](../Lean/QCert/Delorme/Audit.lean) prints the theorem type and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also checks phase fusion and the scalar left by a full Rₓ turn for arbitrary control count. Run the final command directly after editing the shared interface. It checks for a stale import against the current Agda file. If it reports a mismatch, rebuild from a clean Lean build directory.
+
+- [Euler](../Lean/QCert/Delorme/Euler.lean) proves Definition 3.6 over ℝ, including the two singular cases, exact scalar phase and reduction of the four output angles. [Instance](../Lean/QCert/Delorme/Instance.lean) constructs the real-angle, complex-scalar model.
+- [Wires](../Lean/QCert/Delorme/Wires.lean) expands Definition 3.9 in the original order. [Derive](../Lean/QCert/Delorme/Derive.lean) generates a congruence from the ten Figure 2 schemas and structural wire laws. Named wires encode placement. The proof uses no rule granting congruence under control.
+- [Single](../Lean/QCert/Delorme/Single.lean) handles zero controls. [Pair](../Lean/QCert/Delorme/Pair.lean) compresses two sectors. [Sign](../Lean/QCert/Delorme/Sign.lean) obtains the three-wire identity from the one-control result and (z₂). [Induction](../Lean/QCert/Delorme/Induction.lean) closes the proof for all control counts.
+- [Action](../Lean/QCert/Delorme/Action.lean) evaluates lists of primitive gates. [eval_compile](../Lean/QCert/Delorme/Sectors.lean#L150) proves their action in every sector. Reading the all-ones block recovers the target matrix exactly. [theorem3_33_fin](../Lean/QCert/Delorme/Completeness.lean#L117) also accepts equality of the ideal controlled matrices.
+
+## Using the parametric Agda proof
+
+[With.theorem3-33](../Agda/Typed/DelormeAnalytic.agda#L30) takes a single [analytic model](../Agda/Typed/Delorme/AnalyticModel.agda). Its [adapter](../Agda/Typed/Delorme/Analytic.agda) transfers the two-by-two matrix identities entrywise to the EquaCert semantics. The Agda proof uses primitive crossings and an explicit tensor syntax.
+
+Lean reads the same [field declarations](../Lean/QCert/Delorme/AnalyticModel.lean) to construct `realComplex`. Each proof assistant checks its own proof. The closed Lean theorem includes its own circuit derivation, so it requires no translation of an Agda proof or assumption that the two kernels agree. The Agda theorem remains parametric.
 
 - Use `theorem3-33` if you already have equality of the controlled matrices.
 - Use `under-controls` if you have equality of the two one-qubit matrices. The library lifts that equality through the controls.
@@ -12,7 +41,7 @@
 
 In Agda, `P` denotes a scalar, `Z` denotes diag(1, exp(iα)), `X` denotes H Z H and `R` denotes Rₓ. Words run left to right. The compiler halves raw labels before reducing phases modulo 2π.
 
-## How the proof fits together
+## How the Agda proof fits together
 
 1. [Normalise the target](../Agda/Typed/Delorme/Base.agda) to a scalar and three rotations. [Compress one more control](../Agda/Typed/Delorme/Compress.agda) and [compare the two sectors](../Agda/Typed/Delorme/Projection.agda). The [remaining diagonal equation](../Agda/Typed/Delorme/Detect.agda) forces both phases to be zero or both to be π modulo 2π.
 2. [Start with zero and one control](../Agda/Typed/Delorme/First.agda). The one-control sign follows from (cz). This makes it possible to [use (z₂)](../Agda/Typed/Delorme/Link.agda) for the three-wire identity without invoking two-control completeness.
@@ -30,11 +59,8 @@ The [local](../Agda/Typed/Delorme/Local.agda) and [routing](../Agda/Typed/Delorm
 | `swap` (basis change), `echo` | [Reference](../Agda/Typed/Delorme/Reference.agda), [Restrict](../Agda/Typed/Delorme/Restrict.agda), [Echo](../Agda/Typed/Delorme/Echo.agda) |
 | `symmetry` | [RSym](../Agda/Typed/Delorme/RSym.agda), [ZSym](../Agda/Typed/Delorme/ZSym.agda) |
 
-## Parameters and verification
+## Checking the Agda proof
 
-- [Qubit.Coefficients](../Agda/Typed/Qubit.agda) and [Coefficients.For.Data](../Agda/Typed/Delorme/Coefficients.agda) require the Hadamard and phase identities, a faithful phase character, angle and sign facts, classification of square roots of unity on the phase image and a sound Euler conversion.
-- [Angles.With.Arithmetic](../Agda/Typed/Delorme/Angles.agda) requires witnesses for equality modulo full turns and identical raw Euler coordinates for (a, 2π, b) and (a+b, 2π, 2π). Halving must commute with negation modulo 2π and send 2π to π modulo 2π.
+Run `./check typed` from the repository root with Agda 2.8.0 and standard-library 2.4. The aggregate imports the theorem and examples in safe mode. Run `python3 -m unittest discover -s tests` for the additional numerical checks.
 
-The proof covers the completeness implication in §3.2.4. General QC completeness (Theorem 3.35), soundness of the entire presentation and construction of the analytic inputs are separate questions. The Zoo index lists this narrower result under *Related examples*.
-
-Run `./check typed` with Agda 2.8.0 and standard-library 2.4. The aggregate imports the theorem and both examples in safe mode. Run `python3 -m unittest discover -s tests` for additional numerical checks of the Euler formula, including both poles. Those checks do not establish the analytic inputs.
+The [Zoo proof index](ZOO.md) links the two statements under `controlledonewire`, scoped to Theorem 3.33.

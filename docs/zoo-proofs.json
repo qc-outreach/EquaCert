@@ -670,13 +670,17 @@
   },
   {
     "family": "exactqc",
-    "result": null,
-    "kind": "pilot",
+    "result": "controlledonewire",
+    "kind": "completeness",
     "title": "Delorme 3.33 · Controlled one-qubit words",
-    "scope": "Completeness from the ten QC schemas and wire coherence, for all control counts and exact matrices. Explicit angle, coefficient and Euler hypotheses.",
+    "scope": "Theorem 3.33 only. Exact equality of compiled matrices implies derivability for every control count. Lean proves the real and complex instance. Agda is parametric.",
     "agda": {
-      "name": "Theorem.theorem3-33",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/c6aeaf12fd4a09483fda1363757df156be57aa5e/Agda/Typed/DelormeQC.agda#L41"
+      "name": "With.theorem3-33",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/d8339c0d86c435333bc96002f91ae73be49d51b1/Agda/Typed/DelormeAnalytic.agda#L30"
+    },
+    "lean": {
+      "name": "Delorme.theorem3_33_exact",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/d8339c0d86c435333bc96002f91ae73be49d51b1/Lean/QCert/Delorme/Sectors.lean#L200"
     }
   },
   {

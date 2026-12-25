@@ -41,6 +41,7 @@ You can check them without running their generators.
 | [Table 1 axiom audit](QCert/Audit.lean) | `lake build QCert.Audit` |
 | [Alternate Toffoli–Hadamard proof by Reidemeister–Schreier](QCert/ToffoliHadamardRS/Theorem.lean) | `lake build QCert.ToffoliHadamardRS.Theorem` |
 | [Section 6](QCert/Alt16RevCir/MainTheorem.lean) | `lake build QCert.Alt16RevCir.MainTheorem` |
+| [Delorme 3.33 over real angles and complex matrices](../docs/DELORME.md) | `lake build QCert.Delorme.Audit` |
 | [Full library](QCert.lean) | `lake build` |
 
 For a serialized build on macOS, Linux or WSL, use

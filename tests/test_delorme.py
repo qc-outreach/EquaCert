@@ -1,7 +1,7 @@
 """Cross-check Delorme's angle conventions against independent complex matrices.
 
-These finite checks supplement the parametric Agda proof. They do not
-establish soundness of the Euler function over the reals.
+These finite checks supplement the Lean proof of the real Euler identity
+and the parametric Agda proof.
 """
 import cmath
 from itertools import product
