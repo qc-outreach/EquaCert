@@ -570,6 +570,28 @@
     }
   },
   {
+    "family": "cxr",
+    "result": "cxr",
+    "kind": "circuit-presentation",
+    "title": "Makary · Linear dyadic CNOT–dihedral",
+    "scope": "Theorem 8.4, common panel. All precisions k ≥ 2 and widths. Exact basis actions, including phase. No minimality claim.",
+    "agda": {
+      "name": "complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/bc78294db3e2fab7ccd4238c87ea2bd8ae3f24fc/Agda/Typed/DyadicCNOT.agda#L25"
+    }
+  },
+  {
+    "family": "cnot",
+    "result": "dyadic",
+    "kind": "circuit-presentation",
+    "title": "Makary · Affine dyadic CNOT–dihedral",
+    "scope": "Theorem 8.4, both panels. All precisions k ≥ 2 and widths. X and scalar included. No minimality claim.",
+    "agda": {
+      "name": "complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/bc78294db3e2fab7ccd4238c87ea2bd8ae3f24fc/Agda/Typed/DyadicCNOT.agda#L25"
+    }
+  },
+  {
     "family": "mixedtoffoli",
     "result": null,
     "kind": "pilot",
