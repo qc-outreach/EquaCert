@@ -139,21 +139,40 @@ Pz-conj {suc m} y ℓ = begin
                (trans (sym assoc) (trans (front _ (Inv.inverseˡ (₁₊ m))) left-unit))
 
 
--- The positive spelling in the public rules agrees with the parity
--- representative used in the normalisation proof.
-rev-shift : (w : Circuit n) → rev (w ↑) ≡ rev w ↑
-rev-shift [ g ]ʷ = Eq.refl
-rev-shift ε = Eq.refl
-rev-shift (w • v) = Eq.cong₂ _•_ (rev-shift v) (rev-shift w)
+-- Conjugate a parity phase one generator at a time. This identifies
+-- Figure 1's fan of CNOTs with the parity representative used internally.
+open import Word.Base using (wmap)
 
-rev-r : (v : NZ n) → rev (r v) ≡ r v ⁻¹
-rev-r e₀ = Eq.refl
-rev-r (cx v) = Eq.cong (_• CNOT) (Eq.trans (rev-shift (r v))
-  (Eq.trans (Eq.cong _↑ (rev-r v)) (Eq.sym (⁻¹-↑ (r v)))))
-rev-r (sw v) = Eq.cong (_• SWAP) (Eq.trans (rev-shift (r v))
-  (Eq.trans (Eq.cong _↑ (rev-r v)) (Eq.sym (⁻¹-↑ (r v)))))
+row-of : NZ n → Word (LGen n) → NZ n
+row-of v ε = v
+row-of v [ y ]ʷ = v ⋆ y
+row-of v (a • b) = row-of (row-of v a) b
+
+fan-conj : (v : NZ n) (w : Word (LGen n)) →
+    n ⊢ rev ⌊ w ⌋ • Pz v • ⌊ w ⌋ ≈ Pz (row-of v w)
+fan-conj v ε = Width.trans Width.left-unit Width.right-unit
+fan-conj v [ y ]ʷ = Pz-conj y v
+fan-conj {n} v (a • b) = trans
+  (by-passoc ((□ • □) • □ • □ • □) (□ • (□ • □ • □) • □) Eq.refl)
+  (trans (back _ (front _ (fan-conj v a))) (fan-conj (row-of v a) b))
+  where open Width n
+
+up-row : (i : NZ (₁₊ n) → NZ (₂₊ n)) →
+  (∀ v y → (i v ⋆ (y ↥ₗ)) ≡ i (v ⋆ y)) → ∀ v w →
+  row-of (i v) (wmap _↥ₗ w) ≡ i (row-of v w)
+up-row i h v ε = Eq.refl
+up-row i h v [ y ]ʷ = h v y
+up-row i h v (a • b) = Eq.trans (Eq.cong (λ u → row-of u (wmap _↥ₗ b)) (up-row i h v a))
+                               (up-row i h (row-of v a) b)
+
+fan-row : (v : NZ (₁₊ n)) → row-of e₀ (fan v) ≡ cx v
+fan-row e₀ = Eq.refl
+fan-row (sw v) rewrite up-row sw (λ _ _ → Eq.refl) e₀ (fan v) | fan-row v = Eq.refl
+fan-row (cx v) rewrite up-row cx (λ _ _ → Eq.refl) e₀ (fan v) | fan-row v = Eq.refl
 
 spell : (v : NZ n) → n ⊢ Pz v ≈ parity v
 spell e₀ = Width.trans Width.left-unit Width.right-unit
 spell (sw v) = Width.trans (P-sw v) (lift (spell v))
-spell (cx v) = Width.trans (P-cx v) (Width.front _ _ (Width.refl' _ (Eq.cong _↑ (Eq.sym (rev-r v)))))
+spell {n} (cx v) = sym (trans (back _ (front _ (sym (trans left-unit right-unit))))
+  (trans (fan-conj e₀ (fan v)) (refl' (Eq.cong Pz (fan-row v)))))
+  where open Width n

@@ -21,10 +21,9 @@ module Binary (n : ℕ) where
   open Width (₂₊ n)
   open Law (₂₊ n)
   f₂ : U ^ half ≈ T ^ half • (T ↑) ^ half
-  f₂ = trans (pow-cong half (sym (trans left-unit right-unit)))
-     (trans (ax (Fᵣ (cx e₀) (s≤s (s≤s z≤n)) (s≤s (s≤s z≤n))))
+  f₂ = trans (ax (Fᵣ (cx e₀) (s≤s (s≤s z≤n)) (s≤s (s≤s z≤n))))
      (trans (back _ right-unit)
-            (refl' (E.cong (λ d → T ^ d • (T ↑) ^ d) (m+n∸m≡n half half)))))
+            (refl' (E.cong (λ d → T ^ d • (T ↑) ^ d) (m+n∸m≡n half half))))
 
   rotate : T ^ half • T ^ half ≈ ε
   rotate = trans (sym (pow-+ T half half)) (ax F₁)

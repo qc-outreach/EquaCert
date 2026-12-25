@@ -23,11 +23,21 @@ rev [ g ]ʷ = [ g ]ʷ
 rev ε = ε
 rev (u • v) = rev v • rev u
 
--- Uncompute the ladders with their literal reversals, without presupposing c².
+-- Figure 1. Each selected control targets the *same* bottom wire.
+-- Route the target past one control, restoring the routing afterwards.
+-- Higher controls act first, i.e. in increasing diagram wire order.
+open import Word.Base using (wmap)
+open import Typed.Makary.Linear.Base κ₀ aff using (LGen ; swap ; cnot ; _↥ₗ ; ⌊_⌋)
+
+fan : NZ n → Word (LGen (suc n))
+fan e₀ = [ cnot ]ʷ
+fan (sw v) = [ swap ]ʷ • wmap _↥ₗ (fan v) • [ swap ]ʷ
+fan (cx v) = [ cnot ]ʷ • [ swap ]ʷ • wmap _↥ₗ (fan v) • [ swap ]ʷ
+
 parity : NZ n → Circuit n
 parity e₀ = T
 parity (sw v) = parity v ↑
-parity (cx v) = (rev (r v)) ↑ • U • (r v) ↑
+parity (cx v) = rev ⌊ fan v ⌋ • T • ⌊ fan v ⌋
 
 weight : NZ n → ℕ
 weight e₀ = 1
@@ -44,6 +54,46 @@ proper e₀ f = ε
 proper (sw v) f = proper v (λ w → f (sw w))
 proper (cx v) f = f e₀ • cube v (λ w → f (sw w)) • proper v (λ w → f (cx w))
 
+-- Section 3.2 and Figure 3. The diagram has top wire 0, represented
+-- here by the most significant bit. At a fixed weight, earlier choices
+-- have a larger mask. Rightmost acts first, so store higher layers first
+-- and smaller masks first within each layer.
+open import Data.List.Base using (List ; [] ; _∷_)
+open import Data.Nat.Base using (_<ᵇ_ ; _+_)
+open import Data.Bool.Base using (true ; false)
+
+mask : NZ n → ℕ
+mask e₀ = 1
+mask (sw v) = mask v + mask v
+mask (cx v) = suc (mask v + mask v)
+
+precedes : NZ n → NZ n → Bool
+precedes a b with weight b <ᵇ weight a | weight a <ᵇ weight b
+... | true | _ = true
+... | false | true = false
+... | false | false = mask a <ᵇ mask b
+
+place : NZ n → List (NZ n) → List (NZ n)
+place a [] = a ∷ []
+place a (b ∷ xs) with precedes a b
+... | true = a ∷ b ∷ xs
+... | false = b ∷ place a xs
+
+gather collect : NZ m → (NZ m → NZ n) → List (NZ n) → List (NZ n)
+gather e₀ f xs = place (f e₀) xs
+gather (sw v) f xs = gather v (λ w → f (sw w)) xs
+gather (cx v) f xs = place (f e₀) (gather v (λ w → f (sw w)) (gather v (λ w → f (cx w)) xs))
+collect e₀ f xs = xs
+collect (sw v) f xs = collect v (λ w → f (sw w)) xs
+collect (cx v) f xs = place (f e₀) (gather v (λ w → f (sw w)) (collect v (λ w → f (cx w)) xs))
+
+emit : (NZ n → Circuit n) → List (NZ n) → Circuit n
+emit f [] = ε
+emit f (a ∷ xs) = f a • emit f xs
+
+layers : NZ n → (NZ n → Circuit n) → Circuit n
+layers s f = emit f (collect s (λ v → v) [])
+
 bound : ℕ → ℕ
 bound i = p₂ (suc level ∸ i)
 
@@ -55,7 +105,7 @@ data _SRel,_===_ : (n : ℕ) → WRel (Gen n) where
   T₁ : (₃₊ n) SRel, CNOT₂₀ • CNOT • CNOT ↑ === CNOT ↑ • CNOT
   Fᵣ : (s : NZ n) → 2 ≤ weight s → weight s ≤ suc level →
        n SRel, parity s ^ bound (weight s) ===
-         proper s (λ t → parity t ^ (M ∸ bound (weight s)))
+         layers s (λ t → parity t ^ (M ∸ bound (weight s)))
   D₀ : (a : IsAffine aff) → n SRel, scalar a ^ M === ε
   DX : (a : IsAffine aff) → (₁₊ n) SRel, flip-bit a • flip-bit a === ε
   DXR : (a : IsAffine aff) → (₁₊ n) SRel, flip-bit a • T • flip-bit a • T === scalar a

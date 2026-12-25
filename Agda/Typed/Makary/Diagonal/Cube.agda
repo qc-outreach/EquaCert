@@ -120,6 +120,20 @@ module Fold (n : ℕ) where
     l = diags s (λ v → g (sw v)) λ v → q (sw v)
     r = properD s (λ v → g (cx v)) λ v → q (cx v)
 
+-- Use the layer order in the axiom itself. All exchanges required for
+-- the recursive cube calculation follow from the binary phase calculus.
+open import Typed.Makary.Layers κ₀ aff using (module Arrange)
+
+layer-order : (s : NZ n) (q : ℕ) →
+   n ⊢ layers s (λ v → parity v ^ q) ≈ proper s (λ v → parity v ^ q)
+layer-order {n} s q = Arrange.reorder n (λ v → parity v ^ q)
+   _≈_ refl sym trans cong assoc left-unit right-unit exchange s
+  where
+  open Width n
+  exchange : ∀ a b → parity a ^ q • parity b ^ q ≈ parity b ^ q • parity a ^ q
+  exchange a b = Pow.pow-comm₂ n q q
+    (trans (sym (cong (spell a) (spell b))) (trans (Pz-comm a b) (cong (spell b) (spell a))))
+
 -- Figure 3 implies the all-parities identity. The singleton case uses
 -- only F₁, transported by the computation of that parity.
 small : (s : NZ n) → weight s ≤ suc level → n ⊢ cube s Pz ^ bound (weight s) ≈ ε
@@ -138,7 +152,7 @@ small {n} s hi with weight s N.≟ 1
   trans (pow-cong d (expose s Pz))
   (trans (pow-• d (comm pr (atom s)))
   (trans (back _ (trans (pow-cong d (spell s)) (trans (ax (Fᵣ s lo hi))
-      (sub-power s parity Pz (λ t → sym (spell t)) atom q))))
+      (trans (layer-order s q) (sub-power s parity Pz (λ t → sym (spell t)) atom q)))))
   (trans (sym (pow-+ (proper s Pz) d q))
   (trans (refl' (E.cong (proper s Pz ^_) add)) (period pr)))))
   where
