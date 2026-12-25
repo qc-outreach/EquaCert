@@ -2,7 +2,7 @@
 
 [Delorme, *Wielding Quantum Circuits*, Theorem 3.33](https://arxiv.org/pdf/2612.08764#page=89) concerns two words on one target with the same number of positive controls, including zero. The words can mix scalars, Z, X and Rₓ at arbitrary angles. Equality includes the global phase.
 
-[**Delorme.theorem3_33_exact**](../Lean/QCert/Delorme/Sectors.lean#L251) is the closed Lean theorem. For every natural number `n` and every two target words `u` and `v`, it proves
+[**Delorme.theorem3_33_exact**](../Lean/QCert/Delorme/Sectors.lean#L161) is the closed Lean theorem. For every natural number `n` and every two target words `u` and `v`, it proves
 
 ```lean
 denote (ordered n u) = denote (ordered n v) →
@@ -27,7 +27,7 @@ The [audit](../Lean/QCert/Delorme/Audit.lean) prints the theorem type and reject
 - [Euler](../Lean/QCert/Delorme/Euler.lean) proves Definition 3.6 over ℝ, including the two singular cases, exact scalar phase and reduction of the four output angles. [Instance](../Lean/QCert/Delorme/Instance.lean) constructs the real-angle, complex-scalar model.
 - [Wires](../Lean/QCert/Delorme/Wires.lean) expands Definition 3.9 in the original order. [Derive](../Lean/QCert/Delorme/Derive.lean) generates a congruence from the ten Figure 2 schemas and structural wire laws. Named wires encode placement. The proof uses no rule granting congruence under control.
 - [Single](../Lean/QCert/Delorme/Single.lean) handles zero controls. [Pair](../Lean/QCert/Delorme/Pair.lean) compresses two sectors. [Sign](../Lean/QCert/Delorme/Sign.lean) obtains the three-wire identity from the one-control result and (z₂). [Induction](../Lean/QCert/Delorme/Induction.lean) closes the proof for all control counts.
-- [Action](../Lean/QCert/Delorme/Action.lean) evaluates lists of primitive gates. [eval_compile](../Lean/QCert/Delorme/Sectors.lean#L151) proves their action in every sector. Reading the all-ones block recovers the target matrix exactly. [theorem3_33_fin](../Lean/QCert/Delorme/Completeness.lean#L134) also accepts equality of the ideal controlled matrices.
+- [Action](../Lean/QCert/Delorme/Action.lean) evaluates lists of primitive gates. [eval_compile](../Lean/QCert/Delorme/Sectors.lean#L113) proves their action in every sector. Reading the all-ones block recovers the target matrix exactly. [theorem3_33_fin](../Lean/QCert/Delorme/Completeness.lean#L131) also accepts equality of the ideal controlled matrices.
 
 ## Using the parametric Agda proof
 
