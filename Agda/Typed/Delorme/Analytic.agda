@@ -1,8 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- All data for the controlled one-qubit theorem comes from the same
--- signature as Delorme.realComplex. In particular no Euler law for
--- an EquaCert circuit, nor matrix equality for any circuit, is an input.
+-- signature as Delorme.realComplex. The model includes the two-by-two basis
+-- and Euler identities. It assumes no controlled equations or derivations.
 open import Typed.Delorme.AnalyticModel using (AnalyticModel)
 module Typed.Delorme.Analytic (m : AnalyticModel) where
 

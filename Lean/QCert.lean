@@ -16,4 +16,4 @@ import QCert.Table1
 import QCert.ToffoliHadamardRS.Theorem
 import QCert.XCXCCX4bit.MainTheorem
 import QCert.Alt16RevCir.MainTheorem
-import QCert.Delorme.Instance
+import QCert.Delorme.Completeness

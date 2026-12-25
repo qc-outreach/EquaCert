@@ -1,6 +1,6 @@
-import QCert.Delorme.Instance
+import QCert.Delorme.Completeness
 
-/-! Audit the actual witness, not just selected component lemmas. -/
+/-! Audit both the closed theorem and the concrete analytic witness. -/
 
 namespace Delorme
 
@@ -14,9 +14,30 @@ example : realComplex.half = fun a : ℝ => a / 2 := rfl
 example : realComplex.pi = Real.pi := rfl
 example : realComplex.euler = euler := rfl
 
+example : realComplex.zero = (0 : ℂ) := rfl
+example : realComplex.one = (1 : ℂ) := rfl
+example : realComplex.plus = fun x y : ℂ => x + y := rfl
+example : realComplex.times = fun x y : ℂ => x * y := rfl
+example : realComplex.origin = (0 : ℝ) := rfl
+example : realComplex.add = fun x y : ℝ => x + y := rfl
+example : realComplex.neg = fun x : ℝ => -x := rfl
+example : realComplex.h = (Real.sqrt 2 : ℂ) / 2 := rfl
+example : realComplex.d = -hadEntry := rfl
+example : realComplex.mm = fun x y : Mat₂ => x * y := rfl
+example : realComplex.had = hadamard := rfl
+example : realComplex.zGate = zGate := rfl
+example : realComplex.xGate = xGate := rfl
+example : realComplex.scalarGate = pGate := rfl
+example (f : Mat₂) : realComplex.entry f false false = f 0 0 := rfl
+example (f : Mat₂) : realComplex.entry f false true = f 0 1 := rfl
+example (f : Mat₂) : realComplex.entry f true false = f 1 0 := rfl
+example (f : Mat₂) : realComplex.entry f true true = f 1 1 := rfl
+
+#check theorem3_33_fin
+
 open Lean in
 run_cmd do
-  for decl in [``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
+  for decl in [``theorem3_33_fin, ``theorem3_33, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl
     for ax in used do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

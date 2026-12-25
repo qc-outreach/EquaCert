@@ -48,7 +48,7 @@ jobs:
             ./check table1
           fi
   delorme:
-    name: Check Delorme's real and complex arithmetic
+    name: Check Delorme 3.33 over real angles and complex matrices
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -65,7 +65,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
           lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle \
+            Mathlib.Algebra.FreeMonoid.Basic Mathlib.GroupTheory.Congruence.Defs \
             Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
             Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
-      - name: Verify the shared scalar model and audit all its axiom dependencies
+      - name: Verify the closed completeness theorem and audit its axiom dependencies
         run: lake build QCert.Delorme.Audit
