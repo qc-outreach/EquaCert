@@ -26,7 +26,9 @@ partial-map model, and `typed-pos` and `typed-neg` identify both controls
 with [BooleanControl.choose](../Agda/Typed/BooleanControl.agda).
 
 The other control axioms (a,b,d,e,f,g,h) are `composition`, `identity`,
-`colour`, `split`, `apart`, `swap`, `coh`. The sole underlying gate
+`colour`, `split`, `apart`, `swap`, `coh`. In diagram order, `split` places the negative control first.
+Rule (f) exchanges the two factors, giving exactly (e) in the paper.
+The sole underlying gate
 equation is `xx`. All remaining constructors are structural rules of
 the symmetric monoidal syntax or congruence. In particular `braid`
 is for structural wire swaps. The braid for controlled flips requires

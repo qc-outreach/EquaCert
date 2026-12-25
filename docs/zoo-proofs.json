@@ -571,6 +571,17 @@
   },
   {
     "family": "mixedtoffoli",
+    "result": "rigperm",
+    "kind": "circuit-presentation",
+    "title": "Heunen–Kaarsgaard–Lemonnier · Controlled bit permutations",
+    "scope": "Theorem 9. Arbitrarily nested positive and negative controls. All widths, including zero. Soundness, completeness and synthesis.",
+    "agda": {
+      "name": "theorem9",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/15f8056ebf29ed7e9f627040115a19ed2dde8ecf/Agda/Typed/Rig.agda#L151"
+    }
+  },
+  {
+    "family": "mixedtoffoli",
     "result": null,
     "kind": "pilot",
     "title": "Multi-controlled X",
