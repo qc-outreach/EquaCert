@@ -1008,5 +1008,16 @@
       "name": "clause-idempotent",
       "url": "https://github.com/qc-outreach/EquaCert/blob/216831516c62522dc34c12c28d8b1bc2a1936ae3/Agda/Typed/ParityClause.agda#L89"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Clausal form",
+    "scope": "Proposition C.18. A source endomorphism is a restriction idempotent exactly when derivably equal to a list of parity clauses in the named-control calculus. Extraction constructs the list. It need not be unique or reduced.",
+    "agda": {
+      "name": "clausal-form",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/db5ea90f54e6e976bade7ed55627a8a3fc2866d1/Agda/Typed/ClausalForm.agda#L76"
+    }
   }
 ]
