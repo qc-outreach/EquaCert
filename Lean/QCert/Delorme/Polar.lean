@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Delorme
 
-open scoped Real ComplexConjugate
+open scoped Real ComplexConjugate Classical
 
 private theorem recover (z : ℂ) : (‖z‖ : ℂ) * cis z.arg = z :=
   Complex.norm_mul_exp_arg_mul_I z
@@ -51,7 +51,7 @@ theorem polar (p : ℝ) (u v : ℂ) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) :
   by_cases hv : v = 0
   · subst v
     have hu := unit_recover u (by simpa using h)
-    simp only [raw, if_pos rfl]
+    simp only [raw, if_true]
     refine ⟨by ring, ?_, ?_⟩
     · rw [show (2 * u.arg + 0) / 2 = u.arg by ring, hu]
       simp
@@ -59,7 +59,7 @@ theorem polar (p : ℝ) (u v : ℂ) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) :
   by_cases hu : u = 0
   · subst u
     have hv' := unit_recover v (by simpa using h)
-    simp only [raw, if_neg hv, if_pos rfl]
+    simp only [raw, if_neg hv, if_true]
     refine ⟨by ring, ?_, ?_⟩
     · simp [Real.cos_pi_div_two]
     · rw [show (2 * v.arg - 0) / 2 = v.arg by ring, hv']
@@ -77,18 +77,20 @@ theorem polar (p : ℝ) (u v : ℂ) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) :
     exact recover v
 
 private theorem flip_arg {z : ℂ} (hz : z ≠ 0) : cis (-z).arg = -cis z.arg := by
-  have hn : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hz
+  have hn : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz)
   apply mul_left_cancel₀ hn
   rw [mul_neg, recover z]
   simpa only [norm_neg] using recover (-z)
 
 private theorem flip_scalar (p : ℝ) {z : ℂ} (hz : z ≠ 0) :
     cis (p - z.arg) = cis (p + π - (-z).arg) := by
-  simp only [cis_sub, cis_add, cis_pi, flip_arg hz, map_neg] <;> ring
+  simp only [cis_sub, cis_add, cis_pi, flip_arg hz, map_neg]
+  ring
 
 private theorem flip_double {z : ℂ} (hz : z ≠ 0) :
     cis (2 * z.arg) = cis (2 * (-z).arg) := by
-  simp only [two_mul, cis_add, flip_arg hz] <;> ring
+  simp only [two_mul, cis_add, flip_arg hz]
+  ring
 
 /-- A common sign change and the compensating scalar π leave the
 normalized output unchanged, including when either coordinate vanishes. -/
@@ -99,21 +101,22 @@ theorem polar_neg (p : ℝ) (u v : ℂ) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) :
     have hu : u ≠ 0 := by
       intro hu
       simp [hu] at h
-    simp only [raw, neg_zero, if_pos rfl]
+    simp only [raw, neg_zero, if_true]
     exact normalize_eq (flip_scalar p hu) (flip_double hu) rfl rfl
   have hv' : -v ≠ 0 := neg_ne_zero.mpr hv
   by_cases hu : u = 0
   · subst u
-    simp only [raw, neg_zero, if_neg hv, if_neg hv', if_pos rfl]
-    apply normalize_eq _ (flip_double hv) rfl rfl
+    simp only [raw, neg_zero, if_neg hv, if_neg hv', if_true]
+    refine normalize_eq ?_ (flip_double hv) rfl rfl
     rw [cis_sub (p - v.arg), cis_sub (p + π - (-v).arg), flip_scalar p hv]
   have hu' : -u ≠ 0 := neg_ne_zero.mpr hu
   have ratio : ‖-u / -v‖ = ‖u / v‖ := by simp only [norm_div, norm_neg]
   simp only [raw, if_neg hv, if_neg hu, if_neg hv', if_neg hu', ratio]
-  apply normalize_eq
+  refine normalize_eq ?_ ?_ rfl ?_
   · rw [cis_sub (p - u.arg), cis_sub (p + π - (-u).arg), flip_scalar p hu]
-  · simp only [cis_add, flip_arg hu, flip_arg hv] <;> ring
-  · rfl
-  · simp only [cis_sub, flip_arg hu, flip_arg hv, map_neg] <;> ring
+  · simp only [cis_add, flip_arg hu, flip_arg hv]
+    ring
+  · simp only [cis_sub, flip_arg hu, flip_arg hv, map_neg]
+    ring
 
 end Delorme

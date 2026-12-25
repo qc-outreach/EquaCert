@@ -53,7 +53,8 @@ theorem cis_sub (a b : ℝ) : cis (a - b) = cis a * conj (cis b) := by
 
 theorem cis_eq_iff {a b : ℝ} :
     cis a = cis b ↔ ∃ k : ℤ, a = b + k * (2 * π) := by
-  rw [← Circle.exp_eq_exp, Subtype.ext_iff, Circle.coe_exp, Circle.coe_exp, cis, cis]
+  rw [← Circle.exp_eq_exp]
+  exact ⟨fun h => Circle.ext h, fun h => congrArg (fun z : Circle => (z : ℂ)) h⟩
 
 def reduce (a : ℝ) := toIcoMod Real.two_pi_pos 0 a
 
@@ -63,12 +64,12 @@ theorem reduce_mem (a : ℝ) : reduce a ∈ Set.Ico 0 (2 * π) :=
 @[simp] theorem cis_reduce (a : ℝ) : cis (reduce a) = cis a := by
   symm
   exact cis_eq_iff.mpr ⟨toIcoDiv Real.two_pi_pos 0 a,
-    (toIcoMod_add_toIcoDiv_mul Real.two_pi_pos 0 a).symm⟩
+    by simpa only [zsmul_eq_mul, reduce] using (toIcoMod_add_toIcoDiv_zsmul Real.two_pi_pos 0 a).symm⟩
 
 theorem reduce_eq {a b : ℝ} (h : cis a = cis b) : reduce a = reduce b := by
   obtain ⟨k, hk⟩ := cis_eq_iff.mp h
   rw [hk]
-  exact toIcoMod_add_intCast_mul Real.two_pi_pos 0 b k
+  simpa only [zsmul_eq_mul, reduce] using toIcoMod_add_zsmul Real.two_pi_pos 0 b k
 
 abbrev Angles := ℝ × ℝ × ℝ × ℝ
 

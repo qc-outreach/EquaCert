@@ -64,6 +64,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
-          lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-      - name: Check the real phase character and polar decomposition
-        run: lake build QCert.Delorme.Polar
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle \
+            Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+      - name: Verify the shared scalar model and audit all its axiom dependencies
+        run: lake build QCert.Delorme.Audit
