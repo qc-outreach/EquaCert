@@ -680,7 +680,7 @@
     },
     "lean": {
       "name": "Delorme.theorem3_33_exact",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/d8339c0d86c435333bc96002f91ae73be49d51b1/Lean/QCert/Delorme/Sectors.lean#L200"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/d808e84ff7c8b2a0f0c20804e940a638652b034f/Lean/QCert/Delorme/Sectors.lean#L251"
     }
   },
   {
