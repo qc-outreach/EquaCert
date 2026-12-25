@@ -52,7 +52,7 @@ example (n : ℕ) (a b : ℝ) :
 -- Require the closed statement as well as the dependency audit.
 example : ∀ (n : ℕ) (u v : TargetWord),
     denote (ordered n u) = denote (ordered n v) →
-    Derivable (ordered n u) (ordered n v) := theorem3_33_exact
+    QCert.Derivable Equation (ordered n u) (ordered n v) := theorem3_33_exact
 
 #check theorem3_33_exact
 

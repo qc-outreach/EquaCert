@@ -65,7 +65,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
           lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle \
-            Mathlib.Algebra.FreeMonoid.Basic Mathlib.GroupTheory.Congruence.Defs \
+            Mathlib.Algebra.FreeMonoid.Basic Mathlib.GroupTheory.Congruence.Basic \
+            Mathlib.Algebra.Group.Subgroup.Lattice Mathlib.Algebra.Group.Submonoid.Membership \
             Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
             Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
       - name: Verify the closed completeness theorem and audit its axiom dependencies
