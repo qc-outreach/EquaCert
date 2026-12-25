@@ -8,7 +8,7 @@
 
 - Use `theorem3-33` if you already have equality of the controlled matrices.
 - Use `under-controls` if you have equality of the two one-qubit matrices. The library lifts that equality through the controls.
-- See `phase-fusion` and `full-turn` in the same file. They prove controlled Z fusion for arbitrary angles and controlled Rₓ(2π) = controlled scalar π for every control count. Dropping the scalar would change the relative phase between the two sectors.
+- See `phase-fusion` and `full-turn` in the same file. They prove controlled Z fusion for arbitrary angles and controlled Rₓ(2π) = controlled scalar π for every control count. With zero controls this phase is global. With one or more controls it becomes a relative phase between the active and inactive sectors.
 
 In Agda, `P` denotes a scalar, `Z` denotes diag(1, exp(iα)), `X` denotes H Z H and `R` denotes Rₓ. Words run left to right. The compiler halves raw labels before reducing phases modulo 2π.
 
