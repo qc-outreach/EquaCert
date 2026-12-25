@@ -41,3 +41,5 @@ import Typed.GraphInverse
 import Typed.DomainTests
 import Typed.CNOT.SourceCopy
 import Typed.Latch
+import Typed.CNOT.Regroup
+import Typed.Frobenius

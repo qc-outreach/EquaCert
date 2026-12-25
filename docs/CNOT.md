@@ -164,3 +164,26 @@ Run `./check Agda/Typed/Latch.agda`. Regression tests include successful
 and failed assertions, both zero-wire outcomes and the counterexample
 SWAP on 01. The proof does not establish all the inverse product laws
 of Theorem B.15.
+
+## Copying three blocks and the semi-Frobenius equations
+
+[Regroup](../Agda/Typed/CNOT/Regroup.agda) changes the brackets of three
+registers using identity wires. It preserves their order, including when
+one or more blocks have width zero. Its reverse handles the other direction.
+
+[Frobenius](../Agda/Typed/Frobenius.agda) proves the two diagrams
+[DInv.2 and DInv.3 on p. 262](https://arxiv.org/pdf/1707.02348#page=5)
+for the source copy and merge. All equations are derivations in the
+named-control calculus.
+
+- [B.6](https://arxiv.org/pdf/1707.02348#page=16). In `coassoc` both
+  choices of which block to copy again give three copies in the same order.
+- [B.7](https://arxiv.org/pdf/1707.02348#page=16). `frobenius-first`
+  and `frobenius-second` each compare one outer path to the middle path
+  that merges and then copies. All three return the original pair when
+  the two input blocks agree and fail otherwise. The proof splits on the
+  actual merge result, then uses `merge-only` and `copy-ok` on success.
+
+Run `./check Agda/Typed/Frobenius.agda`. The tests cover equal two-bit
+blocks, unequal blocks in both orientations, zero wires and a regrouping
+with an empty middle register. Uniform copying is a separate equation.
