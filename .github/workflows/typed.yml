@@ -3,16 +3,20 @@ on:
   push:
     branches: ['extend/**', main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   agda:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Validate proof references and the typed module index
+        run: python3 scripts/zoo_index.py
       - name: Install Agda 2.8.0
         run: |
           cd "$RUNNER_TEMP"
@@ -28,3 +32,18 @@ jobs:
           ./check bitflip
           python3 tests/check-width.py
           python3 -m unittest discover -s tests
+      - name: Recheck original Agda proofs when their dependencies change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # A new branch has an all-zero "before". Compare it with the
+          # verified baseline, which predates the typed library.
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            BASE=8636c25b2385105b7d54b54c5a6dae5416beee7f
+          fi
+          if [[ "$EVENT" == workflow_dispatch ]] || ! git diff --quiet "$BASE" HEAD -- \
+              Agda ':(exclude)Agda/Typed/**' EucDomain equacert.agda-lib; then
+            ./check reversible
+            ./check table1
+          fi

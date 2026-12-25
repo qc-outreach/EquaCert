@@ -1,0 +1,698 @@
+{
+  "revision": "fbbdb84c8be58fe7b0ee8054fb4d9c2b4c785774",
+  "families": [
+    {
+      "id": "qubit",
+      "name": "Qubit Clifford",
+      "topic": "qubit",
+      "items": [
+        "qubit",
+        "makqubit",
+        "selinger",
+        "orderedQ"
+      ],
+      "notes": [
+        "rigdiscrete",
+        "signaturewidth"
+      ]
+    },
+    {
+      "id": "real",
+      "name": "Real Clifford",
+      "topic": "qubit",
+      "items": [
+        "real",
+        "makreal",
+        "stabilizer",
+        "orderedR"
+      ],
+      "notes": []
+    },
+    {
+      "id": "ct",
+      "name": "Clifford+T",
+      "topic": "qubit",
+      "items": [
+        "ct",
+        "bst"
+      ],
+      "notes": [
+        "normal",
+        "rigdiscrete",
+        "signaturewidth"
+      ]
+    },
+    {
+      "id": "cnot",
+      "name": "CNOT-dihedral",
+      "topic": "qubit",
+      "items": [
+        "cnot",
+        "acr",
+        "dyadic"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cxr",
+      "name": "CNOT + Rₖ",
+      "topic": "qubit",
+      "items": [
+        "cxr",
+        "cxt"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cs",
+      "name": "Clifford+CS+ω",
+      "topic": "qubit",
+      "items": [
+        "cs"
+      ],
+      "notes": []
+    },
+    {
+      "id": "bscs",
+      "name": "Clifford+CS",
+      "topic": "qubit",
+      "items": [
+        "bscs"
+      ],
+      "notes": []
+    },
+    {
+      "id": "realch",
+      "name": "Real Clifford+CH",
+      "topic": "qubit",
+      "items": [
+        "realch"
+      ],
+      "notes": []
+    },
+    {
+      "id": "tofhad",
+      "name": "Toffoli–Hadamard",
+      "topic": "qubit",
+      "items": [
+        "tofhad"
+      ],
+      "notes": []
+    },
+    {
+      "id": "integral",
+      "name": "Integral",
+      "topic": "qubit",
+      "items": [
+        "integral"
+      ],
+      "notes": []
+    },
+    {
+      "id": "fullreal",
+      "name": "Real",
+      "topic": "qubit",
+      "items": [
+        "fullreal"
+      ],
+      "notes": []
+    },
+    {
+      "id": "imaginary",
+      "name": "Imaginary",
+      "topic": "qubit",
+      "items": [
+        "imaginary"
+      ],
+      "notes": []
+    },
+    {
+      "id": "gaussian",
+      "name": "Gaussian qubits",
+      "topic": "qubit",
+      "items": [
+        "gaussian"
+      ],
+      "notes": [
+        "rigdiscrete"
+      ]
+    },
+    {
+      "id": "superg",
+      "name": "Super-Gaussian",
+      "topic": "qubit",
+      "items": [
+        "superg"
+      ],
+      "notes": []
+    },
+    {
+      "id": "comfort",
+      "name": "Real stabilizer maps",
+      "topic": "qubit",
+      "items": [
+        "comfort"
+      ],
+      "notes": []
+    },
+    {
+      "id": "rev",
+      "name": "X, CX, CCX",
+      "topic": "bits",
+      "items": [
+        "rev"
+      ],
+      "notes": []
+    },
+    {
+      "id": "mixedtoffoli",
+      "name": "Controlled bit flips",
+      "topic": "bits",
+      "items": [
+        "mixedtoffoli",
+        "rigperm"
+      ],
+      "notes": []
+    },
+    {
+      "id": "iwama",
+      "name": "Linear Boolean circuits",
+      "topic": "bits",
+      "items": [
+        "iwama"
+      ],
+      "notes": [
+        "lafont"
+      ]
+    },
+    {
+      "id": "cnotcat",
+      "name": "CNOT with ancillas",
+      "topic": "bits",
+      "items": [
+        "cnotcat"
+      ],
+      "notes": []
+    },
+    {
+      "id": "tofcat",
+      "name": "Toffoli with ancillas",
+      "topic": "bits",
+      "items": [
+        "tofcat"
+      ],
+      "notes": []
+    },
+    {
+      "id": "prime",
+      "name": "Odd-prime Clifford",
+      "topic": "qudits",
+      "items": [
+        "prime"
+      ],
+      "notes": []
+    },
+    {
+      "id": "qutrit",
+      "name": "Qutrit Clifford",
+      "topic": "qudits",
+      "items": [
+        "qutrit",
+        "li",
+        "prime"
+      ],
+      "notes": []
+    },
+    {
+      "id": "affine0",
+      "name": "Affine qudits",
+      "topic": "qudits",
+      "items": [
+        "affine0"
+      ],
+      "notes": []
+    },
+    {
+      "id": "affine",
+      "name": "Phase-affine qudits",
+      "topic": "qudits",
+      "items": [
+        "affine",
+        "affquadratic",
+        "affcubic"
+      ],
+      "notes": []
+    },
+    {
+      "id": "polycontrol",
+      "name": "Value-controlled qudits",
+      "topic": "qudits",
+      "items": [
+        "polycontrol"
+      ],
+      "notes": [
+        "controlbases"
+      ]
+    },
+    {
+      "id": "exactqc",
+      "name": "Unitary QC",
+      "topic": "angles",
+      "items": [
+        "exactqc",
+        "alternativeqc",
+        "qcsimplified",
+        "qcoriginal",
+        "controlledonewire"
+      ],
+      "notes": [
+        "qcwidth",
+        "qceulerlimit",
+        "signaturewidth"
+      ]
+    },
+    {
+      "id": "projectiveqc",
+      "name": "QC up to phase",
+      "topic": "angles",
+      "items": [
+        "projectiveqc"
+      ],
+      "notes": [
+        "qcwidth"
+      ]
+    },
+    {
+      "id": "isometries",
+      "name": "Isometries",
+      "topic": "angles",
+      "items": [
+        "isometries",
+        "thesisextensions"
+      ],
+      "notes": [
+        "channeluniversal"
+      ]
+    },
+    {
+      "id": "ancillak",
+      "name": "Clean ancillas",
+      "topic": "angles",
+      "items": [
+        "ancillak",
+        "ancillabounded",
+        "thesisextensions"
+      ],
+      "notes": []
+    },
+    {
+      "id": "channelk",
+      "name": "Quantum channels",
+      "topic": "angles",
+      "items": [
+        "channelk",
+        "channelbounded",
+        "thesisextensions"
+      ],
+      "notes": [
+        "channeluniversal",
+        "mixedtransfer",
+        "measuredterms",
+        "channelcontrol"
+      ]
+    },
+    {
+      "id": "allzx",
+      "name": "Qubit ZX",
+      "topic": "angles",
+      "items": [
+        "linearzx",
+        "allzx"
+      ],
+      "notes": [
+        "cutoff"
+      ]
+    },
+    {
+      "id": "cqc",
+      "name": "Controlled unitaries",
+      "topic": "control",
+      "items": [
+        "cqc",
+        "ccqc",
+        "controlledprop",
+        "rigunitary"
+      ],
+      "notes": [
+        "controlbases"
+      ]
+    },
+    {
+      "id": "aqcclean",
+      "name": "Controlled ancillas",
+      "topic": "control",
+      "items": [
+        "aqcclean",
+        "controlledprop"
+      ],
+      "notes": []
+    },
+    {
+      "id": "rigcontrol",
+      "name": "Binary control",
+      "topic": "control",
+      "items": [
+        "rigcontrol"
+      ],
+      "notes": [
+        "rigdiscrete",
+        "controlbases"
+      ]
+    },
+    {
+      "id": "hqc",
+      "name": "Generalised control",
+      "topic": "control",
+      "items": [
+        "hqc"
+      ],
+      "notes": [
+        "eqcdcontrol"
+      ]
+    },
+    {
+      "id": "rigv",
+      "name": "Controlled √X",
+      "topic": "control",
+      "items": [],
+      "notes": [
+        "rigv"
+      ]
+    },
+    {
+      "id": "rigmodal",
+      "name": "Modal circuits",
+      "topic": "control",
+      "items": [
+        "rigmodal"
+      ],
+      "notes": []
+    },
+    {
+      "id": "pureqml",
+      "name": "Coherent branching",
+      "topic": "control",
+      "items": [
+        "pureqml"
+      ],
+      "notes": [
+        "quantumcase"
+      ]
+    },
+    {
+      "id": "pbscontrol",
+      "name": "Coherent routing",
+      "topic": "control",
+      "items": [
+        "pbscontrol"
+      ],
+      "notes": [
+        "channelcontrol"
+      ]
+    },
+    {
+      "id": "colouredpbs",
+      "name": "Coloured PBS",
+      "topic": "control",
+      "items": [
+        "colouredpbs"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvpassiveminimal",
+      "name": "Passive optics",
+      "topic": "cv",
+      "items": [
+        "cvpassiveminimal",
+        "cvpprs",
+        "cvheurtel"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvvacuum",
+      "name": "Vacuum optics",
+      "topic": "cv",
+      "items": [
+        "cvvacuum",
+        "cvheurtel"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvfinitephoton",
+      "name": "Finite photon sources",
+      "topic": "cv",
+      "items": [
+        "cvfinitephoton",
+        "cvheurtel"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvgaussian",
+      "name": "Gaussian optics",
+      "topic": "cv",
+      "items": [
+        "cvgaussian",
+        "cvzxgaussian",
+        "cvonemode"
+      ],
+      "notes": [
+        "cvclassical"
+      ]
+    },
+    {
+      "id": "cvlagrangian",
+      "name": "Symplectic diagrams",
+      "topic": "cv",
+      "items": [
+        "cvlagrangian"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvdiscard",
+      "name": "Symplectic discard",
+      "topic": "cv",
+      "items": [
+        "cvdiscard"
+      ],
+      "notes": []
+    },
+    {
+      "id": "cvqpath",
+      "name": "QPath",
+      "topic": "cv",
+      "items": [
+        "cvqpath"
+      ],
+      "notes": [
+        "cvpaths"
+      ]
+    },
+    {
+      "id": "cvzwlifting",
+      "name": "Fock-space diagrams",
+      "topic": "cv",
+      "items": [],
+      "notes": [
+        "cvzwlifting",
+        "cvfockapplications"
+      ]
+    }
+  ],
+  "normalForms": [
+    {
+      "id": "qubit",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "real",
+      "family": "Real Clifford"
+    },
+    {
+      "id": "qutrit",
+      "family": "Qutrit Clifford"
+    },
+    {
+      "id": "qudit",
+      "family": "Qudit Clifford"
+    },
+    {
+      "id": "affine",
+      "family": "Affine reversible"
+    },
+    {
+      "id": "stairs",
+      "family": "X, CX, CCX"
+    },
+    {
+      "id": "mixed",
+      "family": "Mixed-polarity Toffoli"
+    },
+    {
+      "id": "poly",
+      "family": "Toffoli with ancillas"
+    },
+    {
+      "id": "dihedral",
+      "family": "CNOT-dihedral"
+    },
+    {
+      "id": "dyadic",
+      "family": "Dyadic CNOT-dihedral"
+    },
+    {
+      "id": "phase-affine",
+      "family": "Phase-affine qudits"
+    },
+    {
+      "id": "cs-three",
+      "family": "Clifford + CS"
+    },
+    {
+      "id": "euler",
+      "family": "Single-qubit unitaries"
+    },
+    {
+      "id": "pbs",
+      "family": "Polarisation control"
+    },
+    {
+      "id": "triangle",
+      "family": "Passive interferometers"
+    },
+    {
+      "id": "photon",
+      "family": "Finite-photon optics"
+    },
+    {
+      "id": "ma",
+      "family": "Clifford + T"
+    },
+    {
+      "id": "qutrit-t",
+      "family": "Qutrit Clifford + T"
+    },
+    {
+      "id": "cyclotomic",
+      "family": "Clifford–cyclotomic"
+    },
+    {
+      "id": "cs-two",
+      "family": "Clifford + CS"
+    },
+    {
+      "id": "v-count",
+      "family": "Clifford + V"
+    },
+    {
+      "id": "bruhat",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "gs-lc",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "shallow",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "t-count",
+      "family": "CNOT + T"
+    },
+    {
+      "id": "t-depth",
+      "family": "Clifford + T"
+    },
+    {
+      "id": "internal-h",
+      "family": "Pauli rotations"
+    },
+    {
+      "id": "linear",
+      "family": "CNOT circuits"
+    },
+    {
+      "id": "three-cx",
+      "family": "Two-qubit unitaries"
+    },
+    {
+      "id": "rectangular",
+      "family": "Passive interferometers"
+    },
+    {
+      "id": "matchgate",
+      "family": "Fermionic Gaussian states"
+    },
+    {
+      "id": "tableau",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "sample",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "genpzx",
+      "family": "Qubit Clifford"
+    },
+    {
+      "id": "pzx",
+      "family": "S, CZ, CNOT"
+    },
+    {
+      "id": "graph",
+      "family": "Stabiliser states"
+    },
+    {
+      "id": "channel",
+      "family": "Clifford channels"
+    },
+    {
+      "id": "qudit-t",
+      "family": "Qudit Clifford + T"
+    },
+    {
+      "id": "alternating",
+      "family": "Clifford + T"
+    },
+    {
+      "id": "hierarchy",
+      "family": "Single-qudit hierarchy"
+    },
+    {
+      "id": "fermion",
+      "family": "Fermionic Gaussian unitaries"
+    },
+    {
+      "id": "kak",
+      "family": "Two-qubit unitaries"
+    },
+    {
+      "id": "shannon",
+      "family": "General unitaries"
+    },
+    {
+      "id": "qif",
+      "family": "Quantum conditionals"
+    },
+    {
+      "id": "bloch",
+      "family": "Bosonic Gaussian unitaries"
+    }
+  ]
+}

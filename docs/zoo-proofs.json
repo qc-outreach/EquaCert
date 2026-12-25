@@ -1,0 +1,759 @@
+[
+  {
+    "family": "ct",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Greylyn · Uₙ(ℤ[1/√2,i])",
+    "scope": "Matrix dimension n ≤ 4. Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Clifford+T-2qubit-TwoLevel/MainTheorem.agda#L54"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Greylyn/Theorem.lean#L21"
+    }
+  },
+  {
+    "family": "gaussian",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Bian–Selinger · Uₙ(ℤ[1/2,i])",
+    "scope": "All matrix dimensions. Gaussian dyadic entries, distinct from bosonic Gaussian optics. Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Clifford+CS-TwoLevel/MainTheorem.agda#L52"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/BianSelingerUn/Theorem.lean#L18"
+    }
+  },
+  {
+    "family": "integral",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Li–Ross–Selinger · Oₙ(ℤ[1/2])",
+    "scope": "All matrix dimensions. Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/CCX+HH-TwoLevel/MainTheorem.agda#L55"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/LiRossSelinger/Theorem.lean#L39"
+    }
+  },
+  {
+    "family": "tofhad",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Li–Ross–Selinger · Lₙ",
+    "scope": "Positive even matrix dimension n. Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentationᴸ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/CCX+HH-TwoLevel/MainTheorem.agda#L87"
+    },
+    "lean": {
+      "name": "presentationL",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/LiRossSelinger/Theorem.lean#L56"
+    }
+  },
+  {
+    "family": "fullreal",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Hadamard–Π · Oₙ(ℤ[1/√2])",
+    "scope": "All matrix dimensions. The unconditional Agda proof supplies the missing case via Clément. Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Real-Clifford+CH-TwoLevel/MainTheorem.agda#L68"
+    },
+    "lean": {
+      "name": "theorem_4_14",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/HadamardPi/Theorem.lean#L27"
+    }
+  },
+  {
+    "family": "fullreal",
+    "result": null,
+    "kind": "matrix-presentation",
+    "title": "Clément · Oₙ(ℤ[1/√2])",
+    "scope": "All matrix dimensions. Thesis relations (1)–(21). Matrix generators only. No circuit-width claim.",
+    "agda": {
+      "name": "presentationᶜ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Real-Clifford+CH-TwoLevel-Clement/Thesis/MainTheorem.agda#L51"
+    },
+    "lean": {
+      "name": "theorem_4_1",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Clement2019/Theorem.lean#L37"
+    }
+  },
+  {
+    "family": "qubit",
+    "result": "selinger",
+    "kind": "circuit-presentation",
+    "title": "Selinger · Qubit Clifford",
+    "scope": "All widths. Exact scalar ω, H, S, CZ and C1–C15.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qubit-Clifford/MainTheorem.agda#L39"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/SelingerClifford/Theorem.lean#L72"
+    }
+  },
+  {
+    "family": "prime",
+    "result": "prime",
+    "kind": "circuit-presentation",
+    "title": "Bian et al. · Qudit Clifford",
+    "scope": "All widths for each odd prime p and primitive root g. C0–C15, including phases. Agda presents the algebraic Clifford model. Lean proves exact matrix completeness.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Clifford+MinusOne/Qupit/MainTheorem.agda#L63"
+    },
+    "lean": {
+      "name": "theorem_4_10",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/QuditClifford/Theorem.lean#L70"
+    }
+  },
+  {
+    "family": "real",
+    "result": "stabilizer",
+    "kind": "circuit-presentation",
+    "title": "Makary–Ross–Selinger · Real Clifford",
+    "scope": "All widths. Exact signs, H, Z, CZ and R1–R16.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Real-Clifford/MainTheorem.agda#L42"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/RealStabilizer/Theorem.lean#L67"
+    }
+  },
+  {
+    "family": "cnot",
+    "result": "acr",
+    "kind": "circuit-presentation",
+    "title": "Amy–Chen–Ross · CNOT-dihedral",
+    "scope": "All widths. Exact phases, X, T, CNOT and R1–R13 with swap rules.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/CNOT+Dihedral/MainTheorem.agda#L38"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/CNOTDihedral/Theorem.lean#L21"
+    }
+  },
+  {
+    "family": "affine0",
+    "result": "affine0",
+    "kind": "circuit-presentation",
+    "title": "Blake · Affine qudits",
+    "scope": "All widths for each prime p. Agda assumes an injective phase character in a commutative ring with involution. Lean uses complex matrices.",
+    "agda": {
+      "name": "Affine.presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qupit-Phase-Affine/MainTheorem.agda#L69"
+    },
+    "lean": {
+      "name": "theorem1ℂ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/PhaseAffine/Theorem.lean#L82"
+    }
+  },
+  {
+    "family": "affine",
+    "result": "affine",
+    "kind": "circuit-presentation",
+    "title": "Blake · Linear phases",
+    "scope": "All widths for each prime p. Agda assumes an injective phase character in a commutative ring with involution. Lean uses complex matrices.",
+    "agda": {
+      "name": "Linear-Phase.presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qupit-Phase-Affine/MainTheorem.agda#L94"
+    },
+    "lean": {
+      "name": "theorem2_linℂ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/PhaseAffine/Theorem.lean#L87"
+    }
+  },
+  {
+    "family": "affine",
+    "result": "affquadratic",
+    "kind": "circuit-presentation",
+    "title": "Blake · Quadratic phases",
+    "scope": "All widths for each odd prime p. Agda assumes an injective phase character in a commutative ring with involution. Lean uses complex matrices.",
+    "agda": {
+      "name": "Quadratic.presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qupit-Phase-Affine/MainTheorem.agda#L119"
+    },
+    "lean": {
+      "name": "theorem2_quadℂ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/PhaseAffine/Theorem.lean#L92"
+    }
+  },
+  {
+    "family": "affine",
+    "result": "affcubic",
+    "kind": "circuit-presentation",
+    "title": "Blake · Cubic phases",
+    "scope": "All widths for each prime p > 3. Agda assumes an injective phase character in a commutative ring with involution. Lean uses complex matrices.",
+    "agda": {
+      "name": "Cubic.presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qupit-Phase-Affine/MainTheorem.agda#L144"
+    },
+    "lean": {
+      "name": "theorem2_cubeℂ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/PhaseAffine/Theorem.lean#L97"
+    }
+  },
+  {
+    "family": "ct",
+    "result": "bst",
+    "kind": "circuit-presentation",
+    "title": "Bian–Selinger · Clifford+T",
+    "scope": "Exactly two qubits. Figure 1 uses ω, H, S, T, CZ and twenty relations.",
+    "agda": {
+      "name": "presentationᴾ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Clifford+T-2qubit/MainTheorem.agda#L71"
+    },
+    "lean": {
+      "name": "theorem_2_1_U",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/CliffordT2/Theorem.lean#L30"
+    }
+  },
+  {
+    "family": "bscs",
+    "result": "bscs",
+    "kind": "circuit-presentation",
+    "title": "Bian–Selinger · Clifford+CS",
+    "scope": "Exactly three qubits. Figure 2 uses i, K = ω⁻¹H, S and adjacent CS. The scalar ω is not free.",
+    "agda": {
+      "name": "presentationᴾ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Clifford+CS-3qubit/MainTheorem.agda#L73"
+    },
+    "lean": {
+      "name": "theorem_3_1_U",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/CliffordCS3/Theorem.lean#L30"
+    }
+  },
+  {
+    "family": "realch",
+    "result": "realch",
+    "kind": "circuit-presentation",
+    "title": "Clément · Real Clifford+CH",
+    "scope": "All widths. H, Z, CZ and CH, without ancillas. Includes a rule family indexed by n ≥ 5.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Real-Clifford+CH/MainTheorem.agda#L42"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/RealCliffordCH/Theorem.lean#L101"
+    }
+  },
+  {
+    "family": "integral",
+    "result": "integral",
+    "kind": "circuit-presentation",
+    "title": "Amy–Ross–Wesley · Repaired integral presentation",
+    "scope": "Exactly three qubits. Corrected Σ₁ circuit presentation of O₈(ℤ[1/2]), including NK, CCZ and the missing r_K.",
+    "agda": {
+      "name": "theorem-5-2",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/CCX+H-3qubit-RS/Circuits/Presentation.agda#L42"
+    },
+    "lean": {
+      "name": "circuits_5_2",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/ToffoliHadamardRS/Theorem.lean#L65"
+    }
+  },
+  {
+    "family": "tofhad",
+    "result": "tofhad",
+    "kind": "circuit-presentation",
+    "title": "Amy–Ross–Wesley · Toffoli–Hadamard",
+    "scope": "Exactly three qubits. Corrected Figures 4, 7 and 8 present L₈, including the missing r_K.",
+    "agda": {
+      "name": "presentationᴾ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/CCX+H-3qubit-Tietze/MainTheorem.agda#L74"
+    },
+    "lean": {
+      "name": "theorem_6_3",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/ToffoliHadamard/Theorem.lean#L70"
+    }
+  },
+  {
+    "family": "qutrit",
+    "result": "li",
+    "kind": "circuit-presentation",
+    "title": "Li et al. · Qutrit Clifford",
+    "scope": "All widths. The eighteen C1–C18 relations with −ω, H, S and CZ include exact phases.",
+    "agda": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda#L53"
+    },
+    "lean": {
+      "name": "presentation",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/QutritClifford/Theorem.lean#L105"
+    }
+  },
+  {
+    "family": "qutrit",
+    "result": "li",
+    "kind": "group-order",
+    "title": "Li et al. · Qutrit Clifford order",
+    "scope": "All widths. Group order for the same exact qutrit Clifford convention.",
+    "agda": {
+      "name": "clifford-order",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda#L56"
+    },
+    "lean": {
+      "name": "card_cliffordGroup",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/QutritClifford/Theorem.lean#L123"
+    }
+  },
+  {
+    "family": "qubit",
+    "result": "qubit",
+    "kind": "completeness",
+    "title": "Blake · Qubit Clifford completeness",
+    "scope": "All widths. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "clifford_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L82"
+    }
+  },
+  {
+    "family": "qubit",
+    "result": "qubit",
+    "kind": "minimality",
+    "title": "Blake · Qubit Clifford minimality",
+    "scope": "All arities. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "clifford_minimal",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L224"
+    }
+  },
+  {
+    "family": "real",
+    "result": "real",
+    "kind": "completeness",
+    "title": "Blake · Real Clifford completeness",
+    "scope": "All widths. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Real-Clifford/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "realClifford_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L97"
+    }
+  },
+  {
+    "family": "real",
+    "result": "real",
+    "kind": "minimality",
+    "title": "Blake · Real Clifford minimality",
+    "scope": "All arities. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Real-Clifford/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "realClifford_minimal",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L227"
+    }
+  },
+  {
+    "family": "qutrit",
+    "result": "qutrit",
+    "kind": "completeness",
+    "title": "Blake · Qutrit Clifford completeness",
+    "scope": "All widths. Structural wire permutations. The corrected Euler scalar is ω₁₂.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Qutrit-Clifford/MainTheorem.agda#L39"
+    },
+    "lean": {
+      "name": "qutritClifford_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L113"
+    }
+  },
+  {
+    "family": "qutrit",
+    "result": "qutrit",
+    "kind": "minimality",
+    "title": "Blake · Qutrit Clifford minimality",
+    "scope": "Arity ≤ 2. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations. The corrected Euler scalar is ω₁₂.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Qutrit-Clifford/MainTheorem.agda#L39"
+    },
+    "lean": {
+      "name": "qutritClifford_minimalUpTo_two",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L230"
+    }
+  },
+  {
+    "family": "ct",
+    "result": "ct",
+    "kind": "completeness",
+    "title": "Blake · Clifford+T completeness",
+    "scope": "Width ≤ 2. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford+T/MainTheorem.agda#L40"
+    },
+    "lean": {
+      "name": "cliffordT_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L136"
+    }
+  },
+  {
+    "family": "ct",
+    "result": "ct",
+    "kind": "minimality",
+    "title": "Blake · Clifford+T minimality",
+    "scope": "Arity ≤ 1. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford+T/MainTheorem.agda#L40"
+    },
+    "lean": {
+      "name": "cliffordT_minimalUpTo_one",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L234"
+    }
+  },
+  {
+    "family": "cs",
+    "result": "cs",
+    "kind": "completeness",
+    "title": "Blake · Clifford+CS+ω completeness",
+    "scope": "Width ≤ 3. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford+CS/MainTheorem.agda#L39"
+    },
+    "lean": {
+      "name": "cliffordCS_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L193"
+    }
+  },
+  {
+    "family": "cs",
+    "result": "cs",
+    "kind": "minimality",
+    "title": "Blake · Clifford+CS+ω minimality",
+    "scope": "Arity ≤ 2. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/Clifford+CS/MainTheorem.agda#L39"
+    },
+    "lean": {
+      "name": "cliffordCS_minimalUpTo_two",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L237"
+    }
+  },
+  {
+    "family": "cnot",
+    "result": "cnot",
+    "kind": "completeness",
+    "title": "Blake · CNOT-dihedral completeness",
+    "scope": "All widths. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/CNOT-Dihedral/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "cnotDihedral_complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L211"
+    }
+  },
+  {
+    "family": "cnot",
+    "result": "cnot",
+    "kind": "minimality",
+    "title": "Blake · CNOT-dihedral minimality",
+    "scope": "All arities. Necessity of each axiom on its own wires, without a lower bound on the size of other presentations. Structural wire permutations.",
+    "agda": {
+      "name": "minimal-complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Independence/CNOT-Dihedral/MainTheorem.agda#L37"
+    },
+    "lean": {
+      "name": "cnotDihedral_minimal",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Minimality/Theorems.lean#L240"
+    }
+  },
+  {
+    "family": "rev",
+    "result": "rev",
+    "kind": "soundness",
+    "title": "X, CX, CCX · soundness",
+    "scope": "All widths. Seven rules without ancillas. Equality is pointwise on bit strings.",
+    "agda": {
+      "name": "soundᴿ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/MainTheorem.agda#L196"
+    },
+    "lean": {
+      "name": "soundR",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L166"
+    }
+  },
+  {
+    "family": "rev",
+    "result": "rev",
+    "kind": "completeness",
+    "title": "X, CX, CCX · completeness on 1 bit",
+    "scope": "Width 1. Seven rules without ancillas. Equality is pointwise on bit strings.",
+    "agda": {
+      "name": "complete₁",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/Width1.agda#L111"
+    },
+    "lean": {
+      "name": "complete₁",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L198"
+    }
+  },
+  {
+    "family": "rev",
+    "result": "rev",
+    "kind": "completeness",
+    "title": "X, CX, CCX · completeness on 2 bits",
+    "scope": "Width 2. Seven rules without ancillas. Equality is pointwise on bit strings.",
+    "agda": {
+      "name": "complete₂",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/Width2.agda#L160"
+    },
+    "lean": {
+      "name": "complete₂",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L200"
+    }
+  },
+  {
+    "family": "rev",
+    "result": "rev",
+    "kind": "completeness",
+    "title": "X, CX, CCX · completeness on 3 bits",
+    "scope": "Width 3. Seven rules without ancillas. Equality is pointwise on bit strings.",
+    "agda": {
+      "name": "complete₃",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/Width3.agda#L243"
+    },
+    "lean": {
+      "name": "complete₃",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L202"
+    }
+  },
+  {
+    "family": "rev",
+    "result": "rev",
+    "kind": "completeness",
+    "title": "X, CX, CCX · completeness on 4 bits",
+    "scope": "Width 4. The unmarked complete theorem uses the intermediate relations. Seven rules without ancillas. Equality is pointwise on bit strings.",
+    "agda": {
+      "name": "completeᴿ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Agda/Examples/Groups/Alt16-RevCir/MainTheorem.agda#L199"
+    },
+    "lean": {
+      "name": "completeR",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/8636c25b2385105b7d54b54c5a6dae5416beee7f/Lean/QCert/Alt16RevCir/MainTheorem.lean#L169"
+    }
+  },
+  {
+    "family": "mixedtoffoli",
+    "result": null,
+    "kind": "pilot",
+    "title": "Multi-controlled X",
+    "scope": "Complete cancellation for repetitions with fixed positive controls and target.",
+    "agda": {
+      "name": "complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/MultiX.agda#L62"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Ancilla soundness",
+    "scope": "Two local axioms on partial Boolean maps.",
+    "agda": {
+      "name": "sound",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Partial.agda#L116"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Ancilla independence",
+    "scope": "Deleting either axiom loses completeness. No completeness claim for the pair.",
+    "agda": {
+      "name": "Ancilla.independent",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Independence.agda#L85"
+    }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Ancilla counterexample",
+    "scope": "The merge followed by copy fails on unequal bits.",
+    "agda": {
+      "name": "reverse-not-id",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Partial.agda#L124"
+    }
+  },
+  {
+    "family": "cxr",
+    "result": null,
+    "kind": "pilot",
+    "title": "Dyadic CX and Rₖ",
+    "scope": "Arbitrary width and k. Complete with semantic comparison of linear and diagonal blocks.",
+    "agda": {
+      "name": "complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Dyadic.agda#L193"
+    }
+  },
+  {
+    "family": "cxr",
+    "result": null,
+    "kind": "pilot",
+    "title": "Dyadic decision procedure",
+    "scope": "A derivation or its refutation by exhaustive basis enumeration.",
+    "agda": {
+      "name": "decide",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Dyadic.agda#L239"
+    }
+  },
+  {
+    "family": "polycontrol",
+    "result": null,
+    "kind": "pilot",
+    "title": "Value control",
+    "scope": "Control by a predicate on a d-valued basis state for partial maps.",
+    "agda": {
+      "name": "choice",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/ValueControl.agda#L43"
+    }
+  },
+  {
+    "family": "exactqc",
+    "result": null,
+    "kind": "pilot",
+    "title": "Uniform phase layers",
+    "scope": "Positive width with canonical labels, no mixing of wires.",
+    "agda": {
+      "name": "Layers.Canonical.complete",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/PhaseLayers.agda#L87"
+    }
+  },
+  {
+    "family": "exactqc",
+    "result": null,
+    "kind": "pilot",
+    "title": "Qubit matrix soundness",
+    "scope": "Six schemata under explicit Hadamard and phase assumptions.",
+    "agda": {
+      "name": "Semantics.sound",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Qubit.agda#L89"
+    }
+  },
+  {
+    "family": "cqc",
+    "result": null,
+    "kind": "pilot",
+    "title": "Coherent control",
+    "scope": "Block-diagonal choice respects exact matrix equality.",
+    "agda": {
+      "name": "choice",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/BlockControl.agda#L51"
+    }
+  },
+  {
+    "family": "cqc",
+    "result": null,
+    "kind": "pilot",
+    "title": "Relative phase",
+    "scope": "Global sign equivalence fails under control.",
+    "agda": {
+      "name": "no-control-congruence",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/RelativePhase.agda#L29"
+    }
+  },
+  {
+    "family": "cqc",
+    "result": null,
+    "kind": "pilot",
+    "title": "Nested controls",
+    "scope": "Control a minus sign twice to derive CZ cancellation.",
+    "agda": {
+      "name": "Signs.cancel-CZ",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Diagonal.agda#L95"
+    }
+  },
+  {
+    "family": "aqcclean",
+    "result": null,
+    "kind": "pilot",
+    "title": "Controlled clean round trip",
+    "scope": "Controlled copy and merge on computational basis states.",
+    "agda": {
+      "name": "controlled-round-trip",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/BooleanControl.agda#L54"
+    }
+  },
+  {
+    "family": "channelk",
+    "result": null,
+    "kind": "pilot",
+    "title": "Dephasing",
+    "scope": "Idempotence of computational-basis dephasing in matrix coordinates.",
+    "agda": {
+      "name": "dephase-twice",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Channels.agda#L91"
+    }
+  },
+  {
+    "family": "channelk",
+    "result": null,
+    "kind": "pilot",
+    "title": "Discard",
+    "scope": "Trace after dephasing equals trace.",
+    "agda": {
+      "name": "trace-after-dephase",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Channels.agda#L94"
+    }
+  },
+  {
+    "family": "allzx",
+    "result": null,
+    "kind": "pilot",
+    "title": "Z-spider fusion",
+    "scope": "Positive number of shared wires, serial composition, arbitrary exterior arities.",
+    "agda": {
+      "name": "fusion-many",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Spiders.agda#L72"
+    }
+  },
+  {
+    "family": "cvpassiveminimal",
+    "result": null,
+    "kind": "pilot",
+    "title": "Optical phase shifts",
+    "scope": "Independent modes, unbounded number-basis occupations, no mode mixing.",
+    "agda": {
+      "name": "Shifts.Modes.completeness",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Optics.agda#L105"
+    }
+  }
+]

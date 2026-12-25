@@ -29,3 +29,5 @@ import Typed.Dyadic
 import Typed.ValueControl
 import Typed.DyadicTests
 import Typed.Spiders
+import Typed.Compilation
+import Typed.Starter

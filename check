@@ -109,22 +109,30 @@ def setup():
         sys.exit("Install Agda 2.8.0 and make sure agda is on PATH.")
 
 
-def new_theory(name):
+STARTERS = {
+    "new": (AGDA["template"][0], "Templates.Starter", "docs/BUILD_YOUR_OWN.md"),
+    "new-typed": ("Agda/Typed/Starter.agda", "Typed.Starter", "docs/TYPED_START.md"),
+}
+
+
+def new_theory(name, command="new"):
     """Make an editable module without changing the original template."""
+    path, module, guide = STARTERS[command]
     if not name or not re.fullmatch(r"[A-Z][A-Za-z0-9]*", name):
-        sys.exit("Use a module name beginning with a capital letter, e.g. ./check new MyTheory")
+        sys.exit(f"Use a module name beginning with a capital letter, e.g. ./check {command} MyTheory")
     dest = ROOT / (name + ".agda")
     if (ROOT / "Agda" / dest.name).exists() or (ROOT / name).is_dir() or (ROOT / "Agda" / name).is_dir():
         sys.exit(f"{name} already names a project module or directory. Pick a different name.")
-    starter = (ROOT / AGDA["template"][0]).read_text(encoding="utf-8")
-    if starter.count("module Templates.Starter where") != 1:
-        sys.exit("Template module declaration missing. Restore Templates/Starter.agda.")
+    starter = (ROOT / path).read_text(encoding="utf-8")
+    declaration = f"module {module} where"
+    if starter.count(declaration) != 1:
+        sys.exit(f"Template module declaration missing. Restore {path}.")
     try:
         with dest.open("x", encoding="utf-8") as output:
-            output.write(starter.replace("module Templates.Starter where", f"module {name} where"))
+            output.write(starter.replace(declaration, f"module {name} where"))
     except FileExistsError:
         sys.exit(f"{dest.name} already exists. Your file was left unchanged.")
-    print(f"Created {dest.name}. Run ./check {dest.name} and follow docs/BUILD_YOUR_OWN.md.")
+    print(f"Created {dest.name}. Run ./check {dest.name} and follow {guide}.")
 
 
 def check_agda(target):
@@ -158,14 +166,14 @@ def check_agda(target):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, epilog="Try ./check new MyTheory followed by ./check MyTheory.agda")
-    parser.add_argument("target", nargs="?", default="list", help="setup, demo, new, list, a proof or an Agda file")
-    parser.add_argument("name", nargs="?", help="module name for the new command")
+    parser.add_argument("target", nargs="?", default="list", help="setup, demo, new, new-typed, list, a proof or an Agda file")
+    parser.add_argument("name", nargs="?", help="module name for new or new-typed")
     parser.add_argument("--lean", action="store_true", help="use Lean instead of Agda")
     args = parser.parse_args()
-    if args.target == "new" and not args.lean:
-        return new_theory(args.name)
+    if args.target in STARTERS and not args.lean:
+        return new_theory(args.name, args.target)
     if args.name:
-        parser.error("Only ./check new takes a second argument.")
+        parser.error("Only new and new-typed take a second argument.")
     targets = LEAN if args.lean else AGDA
     if args.target == "list":
         for key, value in targets.items():
