@@ -54,6 +54,9 @@ example : ∀ (n : ℕ) (u v : TargetWord),
     denote (ordered n u) = denote (ordered n v) →
     QCert.Derivable Equation (ordered n u) (ordered n v) := theorem3_33_exact
 
+example (n : ℕ) : QCert.CompleteOn Equation (ordered n) ((fun w => denote (ordered n w))) :=
+  theorem3_33_exact n
+
 #check theorem3_33_exact
 
 open Lean in
@@ -62,7 +65,7 @@ run_cmd do
   unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
   for decl in [``theorem3_33_exact, ``theorem3_33_compiled, ``eval_compile,
-      ``theorem3_33_fin, ``theorem3_33, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
+      ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl
     for ax in used do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -3,6 +3,7 @@ EquaCert in Lean. This module imports the framework, the Table 1
 formalizations and the reversible circuit results from Section 6.
 -/
 import QCert.Presentation
+import QCert.CompleteOn
 import QCert.Circuit.Basic
 import QCert.Circuit.Semantics
 import QCert.Circuit.Eval

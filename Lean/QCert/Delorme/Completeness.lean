@@ -1,3 +1,4 @@
+import QCert.CompleteOn
 import QCert.Delorme.Derive
 import QCert.Delorme.Induction
 
@@ -104,13 +105,21 @@ theorem projected (w : TargetWord) {l : List I} {t : I}
 
 end TargetWord
 
+/-- Completeness of the target language at a fixed placement, with the
+uncontrolled target matrix as the observable. -/
+theorem completeOnTarget (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l) :
+    QCert.CompleteOn Equation (fun w : TargetWord => w.compile l t) TargetWord.matrix := by
+  have f : Faithful ((quotientGates I).ctrl l t) := (quotientRules I).complete l t hl ht
+  apply QCert.CompleteOn.of_quotient
+  exact fun u v h => f.same (u.projected f) (v.projected f) h
+
 /-- For distinct controls and a fresh target, exact equality of the controlled
     matrices gives a derivation between the two primitive circuits. -/
 theorem theorem3_33 (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l)
     (u v : TargetWord) (h : u.controlled l.length = v.controlled l.length) :
     Derivable (u.compile l t) (v.compile l t) := by
-  have f : Faithful ((quotientGates I).ctrl l t) := (quotientRules I).complete l t hl ht
-  exact project_eq.mp (f.same (u.projected f) (v.projected f) (TargetWord.controlled_iff.mp h))
+  exact (completeOnTarget l t hl ht).of_reflection
+    (fun w => w.controlled l.length) (fun _ _ => TargetWord.controlled_iff.mp) u v h
 
 /-- The ordered instance uses exactly n controls and one target, so even
     intermediate steps of a derivation cannot introduce ancillary wires. -/
