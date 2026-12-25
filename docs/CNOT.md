@@ -347,3 +347,30 @@ latch criterion and the restriction laws, `clause-idempotent` proves
 [Lemma C.17](https://arxiv.org/pdf/1707.02348#page=30) in the named-control
 calculus. Run `./check Agda/Typed/ParityClause.agda` for direct tests of
 nonadjacent controls, repeated controls, both parity targets and empty lists.
+
+## Clausal form
+
+[ClausalForm](../Agda/Typed/ClausalForm.agda) proves both directions of
+[Proposition C.18](https://arxiv.org/pdf/1707.02348#page=30) in the
+named-control calculus. A form is a list of pairs. Each pair specifies
+a list of control positions and a target bit. The empty form is identity.
+
+- For any U from n to m, `extract U` turns the symbolic evaluator's
+  input requirements into clauses. [ClauseRows](../Agda/Typed/CNOT/ClauseRows.agda)
+  selects the nonzero coefficients of each row and takes its last bit
+  as the target. Running the list tests exactly the domain of U.
+- For a restriction idempotent E, `decompose` returns the list and a
+  derivation equating E with that list. Conversely, `recover` proves
+  the restriction equation for any circuit derivably equal to a form.
+  This includes lists with repeated controls and inconsistent tests.
+
+The proof reuses the C.26 comparison theorem on the domain test. It
+does not require a separate structural induction on circuit size.
+The list need not be unique or reduced. SWAP yields the empty list,
+which recovers its domain. A total circuit can also yield a nonempty
+list. Preparing 1 and testing for 1 gives the tautology 0 = 0.
+
+Run `./check Agda/Typed/ClausalForm.agda`. The two-input example applies
+CX and tests the second output for 1. Its extracted list consists of
+one odd-parity test on positions 0 and 1. Further tests cover zero
+wires, duplicates, contradictions and the SWAP counterexample.

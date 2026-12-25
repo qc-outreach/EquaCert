@@ -52,3 +52,5 @@ import Typed.CopyNaturality
 import Typed.UniqueInverse
 import Typed.Idempotents
 import Typed.ParityClause
+import Typed.CNOT.ClauseRows
+import Typed.ClausalForm
