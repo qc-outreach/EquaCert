@@ -672,11 +672,11 @@
     "family": "exactqc",
     "result": null,
     "kind": "pilot",
-    "title": "Delorme §3.2.4 · Controlled one-qubit words",
-    "scope": "All control counts, exact matrices and parameterised angles under phase and Euler hypotheses. Completeness in an auxiliary presentation. Transfer to QC remains conditional.",
+    "title": "Delorme 3.33 · Controlled one-qubit words",
+    "scope": "Completeness from the ten QC schemas and wire coherence, for all control counts and exact matrices. Explicit angle, coefficient and Euler hypotheses.",
     "agda": {
-      "name": "Theorem.Rotations.complete-rotations",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/66e51798af02491dbcf94313c2a98d3cdb3f436f/Agda/Typed/Delorme.agda#L139"
+      "name": "Theorem.theorem3-33",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/c6aeaf12fd4a09483fda1363757df156be57aa5e/Agda/Typed/DelormeQC.agda#L41"
     }
   },
   {
