@@ -1,3 +1,4 @@
+import QCert.Circuit.Level
 import QCert.Delorme.Action
 import QCert.Delorme.MatrixLaws
 import QCert.Delorme.Completeness
@@ -193,15 +194,65 @@ theorem theorem3_33_compiled (hl : l.Nodup) (ht : t ∉ l) (u v : TargetWord)
 
 /-- The order in Definition 3.9, with exactly n controls and one target. -/
 def ordered (n : ℕ) (u : TargetWord) : Circuit (Fin (n+1)) :=
-  u.compile ((List.finRange n).map Fin.castSucc).reverse (Fin.last n)
+  u.compile (controlWires n) (Fin.last n)
+
+
+/-- The basis indices of the two states on which the target acts. -/
+def activeIndex (n : ℕ) (i : Fin 2) : Fin (2^(n+1)) :=
+  finFunctionFinEquiv (activeRow (Fin.last n) i)
+
+theorem activeIndex_inj (n : ℕ) : Function.Injective (activeIndex n) := by
+  intro i j h
+  have k : activeRow (Fin.last n) i = activeRow (Fin.last n) j := finFunctionFinEquiv.injective h
+  simpa [activeRow] using congrFun k (Fin.last n)
+
+private theorem activeRow_of_live (n : ℕ) (s : Bits (Fin (n+1))) (h : live (controlWires n) s) :
+    activeRow (Fin.last n) (s (Fin.last n)) = s := by
+  funext i
+  cases i using Fin.lastCases with
+  | last => simp [activeRow]
+  | cast j =>
+    rw [activeRow, Function.update_of_ne (Fin.castSucc_ne_last j)]
+    exact (h _ (by simp [controlWires])).symm
+
+/-- Entrywise agreement, including the inactive identity and the two off-block regions. -/
+theorem denote_ordered_level (n : ℕ) (u : TargetWord) :
+    denote (ordered n u) = QCert.ofMat (d:= 2) (k:= n+1) (QCert.levelMat (activeIndex n) u.matrix) := by
+  let t := Fin.last n
+  have hl := controlWires_nodup n
+  have ht : t ∉ controlWires n := last_not_control n
+  apply Matrix.ext
+  intro s r
+  change denote (u.compile (controlWires n) t) s r = QCert.levelMat (activeIndex n) u.matrix (finFunctionFinEquiv s) (finFunctionFinEquiv r)
+  by_cases on : live (controlWires n) s
+  · obtain ⟨i, rfl⟩ : ∃ i, s = activeRow t i := ⟨_, (activeRow_of_live n s on).symm⟩
+    by_cases out : ∃ j, r = activeRow t j
+    · obtain ⟨j, rfl⟩ := out
+      exact (activeEntry hl ht u i j).trans (QCert.levelMat_apply_apply (activeIndex_inj n) u.matrix i j).symm
+    · have off : ∀ j, activeIndex n j ≠ finFunctionFinEquiv r := fun j e => out ⟨j, (finFunctionFinEquiv.injective e).symm⟩
+      have neq (j : Fin 2) : activeRow t j ≠ r := fun e => out ⟨j, e.symm⟩
+      rw [QCert.levelMat_apply_of_right _ _ off, Matrix.one_apply, if_neg (show finFunctionFinEquiv (activeRow t i) ≠ finFunctionFinEquiv r from off i)]
+      rw [denote, (eval_compile hl ht u _).apply, block, if_pos on]
+      unfold activeRow at neq ⊢
+      simp only [act,Function.update_idem,if_neg (neq _),mul_zero,add_zero]
+  · have off : ∀ j, activeIndex n j ≠ finFunctionFinEquiv s := by
+      intro j e
+      have eq : activeRow t j = s := finFunctionFinEquiv.injective e
+      apply on
+      intro k hk
+      have kt : k ≠ t := by rintro rfl; exact ht hk
+      rw [← eq, activeRow, Function.update_of_ne kt]
+    rw [QCert.levelMat_apply_of_left _ off, Matrix.one_apply, denote, (eval_compile hl ht u _).apply,
+      block, if_neg on, act_one]
+    by_cases e : s = r <;> simp [e]
 
 /-- Delorme, Theorem 3.33. Equality of the actual primitive-circuit matrices
 gives a derivation on the same wires from the ten schemas and wire laws. -/
 theorem theorem3_33_exact (n : ℕ) (u v : TargetWord)
     (h : denote (ordered n u) = denote (ordered n v)) :
-    Derivable (ordered n u) (ordered n v) :=
-  theorem3_33_compiled
-    (List.nodup_reverse.mpr ((List.nodup_finRange n).map (Fin.castSucc_injective n)))
-    (by simp [Fin.castSucc_ne_last]) u v h
+    Derivable (ordered n u) (ordered n v) := by
+  rw [denote_ordered_level, denote_ordered_level] at h
+  apply theorem3_33_fin
+  exact TargetWord.controlled_iff.mpr (QCert.ofMat_level_injective (activeIndex_inj n) h)
 
 end Delorme

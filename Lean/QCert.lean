@@ -8,6 +8,7 @@ import QCert.Circuit.Basic
 import QCert.Circuit.Semantics
 import QCert.Circuit.Eval
 import QCert.Matrix.Level
+import QCert.Circuit.Level
 import QCert.Matrix.Rings
 import QCert.Exact.Quartic
 import QCert.Exact.Quadratic

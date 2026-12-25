@@ -64,7 +64,7 @@ run_cmd do
   -- Direct invocation re-reads the Agda source even with cached imports.
   unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
-  for decl in [``theorem3_33_exact, ``theorem3_33_compiled, ``eval_compile,
+  for decl in [``theorem3_33_exact, ``theorem3_33_compiled, ``denote_ordered_level, ``eval_compile,
       ``theorem3_33_fin, ``theorem3_33, ``completeOnTarget, ``realComplex, ``euler_sound, ``euler_canonical, ``euler_mem, ``cis_eq_iff] do
     let used ← collectAxioms decl
     for ax in used do

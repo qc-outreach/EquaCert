@@ -121,17 +121,20 @@ theorem theorem3_33 (l : List I) (t : I) (hl : l.Nodup) (ht : t ∉ l)
   exact (completeOnTarget l t hl ht).of_reflection
     (fun w => w.controlled l.length) (fun _ _ => TargetWord.controlled_iff.mp) u v h
 
+def controlWires (n : ℕ) := ((List.finRange n).map Fin.castSucc).reverse
+
+theorem controlWires_nodup (n : ℕ) : (controlWires n).Nodup :=
+  List.nodup_reverse.mpr ((List.nodup_finRange n).map (Fin.castSucc_injective n))
+
+theorem last_not_control (n : ℕ) : Fin.last n ∉ controlWires n := by
+  simp [controlWires, Fin.castSucc_ne_last]
+
 /-- The ordered instance uses exactly n controls and one target, so even
     intermediate steps of a derivation cannot introduce ancillary wires. -/
 theorem theorem3_33_fin (n : ℕ) (u v : TargetWord) (h : u.controlled n = v.controlled n) :
-    let l := ((List.finRange n).map Fin.castSucc).reverse
-    Derivable (u.compile l (Fin.last n)) (v.compile l (Fin.last n)) := by
-  intro l
-  have hl : l.Nodup :=
-    List.nodup_reverse.mpr ((List.nodup_finRange n).map (Fin.castSucc_injective n))
-  have ht : Fin.last n ∉ l := by simp [l, Fin.castSucc_ne_last]
-  apply theorem3_33 l _ hl ht
-  rw [show l.length = n by simp [l]]
+    Derivable (u.compile (controlWires n) (Fin.last n)) (v.compile (controlWires n) (Fin.last n)) := by
+  apply theorem3_33 _ _ (controlWires_nodup n) (last_not_control n)
+  rw [show (controlWires n).length = n by simp [controlWires]]
   exact h
 
 end Delorme
