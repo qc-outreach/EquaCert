@@ -106,6 +106,14 @@ module Regression where
   width-change : eval (meet (box assertion) (box assertion)) (true ∷ []) ≡ just []
   width-change = refl
 
+  -- The restriction to input 1 is below identity.
+  restricted : check-one ⊑ id
+  restricted = below check-one id keeps
+    where
+      keeps : Extends id check-one
+      keeps (false ∷ []) _ ()
+      keeps (true ∷ []) _ refl = refl
+
   -- A total circuit is not below a test which can reject its input.
   strict : ¬ (id ⊑ check-one)
   strict h with extends id check-one h (false ∷ []) (false ∷ []) refl
