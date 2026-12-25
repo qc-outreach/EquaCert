@@ -1019,5 +1019,16 @@
       "name": "clausal-form",
       "url": "https://github.com/qc-outreach/EquaCert/blob/db5ea90f54e6e976bade7ed55627a8a3fc2866d1/Agda/Typed/ClausalForm.agda#L76"
     }
+  },
+  {
+    "family": "cnotcat",
+    "result": null,
+    "kind": "pilot",
+    "title": "Cockett–Comfort–Srinivasan · Adding parity equations",
+    "scope": "Elementary step in the proof of C.19. Adding a linear combination of the other augmented rows to a chosen row preserves the compiled circuit up to named-control derivation. Includes nonadjacent rows and the example on p. 289. No full elimination algorithm or categorical fullness claim.",
+    "agda": {
+      "name": "add-consequence",
+      "url": "https://github.com/qc-outreach/EquaCert/blob/f7b8339225ea5f159fc27b2d5e05e0c1f6a442ec/Agda/Typed/ClauseAddition.agda#L33"
+    }
   }
 ]
