@@ -3,7 +3,7 @@
 -- A drop-in alphabet for Word and Presentation. The arity k belongs to
 -- the signature. The ambient width also includes the two idle margins.
 open import Data.Nat.Base using (ℕ ; suc ; _+_)
-module Typed.Arity (Gate : ℕ → Set) where
+module Circuit.Nary.Arity (Gate : ℕ → Set) where
 
 open import Word.Base using (Word ; WRel ; [_]ʷ ; _•_ ; wmap)
 import Circuit.Base Gate as Old
@@ -14,18 +14,18 @@ private variable
   k n : ℕ
 
 data Placed : ℕ → Set where
-  start : Gate k → (right : ℕ) → Placed (k + right)
+  start : Gate k → (above : ℕ) → Placed (k + above)
   shift : Placed n → Placed (suc n)
 
 Circuit : ℕ → Set
 Circuit n = Word (Placed n)
 
-offset : (left : ℕ) → Placed n → Placed (left + n)
+offset : (below : ℕ) → Placed n → Placed (below + n)
 offset 0       g = g
-offset (suc l) g = shift (offset l g)
+offset (suc b) g = shift (offset b g)
 
-place : (left : ℕ) → Gate k → (right : ℕ) → Circuit (left + (k + right))
-place l g r = [ offset l (start g r) ]ʷ
+place : (below : ℕ) → Gate k → (above : ℕ) → Circuit (below + (k + above))
+place b g a = [ offset b (start g a) ]ʷ
 
 -- Old generators translate without changing any client's pattern matches.
 includeGate : Old.Gen n → Placed n
@@ -39,7 +39,7 @@ includeWord : Old.Circuit n → Circuit n
 includeWord = wmap includeGate
 
 -- Like Circuit.Base, a rule at one width lifts by shifting. The user
--- specifies which rules also hold with extra idle wires on the right.
+-- specifies which rules also hold with extra idle wires above.
 module Theory (R : ∀ n → WRel (Placed n)) where
   data Law : ∀ n → WRel (Placed n) where
     rule : ∀ {u v} → R n u v → Law n u v
