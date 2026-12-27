@@ -2,7 +2,7 @@
 
 -- A partial Boolean map. Testing a wire for zero can fail, whereas
 -- discarding a wire would succeed on every input.
-module Typed.Ancilla where
+module Circuit.Nary.Ancilla where
 
 open import Data.Bool.Base using (Bool ; false ; true ; _xor_)
 open import Data.Empty using (⊥-elim)
@@ -11,14 +11,14 @@ open import Data.Nat.Base using (ℕ)
 open import Data.Vec.Base using (Vec ; [] ; _∷_ ; _++_ ; take ; drop)
 import Relation.Binary.PropositionalEquality as Eq
 open Eq using (_≡_ ; _≢_)
-import Typed.Diagram
+import Circuit.Nary.Diagram
 
 data Gate : ℕ → ℕ → Set where
   init : Gate 0 1
   test : Gate 1 0
   cx   : Gate 2 2
 
-module D = Typed.Diagram Gate
+module D = Circuit.Nary.Diagram Gate
 open D
 
 wire : Circuit 1 1

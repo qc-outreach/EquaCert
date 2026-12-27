@@ -4,7 +4,7 @@
 -- Tensor is binary. Regrouping blocks of symbolic widths requires an
 -- explicit transport. No exchange, discard or control law is implicit.
 open import Data.Nat.Base using (ℕ ; _+_)
-module Typed.Diagram (Gate : ℕ → ℕ → Set) where
+module Circuit.Nary.Diagram (Gate : ℕ → ℕ → Set) where
 
 private variable
   i j k l m n p q r : ℕ
@@ -51,6 +51,6 @@ module Theory (R : Rule) where
           → a ▷ f ▷ b ≈ a ▷ g ▷ b
   context p a b = seq refl (seq p refl)
 
-  pad : ∀ {f g : Circuit m n} → f ≈ g → (l r : ℕ)
-      → id {l} ⊗ (f ⊗ id {r}) ≈ id {l} ⊗ (g ⊗ id {r})
-  pad p l r = par refl (par p refl)
+  pad : ∀ {f g : Circuit m n} → f ≈ g → (b a : ℕ)
+      → id {b} ⊗ (f ⊗ id {a}) ≈ id {b} ⊗ (g ⊗ id {a})
+  pad p b a = par refl (par p refl)

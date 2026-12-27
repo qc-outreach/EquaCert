@@ -3,12 +3,12 @@
 -- Interpret a monoid presentation inside any hom-set of endomorphisms.
 -- To move a derivation, transport only its axioms.
 open import Data.Nat.Base using (ℕ)
-module Typed.Words (Gate : ℕ → ℕ → Set) where
+module Circuit.Nary.Words (Gate : ℕ → ℕ → Set) where
 
-open import Typed.Diagram Gate
+open import Circuit.Nary.Diagram Gate
 open import Word.Base using (Word ; WRel ; [_]ʷ ; ε ; _•_)
 import Presentation.Base as P
-import Typed.Arity
+import Circuit.Nary.Arity
 
 module Interpret {X : Set} {n : ℕ} (image : X → Circuit n n) where
   read : Word X → Circuit n n
@@ -31,9 +31,9 @@ module Interpret {X : Set} {n : ℕ} (image : X → Circuit n n) where
     derive law P.right-unit = right-unit
 
 module Square {G : ℕ → Set} (embed : ∀ {n} → G n → Gate n n) where
-  module A = Typed.Arity G
+  module A = Circuit.Nary.Arity G
   placed : ∀ {n} → A.Placed n → Circuit n n
-  placed (A.start g r) = box (embed g) ⊗ id {r}
+  placed (A.start g a) = box (embed g) ⊗ id {a}
   placed (A.shift x) = id {1} ⊗ placed x
 
   fromWord : ∀ {n} → A.Circuit n → Circuit n n

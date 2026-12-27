@@ -1,4 +1,4 @@
-name: EquaCert typed circuits
+name: EquaCert n-ary circuits
 on:
   push:
     branches: ['extend/**', main]
@@ -24,7 +24,7 @@ jobs:
       - name: Check proofs with safe mode enabled
         run: |
           ./check setup
-          ./check typed
+          ./check nary
           ./check bitflip
           python3 tests/check-width.py
           python3 -m unittest discover -s tests
