@@ -1,7 +1,7 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 
 -- Diagonal operators with entries ±1, listed in basis order.
-module Typed.RelativePhase where
+module Circuit.Control.RelativePhase where
 
 open import Data.Product.Base using (∃ ; _,_)
 open import Data.Sign.Base using (Sign ; + ; - ; _*_)

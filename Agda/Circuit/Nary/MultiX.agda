@@ -3,7 +3,7 @@
 -- One chosen target and n fixed positive controls, including n = 0.
 -- Reuse the bit-flip presentation once for every arity. This does not
 -- claim completeness when successive gates can choose different targets.
-module Typed.MultiX where
+module Circuit.Nary.MultiX where
 
 open import Data.Bool.Base using (Bool ; false ; true ; if_then_else_)
 open import Data.Nat.Base using (ℕ ; zero ; suc)
@@ -68,29 +68,29 @@ complete {u} {v} n equal = Bit.complete λ b →
 -- gives a derivation on a wider circuit with arbitrary idle margins.
 open import Data.Nat.Base using (_+_)
 open import Word.Base using (WRel ; wmap ; [_]ʷ)
-import Typed.Arity
+import Circuit.Nary.Arity
 import Presentation.Base as P
 import Presentation.Properties as PP
 
 data Gate : ℕ → Set where
   X : (controls : ℕ) → Gate (suc controls)
 
-module A = Typed.Arity Gate
+module A = Circuit.Nary.Arity Gate
 
-at : (l c r : ℕ) → Bit.Gate → A.Placed (l + (suc c + r))
-at l c r Bit.flip = A.offset l (A.start (X c) r)
+at : (b c a : ℕ) → Bit.Gate → A.Placed (b + (suc c + a))
+at b c a Bit.flip = A.offset b (A.start (X c) a)
 
 data Rule : ∀ n → WRel (A.Placed n) where
-  cancel : ∀ l c r → let x = [ at l c r Bit.flip ]ʷ in
+  cancel : ∀ b c a → let x = [ at b c a Bit.flip ]ʷ in
     Rule _ (x • x) ε
 
 module T = A.Theory Rule
 
-place-complete : ∀ l c r → (∀ (s : Vec Bool (suc c)) → run u s ≡ run v s)
-  → wmap (at l c r) u T.≈ wmap (at l c r) v
-place-complete {u} {v} l c r eq =
-  PP.GenCongruence.fʷ-cong Bit.Rule (T.Law _) (at l c r)
-    (λ { Bit.cancel → P.axiom (T.rule (cancel l c r)) }) (complete {u} {v} c eq)
+place-complete : ∀ b c a → (∀ (s : Vec Bool (suc c)) → run u s ≡ run v s)
+  → wmap (at b c a) u T.≈ wmap (at b c a) v
+place-complete {u} {v} b c a eq =
+  PP.GenCongruence.fʷ-cong Bit.Rule (T.Law _) (at b c a)
+    (λ { Bit.cancel → P.axiom (T.rule (cancel b c a)) }) (complete {u} {v} c eq)
 
 -- A four-wire gate commutes past a disjoint five-wire gate.
 commute : let x = A.place 0 (X 3) 5

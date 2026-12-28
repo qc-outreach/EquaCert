@@ -2,7 +2,7 @@
 
 -- A failed branch makes the whole parallel or sequential circuit fail.
 -- Pointwise equality avoids assuming function extensionality.
-module Typed.Partial where
+module Circuit.Semantics.Partial where
 
 open import Data.Bool.Base using (Bool)
 open import Data.Maybe.Base using (Maybe ; just ; nothing ; _>>=_ ; zipWith)
@@ -11,8 +11,8 @@ open import Data.Product.Base using (proj₂)
 open import Data.Vec.Base using (Vec ; [] ; _∷_ ; _++_ ; take ; drop ; splitAt)
 import Relation.Binary.PropositionalEquality as Eq
 open Eq using (_≡_)
-import Typed.Ancilla as A
-import Typed.Model as M
+import Circuit.Typed.Ancilla as A
+import Circuit.Semantics.Model as M
 
 module Maps (X : Set) where
   private variable

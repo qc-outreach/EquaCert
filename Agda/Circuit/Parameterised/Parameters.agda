@@ -2,11 +2,11 @@
 
 -- A schema with independent parameters for the wire count and angles.
 -- Treat angles as expressions until a valuation is supplied.
-module Typed.Parameters where
+module Circuit.Parameterised.Parameters where
 
 open import Data.Nat.Base using (ℕ ; suc)
-import Typed.Diagram as D
-open import Typed.Substitution using (Sub ; apply ; module Translate)
+import Circuit.Typed.Diagram as D
+open import Circuit.Parameterised.Substitution using (Sub ; apply ; module Translate)
 
 data Expr (V : Set) : Set where
   var : V → Expr V
@@ -60,12 +60,12 @@ module Instantiate {V A : Set} (z : A) (add : A → A → A) (ρ : V → A) wher
 -- the domain of the word theorem.
 module HalfTurns where
   open import Data.Bool.Base using (Bool ; false ; _xor_)
-  import Typed.PhaseWords as PW
-  import Typed.Words
+  import Circuit.Parameterised.PhaseWords as PW
+  import Circuit.Typed.Words
   import Relation.Binary.PropositionalEquality as E
   module A = Language Bool false _xor_
   module W = PW.HalfTurns
-  module Read = Typed.Words.Interpret (Gate Bool) A.P
+  module Read = Circuit.Typed.Words.Interpret (Gate Bool) A.P
   module Transfer = Read.Transfer W.Rule A.Laws
 
   preserve : ∀ {u v} → W.Rule u v → Read.read u A.≈ Read.read v

@@ -1,13 +1,13 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Proof principles independent of the chosen syntax of normal forms.
-module Typed.Proofs where
+module Circuit.Strategies.Proofs where
 
 open import Data.Nat.Base using (ℕ)
 open import Relation.Binary.PropositionalEquality using (_≡_)
-import Typed.Diagram as D
-open import Typed.Substitution using (Signature ; Sub ; apply ; module Translate)
-import Typed.Model as M
+import Circuit.Typed.Diagram as D
+open import Circuit.Parameterised.Substitution using (Signature ; Sub ; apply ; module Translate)
+import Circuit.Semantics.Model as M
 
 private variable
   m n : ℕ

@@ -2,7 +2,7 @@
 
 -- A label names an axiom or a whole rule schema. Deleting a label
 -- removes all its instances, while structural rules remain available.
-module Typed.Independence where
+module Circuit.Strategies.Independence where
 
 open import Data.Empty using (⊥-elim)
 open import Data.Nat.Base using (ℕ)
@@ -10,11 +10,11 @@ open import Data.Nat.Properties using (+-0-commutativeMonoid)
 open import Data.Product.Base using (_×_ ; _,_)
 open import Relation.Binary.PropositionalEquality using (_≡_ ; _≢_ ; refl)
 open import Relation.Nullary.Negation.Core using (¬_)
-import Typed.Diagram as D
-open import Typed.Model using (Model ; module Interpret)
-open import Typed.Weights using (weights)
-import Typed.Ancilla as A
-import Typed.Partial as P
+import Circuit.Typed.Diagram as D
+open import Circuit.Semantics.Model using (Model ; module Interpret)
+open import Circuit.Semantics.Weights using (weights)
+import Circuit.Typed.Ancilla as A
+import Circuit.Semantics.Partial as P
 
 module Labels {G : ℕ → ℕ → Set} (R : D.Rule G) (Label : Set)
               (tag : ∀ {m n} {f g : D.Circuit G m n} → R f g → Label) where

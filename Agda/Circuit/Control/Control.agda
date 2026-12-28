@@ -2,12 +2,12 @@
 
 -- A control takes two whole endomorphisms. Respect for the model's
 -- equality is a separate obligation, including at width zero.
-module Typed.Control where
+module Circuit.Control.Control where
 
 open import Data.Nat.Base using (ℕ ; suc)
-import Typed.Diagram as D
-open import Typed.Model using (Model ; module Interpret)
-open import Typed.Substitution using (Signature ; apply ; module Translate)
+import Circuit.Typed.Diagram as D
+open import Circuit.Semantics.Model using (Model ; module Interpret)
+open import Circuit.Parameterised.Substitution using (Signature ; apply ; module Translate)
 
 record Choice (M : Model) : Set where
   open Model M

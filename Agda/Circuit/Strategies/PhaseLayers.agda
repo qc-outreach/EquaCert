@@ -2,7 +2,7 @@
 
 -- Each letter applies the same phase to every wire. Different letters
 -- may carry different phases. Only words in these layers are normalised.
-module Typed.PhaseLayers where
+module Circuit.Strategies.PhaseLayers where
 
 open import Algebra.Bundles using (CommutativeMonoid ; CommutativeRing)
 open import Data.Bool.Base using (Bool ; false ; true)
@@ -12,22 +12,22 @@ open import Data.Vec.Base using (Vec ; [] ; _∷_ ; replicate)
 open import Level using (0ℓ)
 import Relation.Binary.PropositionalEquality.Core as E
 open import Word.Base using (Word)
-open import Typed.Parameters using (Gate ; phase ; module Language)
-import Typed.Diagonal
-import Typed.Model
-import Typed.PhaseWords
-import Typed.Words
+open import Circuit.Parameterised.Parameters using (Gate ; phase ; module Language)
+import Circuit.Control.Diagonal
+import Circuit.Semantics.Model
+import Circuit.Parameterised.PhaseWords
+import Circuit.Typed.Words
 
 module Layers (M : CommutativeMonoid 0ℓ 0ℓ) where
   module A = CommutativeMonoid M
-  module W = Typed.PhaseWords.Phases A.monoid
+  module W = Circuit.Parameterised.PhaseWords.Phases A.monoid
   open Language A.Carrier A.ε A._∙_
-  open Typed.Diagonal.Phases M using (Arrow ; diag ; entry ; model)
+  open Circuit.Control.Diagonal.Phases M using (Arrow ; diag ; entry ; model)
 
   image : ∀ {m n} → Gate A.Carrier m n → Arrow m n
   image (phase a) = diag λ { (false ∷ []) → A.ε ; (true ∷ []) → a }
 
-  module I = Typed.Model.Interpret model (Gate A.Carrier) image
+  module I = Circuit.Semantics.Model.Interpret model (Gate A.Carrier) image
   valid : I.Valid Laws
   valid unit       (false ∷ []) = A.refl
   valid unit       (true  ∷ []) = A.refl
@@ -58,7 +58,7 @@ module Layers (M : CommutativeMonoid 0ℓ 0ℓ) where
   -- The two axioms do not identify syntactically distinct labels.
   -- Require canonical representatives for the word completeness result.
   module Canonical (reflect : ∀ {x y} → x A.≈ y → x E.≡ y) (n : ℕ) where
-    module Read = Typed.Words.Interpret (Gate A.Carrier) (layer (suc n))
+    module Read = Circuit.Typed.Words.Interpret (Gate A.Carrier) (layer (suc n))
     module Transfer = Read.Transfer W.Rule Laws
     open Read public using (read)
 

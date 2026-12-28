@@ -3,7 +3,7 @@
 -- Count labels, not instances. Each of k models refutes some true
 -- equation. A complete competitor needs a label that breaks each model.
 -- If no label can break two models, there must be at least k labels.
-module Typed.LowerBound where
+module Circuit.Strategies.LowerBound where
 
 open import Data.Empty using (⊥-elim)
 open import Data.Fin.Base using (Fin)
@@ -12,10 +12,10 @@ open import Data.Nat.Base using (ℕ ; _≤_)
 open import Data.Product.Base using (∃ ; _,_ ; proj₁ ; proj₂)
 open import Relation.Binary.PropositionalEquality using (_≡_ ; refl)
 open import Relation.Nullary using (Dec ; yes ; no ; ¬_)
-import Typed.Diagram as D
-import Typed.Model as M
-open import Typed.Proofs using (module Theory)
-open import Typed.Substitution using (Signature)
+import Circuit.Typed.Diagram as D
+import Circuit.Semantics.Model as M
+open import Circuit.Strategies.Proofs using (module Theory)
+open import Circuit.Parameterised.Substitution using (Signature)
 
 module Bound {G : Signature} {k n : ℕ} (sem : D.Rule G)
              (axioms : Fin n → D.Rule G)
