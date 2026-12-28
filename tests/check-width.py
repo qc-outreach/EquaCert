@@ -8,7 +8,7 @@ with tempfile.NamedTemporaryFile(mode="w", prefix="Widths", suffix=".agda",
                                  dir=root, encoding="utf-8") as source:
     source.write("""{-# OPTIONS --safe --cubical-compatible #-}
 module %s where
-open import Typed.Ancilla
+open import Circuit.Typed.Ancilla
 open D
 bad : Circuit 1 2
 bad = copy ▷ copy
