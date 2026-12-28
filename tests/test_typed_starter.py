@@ -10,7 +10,7 @@ import unittest
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-STARTER = Path("Agda/Typed/Starter.agda")
+STARTER = Path("Agda/Circuit/Pilots/Starter.agda")
 STDLIB = Path(os.environ.get("AGDA_STDLIB", ROOT / "_build/stdlib-2.4")).expanduser()
 
 
@@ -35,7 +35,7 @@ class EditableTypedTheory(unittest.TestCase):
         source = self.root / "MyCircuit2.agda"
         original = (ROOT / STARTER).read_text(encoding="utf-8")
         self.assertEqual(source.read_text(encoding="utf-8"), original.replace(
-            "module Typed.Starter where", "module MyCircuit2 where"))
+            "module Circuit.Pilots.Starter where", "module MyCircuit2 where"))
         source.write_text("-- My edits", encoding="utf-8")
         self.assertNotEqual(check(self.root, "new-typed", "MyCircuit2").returncode, 0)
         self.assertEqual(source.read_text(encoding="utf-8"), "-- My edits")
@@ -43,7 +43,7 @@ class EditableTypedTheory(unittest.TestCase):
 
     def test_reject_invalid_names_and_modes(self):
         (self.root / "Agda/Existing.agda").touch()
-        for args in [(), ("bad",), ("A/B",), ("Typed",), ("Existing",),
+        for args in [(), ("bad",), ("A/B",), ("Circuit",), ("Existing",),
                      ("T.agda",), ("--lean", "Example")]:
             with self.subTest(args=args):
                 self.assertNotEqual(check(self.root, "new-typed", *args).returncode, 0)
