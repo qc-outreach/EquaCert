@@ -26,6 +26,7 @@ jobs:
           ./check setup
           ./check nary
           ./check typed
+          ./check parameterised
           ./check bitflip
           python3 tests/check-width.py
           python3 -m unittest discover -s tests

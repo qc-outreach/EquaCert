@@ -3,7 +3,7 @@
 -- A one-wire language with a gate P(a) for every phase label a.
 -- Equality of labels is supplied by the monoid (e.g. modulo a period).
 -- This is an algebraic phase model, with no analytic or matrix assumptions.
-module Circuit.Typed.PhaseWords where
+module Circuit.Parameterised.PhaseWords where
 
 open import Algebra.Bundles using (Monoid ; CommutativeRing)
 open import Data.Bool.Base using (Bool ; false ; true)

@@ -1,8 +1,10 @@
 # Extending a circuit language
 
-Run `./check setup` once, then check either part in Agda safe mode.
-`./check nary` covers [gates on any number of wires](../Agda/Circuit/Nary/All.agda)
-and `./check typed` covers [circuits that change width](../Agda/Circuit/Typed/All.agda).
+Run `./check setup` once, then check any part in Agda safe mode.
+`./check nary` covers [gates on any number of wires](../Agda/Circuit/Nary/All.agda),
+`./check typed` covers [circuits that change width](../Agda/Circuit/Typed/All.agda)
+and `./check parameterised` covers
+[gates and rules with parameters](../Agda/Circuit/Parameterised/All.agda).
 Existing Table 1 theorems and their gate signatures are unchanged.
 
 ## Place a gate on any number of wires
@@ -42,17 +44,17 @@ the translated derivation. It makes no claim that every proof translates back.
 
 ## Derive once, specialise later
 
-[Substitution](../Agda/Circuit/Typed/Substitution.agda) replaces each gate by
+[Substitution](../Agda/Circuit/Parameterised/Substitution.agda) replaces each gate by
 a diagram of the same type. Identity and composition are proved for this
 operation. For `Translate.derive`, show that each original axiom becomes
 derivable, including its side conditions. All proof steps then transfer.
 
-[Parameters](../Agda/Circuit/Typed/Parameters.agda) derives fusion of two parallel
+[Parameters](../Agda/Circuit/Parameterised/Parameters.agda) derives fusion of two parallel
 phase layers for every width. `Instantiate.specialize` evaluates variables
 in a symbolic proof. This is a syntactic transformation. To claim semantic
 soundness choose a model in which the equations hold.
 
-[PhaseWords](../Agda/Circuit/Typed/PhaseWords.agda) proves soundness and completeness
+[PhaseWords](../Agda/Circuit/Parameterised/PhaseWords.agda) proves soundness and completeness
 for one-wire words with phase accumulation in a supplied monoid. The
 half-turn example uses addition modulo two and transfers the word proof
 to diagrams. No claim about arbitrary unitary circuits or analytic properties
