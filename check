@@ -49,7 +49,8 @@ AGDA["bitflip"] = ["Agda/Examples/BitFlip.agda"]
 AGDA["template"] = ["Templates/Starter.agda"]
 AGDA["solution"] = ["Templates/Solution.agda"]
 AGDA["nary"] = ["Agda/Circuit/Nary/All.agda"]
-TUTORIALS = {"nary", "demo", "bitflip", "template", "solution"}
+AGDA["typed"] = ["Agda/Circuit/Typed/All.agda"]
+TUTORIALS = {"nary", "typed", "demo", "bitflip", "template", "solution"}
 
 LEAN = {key: f"QCert/{name}/Theorem.lean" for key, (_, name) in ROWS.items()}
 LEAN.update({

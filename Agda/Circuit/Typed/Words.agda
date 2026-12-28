@@ -3,9 +3,9 @@
 -- Interpret a monoid presentation inside any hom-set of endomorphisms.
 -- To move a derivation, transport only its axioms.
 open import Data.Nat.Base using (ℕ)
-module Circuit.Nary.Words (Gate : ℕ → ℕ → Set) where
+module Circuit.Typed.Words (Gate : ℕ → ℕ → Set) where
 
-open import Circuit.Nary.Diagram Gate
+open import Circuit.Typed.Diagram Gate
 open import Word.Base using (Word ; WRel ; [_]ʷ ; ε ; _•_)
 import Presentation.Base as P
 import Circuit.Nary.Arity

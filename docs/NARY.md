@@ -1,8 +1,9 @@
 # Extending a circuit language
 
-Run `./check setup` and `./check nary`. The latter imports [the entire
-extension](../Agda/Circuit/Nary/All.agda) in Agda safe mode. Existing Table 1
-theorems and their gate signatures are unchanged.
+Run `./check setup` once, then check either part in Agda safe mode.
+`./check nary` covers [gates on any number of wires](../Agda/Circuit/Nary/All.agda)
+and `./check typed` covers [circuits that change width](../Agda/Circuit/Typed/All.agda).
+Existing Table 1 theorems and their gate signatures are unchanged.
 
 ## Place a gate on any number of wires
 
@@ -22,7 +23,7 @@ Changing the target or controls mid-word is outside the completeness claim.
 
 ## Change the width
 
-Give [Circuit.Nary.Diagram](../Agda/Circuit/Nary/Diagram.agda) a signature indexed by
+Give [Circuit.Typed.Diagram](../Agda/Circuit/Typed/Diagram.agda) a signature indexed by
 input and output width. Compose in time with `f ▷ g` and in parallel
 with `f ⊗ g`. The middle widths of a sequential composition must match.
 Declare equations as a family `R : Rule`, then open `Theory R`.
@@ -30,11 +31,11 @@ The base theory includes category laws, binary tensor functoriality and
 congruence. Extra laws such as exchange or regrouping tensor factors
 belong to the chosen presentation.
 
-[Ancilla](../Agda/Circuit/Nary/Ancilla.agda) derives `copy ▷ merge ≈ id` from
+[Ancilla](../Agda/Circuit/Typed/Ancilla.agda) derives `copy ▷ merge ≈ id` from
 CNOT cancellation and a zero test after initialisation. Boolean inputs
 are copied in the computational basis. In the reverse order, unequal
 bits fail the test. This is a partial map, distinct from discarding a wire.
 
-[Words](../Agda/Circuit/Nary/Words.agda) translates placed gates and reuses
+[Words](../Agda/Circuit/Typed/Words.agda) translates placed gates and reuses
 word proofs. Give `Transfer.derive` the images of the axioms to obtain
 the translated derivation. It makes no claim that every proof translates back.

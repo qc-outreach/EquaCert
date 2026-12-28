@@ -4,7 +4,7 @@
 -- Tensor is binary. Regrouping blocks of symbolic widths requires an
 -- explicit transport. No exchange, discard or control law is implicit.
 open import Data.Nat.Base using (ℕ ; _+_)
-module Circuit.Nary.Diagram (Gate : ℕ → ℕ → Set) where
+module Circuit.Typed.Diagram (Gate : ℕ → ℕ → Set) where
 
 private variable
   i j k l m n p q r : ℕ
