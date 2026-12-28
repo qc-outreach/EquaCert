@@ -2,10 +2,10 @@
 
 -- A model supplies a notion of equality that survives both kinds of
 -- composition. The obligations are independent of any gate alphabet.
-module Typed.Model where
+module Circuit.Semantics.Model where
 
 open import Data.Nat.Base using (ℕ ; _+_)
-import Typed.Diagram as D
+import Circuit.Typed.Diagram as D
 
 private variable
   i j k l m n p q : ℕ

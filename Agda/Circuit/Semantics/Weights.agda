@@ -2,7 +2,7 @@
 
 -- An additive invariant counts gates or records a scalar independently
 -- of the boundary. Commutativity is exactly what interchange needs.
-module Typed.Weights where
+module Circuit.Semantics.Weights where
 
 open import Algebra.Bundles using (CommutativeMonoid ; CommutativeRing)
 import Algebra.Properties.CommutativeSemigroup as Properties
@@ -12,8 +12,8 @@ import Data.Empty
 open import Data.Nat.Base using (ℕ)
 open import Level using (0ℓ)
 open import Relation.Binary.PropositionalEquality using (refl ; _≢_)
-open import Typed.Model
-import Typed.Diagram as D
+open import Circuit.Semantics.Model
+import Circuit.Typed.Diagram as D
 
 weights : CommutativeMonoid 0ℓ 0ℓ → Model
 weights M = record

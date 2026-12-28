@@ -3,7 +3,7 @@
 -- Exact diagonal phases, one label per computational basis state.
 -- Take the monoid of unit complex numbers for ordinary diagonal unitaries,
 -- or the additive group of half turns for the sign example below.
-module Typed.Diagonal where
+module Circuit.Control.Diagonal where
 
 open import Algebra.Bundles using (CommutativeMonoid ; CommutativeRing)
 import Algebra.Properties.CommutativeSemigroup as Props
@@ -13,9 +13,9 @@ open import Data.Nat.Base using (ℕ ; _+_ ; suc)
 open import Data.Vec.Base using (Vec ; [] ; _∷_ ; take ; drop)
 open import Level using (0ℓ)
 open import Relation.Binary.PropositionalEquality using (_≡_ ; refl)
-open import Typed.Model using (Model)
-open import Typed.Control using (Choice ; module Extend)
-import Typed.Weights as W
+open import Circuit.Semantics.Model using (Model)
+open import Circuit.Control.Control using (Choice ; module Extend)
+import Circuit.Semantics.Weights as W
 
 module Phases (M : CommutativeMonoid 0ℓ 0ℓ) where
   module A = CommutativeMonoid M

@@ -2,7 +2,7 @@
 
 -- A Boolean control bit selects one partial map and survives success.
 -- Failure in the unselected branch cannot abort the active branch.
-module Typed.BooleanControl where
+module Circuit.Control.BooleanControl where
 
 open import Data.Bool.Base using (false ; true)
 open import Data.Nat.Base using (suc)
@@ -10,8 +10,8 @@ open import Data.Maybe.Base using (just ; nothing ; map)
 open import Data.Vec.Base using ([] ; _∷_)
 import Relation.Binary.PropositionalEquality as Eq
 open Eq using (_≡_ ; _≢_)
-import Typed.Ancilla as A
-import Typed.Partial as P
+import Circuit.Typed.Ancilla as A
+import Circuit.Semantics.Partial as P
 open P.B
 
 choose : ∀ {n} → Map n n → Map n n → Map (suc n) (suc n)
@@ -36,7 +36,7 @@ compose {g = g} (true ∷ xs) with g xs
 ... | nothing = Eq.refl
 ... | just ys = Eq.refl
 
-import Typed.Control as Control
+import Circuit.Control.Control as Control
 open A.D using (_▷_)
 
 choice : Control.Choice model
