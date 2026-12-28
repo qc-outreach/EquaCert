@@ -2,12 +2,12 @@
 
 -- A substitution can change the parameter domain or replace a primitive
 -- by an entire diagram with the same boundary.
-module Typed.Substitution where
+module Circuit.Typed.Substitution where
 
 open import Data.Nat.Base using (ℕ)
 import Relation.Binary.PropositionalEquality as E
 open E using (_≡_)
-import Typed.Diagram as D
+import Circuit.Typed.Diagram as D
 
 Signature : Set₁
 Signature = ℕ → ℕ → Set
