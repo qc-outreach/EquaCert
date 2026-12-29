@@ -34,7 +34,8 @@ A file `Exercises/MyTheory.agda` declares `module Exercises.MyTheory where`.
 
 | Command | What it checks or creates |
 | --- | --- |
-| `./check typed` | All [typed modules](TYPED.md) in Agda safe mode |
+| `./check typed` | [Circuits that change width](NARY.md) in Agda safe mode |
+| `./check pilots` | The typed starter and [applications](NARY.md#applications-and-limits) |
 | `./check new-typed MyCircuit` | An editable [typed theory](TYPED_START.md) |
 | `./check demo` | One Clifford derivation, H³ = H |
 | `./check bitflip` | Soundness and completeness for a single X gate |

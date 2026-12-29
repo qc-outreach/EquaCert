@@ -33,6 +33,17 @@ The [circuit definitions](QCert/Circuit/Basic.lean) and the
 used in these proofs. The repository includes generated Lean proof terms.
 You can check them without running their generators.
 
+## Prove completeness for a fragment
+
+Start with [ScalarPhase](QCert/Examples/ScalarPhase.lean). It gives a complete
+example of a real-angle language in one file. [CompleteOn](QCert/CompleteOn.lean)
+separates the family of words from the ambient rewrite theory.
+
+For circuits with controls, the [Delorme walkthrough](../docs/DELORME.md)
+explains how to reuse the local gate calculations, routing, induction and
+sector proofs. The [native theorem](QCert/Delorme/EquaCert.lean) uses
+`GateOps.eval` and `PropPresentation.Proves` directly.
+
 ## Choose a larger build
 
 | Scope | Command |
@@ -41,6 +52,7 @@ You can check them without running their generators.
 | [Table 1 axiom audit](QCert/Audit.lean) | `lake build QCert.Audit` |
 | [Alternate Toffoli–Hadamard proof by Reidemeister–Schreier](QCert/ToffoliHadamardRS/Theorem.lean) | `lake build QCert.ToffoliHadamardRS.Theorem` |
 | [Section 6](QCert/Alt16RevCir/MainTheorem.lean) | `lake build QCert.Alt16RevCir.MainTheorem` |
+| [Delorme 3.33 over real angles and complex matrices](../docs/DELORME.md) | `lake build QCert.Delorme.Audit` |
 | [Full library](QCert.lean) | `lake build` |
 
 For a serialized build on macOS, Linux or WSL, use

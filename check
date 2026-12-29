@@ -48,8 +48,19 @@ AGDA["demo"] = ["Agda/Examples/FirstRewrite.agda"]
 AGDA["bitflip"] = ["Agda/Examples/BitFlip.agda"]
 AGDA["template"] = ["Templates/Starter.agda"]
 AGDA["solution"] = ["Templates/Solution.agda"]
-AGDA["typed"] = ["Agda/Typed/All.agda"]
-TUTORIALS = {"typed", "demo", "bitflip", "template", "solution"}
+AGDA["nary"] = ["Agda/Circuit/Nary/All.agda"]
+AGDA["typed"] = ["Agda/Circuit/Typed/All.agda"]
+AGDA["parameterised"] = ["Agda/Circuit/Parameterised/All.agda"]
+AGDA["semantics"] = ["Agda/Circuit/Semantics/All.agda"]
+AGDA["control"] = ["Agda/Circuit/Control/All.agda"]
+AGDA["strategies"] = ["Agda/Circuit/Strategies/All.agda"]
+AGDA["pilots"] = ["Agda/Circuit/Pilots/All.agda"]
+AGDA["delorme"] = ["Agda/Circuit/Delorme/All.agda"]
+AGDA["rig"] = ["Agda/Circuit/Rig/All.agda"]
+AGDA["dyadic-cnot"] = ["Agda/Circuit/DyadicCNOT/All.agda"]
+TUTORIALS = {"nary", "typed", "parameterised", "semantics", "control",
+             "strategies", "pilots", "delorme", "rig", "dyadic-cnot",
+             "demo", "bitflip", "template", "solution"}
 
 LEAN = {key: f"QCert/{name}/Theorem.lean" for key, (_, name) in ROWS.items()}
 LEAN.update({
@@ -111,7 +122,8 @@ def setup():
 
 STARTERS = {
     "new": (AGDA["template"][0], "Templates.Starter", "docs/BUILD_YOUR_OWN.md"),
-    "new-typed": ("Agda/Typed/Starter.agda", "Typed.Starter", "docs/TYPED_START.md"),
+    "new-typed": ("Agda/Circuit/Pilots/Starter.agda", "Circuit.Pilots.Starter",
+                  "docs/TYPED_START.md"),
 }
 
 

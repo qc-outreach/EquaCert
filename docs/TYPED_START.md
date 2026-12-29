@@ -20,21 +20,21 @@ Skip setup if the libraries are already installed.
 ```
 
 Open `MyCircuit.agda`. The command creates an editable copy of the
-[starter](../Agda/Typed/Starter.agda) and preserves existing files.
+[starter](../Agda/Circuit/Pilots/Starter.agda) and preserves existing files.
 
 1. **Choose gates and equations.** `Gate 1 2` consumes one bit and produces two.
    In `f ▷ g`, run `f` first. The output width of `f` must match the input width of `g`.
 2. **Give gates a meaning.** `image` interprets each gate as a
-   [partial map](../Agda/Typed/Partial.agda). Merging unequal bits returns `nothing`.
+   [partial map](../Agda/Circuit/Semantics/Partial.agda). Merging unequal bits returns `nothing`.
 3. **Check the axioms.** Supply a case of `valid` for every rule. The
-   [model](../Agda/Typed/Model.agda) lifts these checks to all derivations.
+   [model](../Agda/Circuit/Semantics/Model.agda) lifts these checks to all derivations.
 4. **Prove a new result.** `simplify` uses parallel composition `⊗` to apply
    the rule twice. `pair-ok` gives the corresponding semantic equality.
 5. **Reuse a proof.** `expand` replaces each gate by an
-   [ancilla circuit](../Agda/Typed/Ancilla.agda). Once `preserve` proves
+   [ancilla circuit](../Agda/Circuit/Typed/Ancilla.agda). Once `preserve` proves
    the translated axiom, `expanded-ok` transfers the two-bit result.
 6. **Check the translation itself.** Prove `matches` for each gate.
-   The [compiler lemma](../Agda/Typed/Compilation.agda) gives `agree` for all circuits.
+   The [compiler lemma](../Agda/Circuit/Semantics/Compilation.agda) gives `agree` for all circuits.
 
 ## Try it
 
@@ -49,6 +49,6 @@ An identity would return `just (false ∷ true ∷ [])`. Try that right-hand
 side to see Agda reject the claim. Restore `nothing` before continuing.
 
 The starter proves soundness. Completeness requires a separate argument.
-See [proof techniques](../Agda/Typed/Proofs.agda) for normalisation and
+See [proof techniques](../Agda/Circuit/Strategies/Proofs.agda) for normalisation and
 translation. For circuits expressed as words, use the
 [word tutorial](BUILD_YOUR_OWN.md).
