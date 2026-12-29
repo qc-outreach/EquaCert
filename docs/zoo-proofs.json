@@ -676,7 +676,7 @@
     "scope": "Theorem 3.33 only. Exact equality of compiled matrices implies derivability for every control count. Lean proves the real and complex instance. Agda is parametric.",
     "agda": {
       "name": "With.theorem3-33",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/d8339c0d86c435333bc96002f91ae73be49d51b1/Agda/Typed/DelormeAnalytic.agda#L30"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/3fd48a332b3156f65e0c9778e24aa852352299a5/Agda/Circuit/Delorme/Theorem.agda#L30"
     },
     "lean": {
       "name": "Delorme.theorem3_33_exact",
