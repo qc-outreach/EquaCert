@@ -10,7 +10,8 @@ equality between circuits with the same meaning.
 | --- | --- |
 | See how a rewrite works | [Cancel two Hadamards in a three-gate circuit](Agda/Examples/FirstRewrite.agda) |
 | Write my own proof | [Add a Z gate to a theory of S gates](docs/BUILD_YOUR_OWN.md) |
-| Start a typed theory | [Copy a bit and merge it back](docs/TYPED_START.md) · [Proof techniques and examples](docs/TYPED.md) |
+| Extend the circuit language | [N-ary gates and checked examples](docs/NARY.md) |
+| Start a typed theory | [Copy a bit and merge it back](docs/TYPED_START.md) |
 | Find the theorem for a Rewrite Zoo result | [Open the proof index with source links](docs/ZOO.md) |
 | Prove a result with an AI agent | [Try an example prompt](#prove-a-new-result-with-an-ai-agent) |
 | Check a published result | [Find the Agda and Lean statements for all 16 rows of Table 1](docs/PROOFS.md#table-1) |
@@ -51,18 +52,19 @@ and [worked solution](Templates/Solution.agda) at any step.
 
 ## Work with different input and output widths
 
-Use [typed circuits](docs/TYPED.md) for gates such as preparation, tests,
+Use [typed circuits](docs/NARY.md) for gates such as preparation, tests,
 controlled subcircuits and parameterised rotations. With the Agda libraries
 installed, try the [editable example](docs/TYPED_START.md).
 
 ```sh
 ./check new-typed MyCircuit
 ./check MyCircuit.agda
-./check typed
+./check pilots
 ```
 
-The last command checks all new Agda modules in safe mode. The [Zoo
-index](docs/ZOO.md) distinguishes the original Agda and Lean results
+The last command checks the starter and the other applications in safe
+mode. The [guide](docs/NARY.md) lists the checks for the other parts. The
+[Zoo index](docs/ZOO.md) distinguishes the original Agda and Lean results
 from the new examples and their more limited claims.
 
 ## Prove a new result with an AI agent

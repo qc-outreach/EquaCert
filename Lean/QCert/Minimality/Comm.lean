@@ -3,10 +3,11 @@ Copyright (c) 2026 QCert contributors. All rights reserved.
 
 # Generators on disjoint wires commute
 
-`comm_apart`: in any theory `Lift R`, two generators acting on disjoint wires
-commute, and so does a scalar with every generator (when all scalars are
-equal).  This is the interchange law, derived from the structural rules
-`Lift.comm1`–`comm3`, `Lift.scalar` and `Lift.shift`.
+`comm_apart_of_scalarsCommute` gives interchange for disjoint generators
+in `Lift R`. The structural rules `Lift.comm1`–`comm3`, `Lift.scalar` and
+`Lift.shift` reduce the scalar case to pairwise commutation on zero wires.
+This follows from commutative fusion for parameterised scalars, or by
+reflexivity when there is at most one scalar (`comm_apart`).
 -/
 import QCert.Minimality.Engine
 
@@ -60,11 +61,45 @@ theorem scalar_up3 {n : ℕ} (c : Gate 0) :
   rw [Circuit.shift_of, Circuit.shift_of] at h1
   exact (h1.trans (scalar_up_derivable c)).symm
 
-/-- A scalar commutes with every generator (all scalars being equal). -/
-theorem scalar_comm (hsc : ∀ c c' : Gate 0, c = c') (c : Gate 0) :
+/-- Pairwise commutation of scalar gates is derivable on zero wires. -/
+def ScalarsCommute (R : CRel Gate) : Prop :=
+  ∀ c d : Gate 0, Derivable (Lift R 0) (g0 c * g0 d) (g0 d * g0 c)
+
+theorem ScalarsCommute.of_subsingleton (hsc : ∀ c d : Gate 0, c = d) : ScalarsCommute R := by
+  intro c d
+  rw [hsc c d]
+
+/-- Fuse in either order. For additive phases take `combine := (· + ·)`
+and `hcomm := add_comm`. No decidable equality on angles is needed. -/
+theorem ScalarsCommute.of_fusion {Angle : Type*} (phase : Angle → Gate 0)
+    (hsurj : Function.Surjective phase) (combine : Angle → Angle → Angle)
+    (hcomm : ∀ a b, combine a b = combine b a)
+    (hfuse : ∀ a b, Derivable (Lift R 0) (g0 (phase a) * g0 (phase b))
+      (g0 (phase (combine a b)))) : ScalarsCommute R := by
+  intro c d
+  obtain ⟨a, rfl⟩ := hsurj c
+  obtain ⟨b, rfl⟩ := hsurj d
+  refine (hfuse a b).trans ?_
+  rw [hcomm a b]
+  exact (hfuse b a).symm
+
+/-- Shift the zero-wire derivation and use `Lift.scalar` on both factors. -/
+theorem ScalarsCommute.atWidth (hsc : ScalarsCommute R) {n : ℕ} (c d : Gate 0) :
+    Derivable (Lift R n) (g0 c * g0 d) (g0 d * g0 c) := by
+  induction n with
+  | zero => exact hsc c d
+  | succ n ih =>
+    have hc := scalar_up_derivable (R := R) (n := n) c
+    have hd := scalar_up_derivable (R := R) (n := n) d
+    have hs := derivable_shift ih
+    rw [map_mul, map_mul] at hs
+    exact (hc.mul hd).symm.trans (hs.trans (hd.mul hc))
+
+/-- Pairwise scalar commutation makes each scalar commute with every generator. -/
+theorem scalar_comm_of_scalarsCommute (hsc : ScalarsCommute R) (c : Gate 0) :
     ∀ {n : ℕ} (h : Gen Gate n),
       Derivable (Lift R n) (g0 c * FreeMonoid.of h) (FreeMonoid.of h * g0 c)
-  | _, .gate0 c' => by rw [hsc c c']
+  | _, .gate0 c' => hsc.atWidth c c'
   | _, @Gen.gate1 _ m g => by
     have e := (scalar_up_derivable (R := R) (n := m) c).symm
     refine (e.mul (Derivable.refl _)).trans ?_
@@ -82,18 +117,18 @@ theorem scalar_comm (hsc : ∀ c c' : Gate 0, c = c') (c : Gate 0) :
     exact (Derivable.refl _).mul e.symm
   | _, @Gen.up _ m h => by
     have e := (scalar_up_derivable (R := R) (n := m) c).symm
-    have s := derivable_shift (R := R) (scalar_comm hsc c h)
+    have s := derivable_shift (scalar_comm_of_scalarsCommute hsc c h)
     rw [map_mul, map_mul, Circuit.shift_of, Circuit.shift_of] at s
     exact (e.mul (Derivable.refl _)).trans (s.trans ((Derivable.refl _).mul e.symm))
 
 /-- A generator without wires commutes with every generator. -/
-theorem none_comm (hsc : ∀ c c' : Gate 0, c = c') {n : ℕ} (g h : Gen Gate n)
+theorem none_comm_of_scalarsCommute (hsc : ScalarsCommute R) {n : ℕ} (g h : Gen Gate n)
     (hg : Gen.span g = none) :
     Derivable (Lift R n) (FreeMonoid.of g * FreeMonoid.of h)
       (FreeMonoid.of h * FreeMonoid.of g) := by
   obtain ⟨c, hc⟩ := span_none_scalar (R := R) g hg
   exact (hc.mul (Derivable.refl _)).trans
-    ((scalar_comm hsc c h).trans ((Derivable.refl _).mul hc.symm))
+    ((scalar_comm_of_scalarsCommute hsc c h).trans ((Derivable.refl _).mul hc.symm))
 
 theorem span_up_eq {n : ℕ} (g : Gen Gate n) (a b : ℕ) (h : Gen.span g.up = some (a, b)) :
     ∃ a₁ b₁, Gen.span g = some (a₁, b₁) ∧ a = a₁ + 1 ∧ b = b₁ + 1 := by
@@ -164,16 +199,16 @@ theorem lo_of_apart {n : ℕ} {k : ℕ} {h : Gen Gate n} {a b : ℕ}
       omega
 
 /-- Generators on disjoint wires commute. -/
-theorem comm_apart (hsc : ∀ c c' : Gate 0, c = c') :
+theorem comm_apart_of_scalarsCommute (hsc : ScalarsCommute R) :
     ∀ {n : ℕ} (g h : Gen Gate n), Gen.apart g h = true →
       Derivable (Lift R n) (FreeMonoid.of g * FreeMonoid.of h)
         (FreeMonoid.of h * FreeMonoid.of g)
   | n, g, h, hgh => by
     cases hsg : Gen.span g with
-    | none => exact none_comm hsc g h hsg
+    | none => exact none_comm_of_scalarsCommute hsc g h hsg
     | some p =>
       cases hsh : Gen.span h with
-      | none => exact (none_comm hsc h g hsh).symm
+      | none => exact (none_comm_of_scalarsCommute hsc h g hsh).symm
       | some q =>
         obtain ⟨a, b⟩ := p
         obtain ⟨c, d⟩ := q
@@ -214,7 +249,26 @@ theorem comm_apart (hsc : ∀ c c' : Gate 0, c = c') :
             have : Gen.apart g₁ h₁ = true := by
               simp only [Gen.apart, hg₁, hh₁, Bool.or_eq_true, decide_eq_true_eq]
               omega
-            exact derivable_shift (comm_apart hsc g₁ h₁ this)
+            exact derivable_shift (comm_apart_of_scalarsCommute hsc g₁ h₁ this)
+
+/-! ### Presentations with at most one scalar -/
+
+theorem scalar_comm (hsc : ∀ c c' : Gate 0, c = c') (c : Gate 0) :
+    ∀ {n : ℕ} (h : Gen Gate n),
+      Derivable (Lift R n) (g0 c * FreeMonoid.of h) (FreeMonoid.of h * g0 c) :=
+  scalar_comm_of_scalarsCommute (.of_subsingleton hsc) c
+
+theorem none_comm (hsc : ∀ c c' : Gate 0, c = c') {n : ℕ} (g h : Gen Gate n)
+    (hg : Gen.span g = none) :
+    Derivable (Lift R n) (FreeMonoid.of g * FreeMonoid.of h)
+      (FreeMonoid.of h * FreeMonoid.of g) :=
+  none_comm_of_scalarsCommute (.of_subsingleton hsc) g h hg
+
+theorem comm_apart (hsc : ∀ c c' : Gate 0, c = c') :
+    ∀ {n : ℕ} (g h : Gen Gate n), Gen.apart g h = true →
+      Derivable (Lift R n) (FreeMonoid.of g * FreeMonoid.of h)
+        (FreeMonoid.of h * FreeMonoid.of g) :=
+  comm_apart_of_scalarsCommute (.of_subsingleton hsc)
 
 end Comm
 
