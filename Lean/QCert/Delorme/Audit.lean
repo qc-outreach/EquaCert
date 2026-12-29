@@ -81,7 +81,7 @@ example (n : ℕ) (w : Circuit (Fin n)) :
 open Lean in
 run_cmd do
   -- Direct invocation re-reads the Agda source even with cached imports.
-  unless sharedSource == (include_str "../../../Agda/Typed/Delorme/AnalyticModel.agda") do
+  unless sharedSource == (include_str "../../../Agda/Circuit/Delorme/AnalyticModel.agda") do
     throwError "Stale analytic interface. Rebuild QCert.Delorme.AnalyticModel."
   for decl in [``Placement.theorem3_33_native, ``Placement.complete_native,
       ``Placement.completeOn, ``Placement.agrees, ``Placement.eval_route_eq,

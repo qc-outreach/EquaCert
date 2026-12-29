@@ -577,7 +577,7 @@
     "scope": "Complete cancellation for repetitions with fixed positive controls and target.",
     "agda": {
       "name": "complete",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/MultiX.agda#L62"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Nary/MultiX.agda#L62"
     }
   },
   {
@@ -588,7 +588,7 @@
     "scope": "Two local axioms on partial Boolean maps.",
     "agda": {
       "name": "sound",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Partial.agda#L116"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Semantics/Partial.agda#L116"
     }
   },
   {
@@ -599,7 +599,7 @@
     "scope": "Deleting either axiom loses completeness. No completeness claim for the pair.",
     "agda": {
       "name": "Ancilla.independent",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Independence.agda#L85"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Strategies/Independence.agda#L85"
     }
   },
   {
@@ -610,7 +610,7 @@
     "scope": "The merge followed by copy fails on unequal bits.",
     "agda": {
       "name": "reverse-not-id",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Partial.agda#L124"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Semantics/Partial.agda#L124"
     }
   },
   {
@@ -621,7 +621,7 @@
     "scope": "Arbitrary width and k. Complete with semantic comparison of linear and diagonal blocks.",
     "agda": {
       "name": "complete",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Dyadic.agda#L193"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Dyadic.agda#L193"
     }
   },
   {
@@ -632,7 +632,7 @@
     "scope": "A derivation or its refutation by exhaustive basis enumeration.",
     "agda": {
       "name": "decide",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Dyadic.agda#L239"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Dyadic.agda#L239"
     }
   },
   {
@@ -643,7 +643,7 @@
     "scope": "Control by a predicate on a d-valued basis state for partial maps.",
     "agda": {
       "name": "choice",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/ValueControl.agda#L43"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Control/ValueControl.agda#L43"
     }
   },
   {
@@ -654,7 +654,7 @@
     "scope": "Positive width with canonical labels, no mixing of wires.",
     "agda": {
       "name": "Layers.Canonical.complete",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/PhaseLayers.agda#L87"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Strategies/PhaseLayers.agda#L87"
     }
   },
   {
@@ -665,7 +665,7 @@
     "scope": "Six schemata under explicit Hadamard and phase assumptions.",
     "agda": {
       "name": "Semantics.sound",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Qubit.agda#L89"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Qubit.agda#L89"
     }
   },
   {
@@ -691,7 +691,7 @@
     "scope": "Block-diagonal choice respects exact matrix equality.",
     "agda": {
       "name": "choice",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/BlockControl.agda#L51"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Control/BlockControl.agda#L51"
     }
   },
   {
@@ -702,7 +702,7 @@
     "scope": "Global sign equivalence fails under control.",
     "agda": {
       "name": "no-control-congruence",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/RelativePhase.agda#L29"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Control/RelativePhase.agda#L29"
     }
   },
   {
@@ -713,7 +713,7 @@
     "scope": "Control a minus sign twice to derive CZ cancellation.",
     "agda": {
       "name": "Signs.cancel-CZ",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Diagonal.agda#L95"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Control/Diagonal.agda#L95"
     }
   },
   {
@@ -724,7 +724,7 @@
     "scope": "Controlled copy and merge on computational basis states.",
     "agda": {
       "name": "controlled-round-trip",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/BooleanControl.agda#L54"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Control/BooleanControl.agda#L54"
     }
   },
   {
@@ -735,7 +735,7 @@
     "scope": "Idempotence of computational-basis dephasing in matrix coordinates.",
     "agda": {
       "name": "dephase-twice",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Channels.agda#L91"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Channels.agda#L91"
     }
   },
   {
@@ -746,7 +746,7 @@
     "scope": "Trace after dephasing equals trace.",
     "agda": {
       "name": "trace-after-dephase",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Channels.agda#L94"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Channels.agda#L94"
     }
   },
   {
@@ -757,7 +757,7 @@
     "scope": "Positive number of shared wires, serial composition, arbitrary exterior arities.",
     "agda": {
       "name": "fusion-many",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Spiders.agda#L72"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Spiders.agda#L72"
     }
   },
   {
@@ -768,7 +768,7 @@
     "scope": "Independent modes, unbounded number-basis occupations, no mode mixing.",
     "agda": {
       "name": "Shifts.Modes.completeness",
-      "url": "https://github.com/qc-outreach/EquaCert/blob/3d586a33830285f2c08759d55b493ec9abac7dbe/Agda/Typed/Optics.agda#L105"
+      "url": "https://github.com/qc-outreach/EquaCert/blob/05e43778c1e6fd2d5952e9c48ff15d889493c801/Agda/Circuit/Pilots/Optics.agda#L105"
     }
   }
 ]

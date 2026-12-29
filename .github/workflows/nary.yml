@@ -1,0 +1,88 @@
+name: EquaCert n-ary circuits
+on:
+  push:
+    branches: ['extend/**', main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  agda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate proof references and the typed module index
+        run: python3 scripts/zoo_index.py
+      - name: Install Agda 2.8.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz -o agda.tar.xz
+          echo '824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf  agda.tar.xz' | sha256sum -c -
+          tar -xJf agda.tar.xz agda
+          ./agda --setup
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check proofs with safe mode enabled
+        run: |
+          ./check setup
+          ./check nary
+          ./check typed
+          ./check parameterised
+          ./check semantics
+          ./check control
+          ./check strategies
+          ./check pilots
+          ./check delorme
+          ./check bitflip
+          python3 tests/check-width.py
+          python3 -m unittest discover -s tests
+      - name: Recheck original Agda proofs when their dependencies change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # A new branch has an all-zero "before". Compare it with the
+          # verified baseline, which predates the circuit extensions.
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            BASE=8636c25b2385105b7d54b54c5a6dae5416beee7f
+          fi
+          if [[ "$EVENT" == workflow_dispatch ]] || ! git diff --quiet "$BASE" HEAD -- \
+              Agda ':(exclude)Agda/Typed/**' ':(exclude)Agda/Circuit/*/**' \
+              EucDomain equacert.agda-lib; then
+            ./check reversible
+            ./check table1
+          fi
+  delorme:
+    name: Check Delorme 3.33 over real angles and complex matrices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Lean
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib dependencies
+        run: |
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Complex.Circle \
+            Mathlib.Algebra.FreeMonoid.Basic Mathlib.GroupTheory.Congruence.Basic \
+            Mathlib.Algebra.Group.Subgroup.Lattice Mathlib.Algebra.Group.Submonoid.Membership \
+            Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.LinearAlgebra.UnitaryGroup \
+            Mathlib.Algebra.BigOperators.Fin Mathlib.Data.Matrix.Basis \
+            Mathlib.Data.Complex.Basic Mathlib.Algebra.Ring.Subring.Basic Mathlib.Data.Rat.Cast.CharZero \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Algebra.Ring.Hom.Defs \
+            Mathlib.NumberTheory.Real.Irrational Mathlib.Analysis.SpecialFunctions.Pow.Real \
+            Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+      - name: Verify the closed completeness theorem and audit its axiom dependencies
+        run: |
+          lake build QCert.Delorme.EquaCert QCert.Examples.ScalarPhase QCert.Minimality.Derive QCert.Minimality.QutritClifford.Refine
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false QCert/Delorme/Audit.lean

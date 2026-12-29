@@ -10,11 +10,12 @@ matrix semantics in Lean.
 ## Extend a typed language
 
 For new operations with arbitrary arity, variable widths or subcircuits,
-read [the typed guide](docs/TYPED.md). Start with `./check new-typed MyCircuit`.
-Use `Typed.Model.Interpret` to check axioms against an independent model.
+read [the guide](docs/NARY.md). Start with `./check new-typed MyCircuit`.
+Use `Circuit.Semantics.Model.Interpret` to check axioms against an independent model.
 For control, provide compatibility with equality. When testing independence
 rebuild the controlled language from the reduced rules. Import each new
-typed module in `Typed.All`, run `./check typed` and update [the theorem
+module in the `All` module of its folder under `Agda/Circuit`, run the
+matching check, e.g. `./check pilots`, and update [the theorem
 index](docs/ZOO.md) after committing a proof. Examples do not certify
 a different published presentation.
 

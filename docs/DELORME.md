@@ -72,7 +72,7 @@ The [audit](../Lean/QCert/Delorme/Audit.lean) prints the theorem type and reject
 
 ## Using the parametric Agda proof
 
-[With.theorem3-33](../Agda/Typed/DelormeAnalytic.agda#L30) takes a single [analytic model](../Agda/Typed/Delorme/AnalyticModel.agda). Its [adapter](../Agda/Typed/Delorme/Analytic.agda) transfers the two-by-two matrix identities entrywise to the EquaCert semantics. The Agda proof uses primitive crossings and an explicit tensor syntax.
+[With.theorem3-33](../Agda/Circuit/Delorme/Theorem.agda#L30) takes a single [analytic model](../Agda/Circuit/Delorme/AnalyticModel.agda). Its [adapter](../Agda/Circuit/Delorme/Analytic.agda) transfers the two-by-two matrix identities entrywise to the EquaCert semantics. The Agda proof uses primitive crossings and an explicit tensor syntax.
 
 Lean reads the same [field declarations](../Lean/QCert/Delorme/AnalyticModel.lean) to construct `realComplex`. Each proof assistant checks its own proof. The closed Lean theorem includes its own circuit derivation, so it requires no translation of an Agda proof or assumption that the two kernels agree. The Agda theorem remains parametric.
 
@@ -84,24 +84,24 @@ In Agda, `P` denotes a scalar, `Z` denotes diag(1, exp(iα)), `X` denotes H Z H 
 
 ## How the Agda proof fits together
 
-1. [Normalise the target](../Agda/Typed/Delorme/Base.agda) to a scalar and three rotations. [Compress one more control](../Agda/Typed/Delorme/Compress.agda) and [compare the two sectors](../Agda/Typed/Delorme/Projection.agda). The [remaining diagonal equation](../Agda/Typed/Delorme/Detect.agda) forces both phases to be zero or both to be π modulo 2π.
-2. [Start with zero and one control](../Agda/Typed/Delorme/First.agda). The one-control sign follows from (cz). This makes it possible to [use (z₂)](../Agda/Typed/Delorme/Link.agda) for the three-wire identity without invoking two-control completeness.
-3. [Induct over control count](../Agda/Typed/Delorme/Full.agda). At each step the smaller proof gives the [diagonal expansion](../Agda/Typed/Delorme/Stage.agda) before the new sign is needed. The sign then closes the local equations used to lift word derivations. The CZ replacement finishes the basis change and the new certificate.
-4. [Translate every derivation](../Agda/Typed/Delorme/Translate.agda) from the internal forward-CX alphabet to QC with primitive crossings. [CX reversal and the three-CX swap](../Agda/Typed/Delorme/OriginalSwap.agda) follow independently from Figure 2 and wire coherence. [OriginalLayout](../Agda/Typed/Delorme/OriginalLayout.agda) preserves Definition 3.9, including the order of the controls in (zₙ). [OriginalSemantics](../Agda/Typed/Delorme/OriginalSemantics.agda) interprets the primitive swap directly as a basis permutation.
+1. [Normalise the target](../Agda/Circuit/Delorme/Base.agda) to a scalar and three rotations. [Compress one more control](../Agda/Circuit/Delorme/Compress.agda) and [compare the two sectors](../Agda/Circuit/Delorme/Projection.agda). The [remaining diagonal equation](../Agda/Circuit/Delorme/Detect.agda) forces both phases to be zero or both to be π modulo 2π.
+2. [Start with zero and one control](../Agda/Circuit/Delorme/First.agda). The one-control sign follows from (cz). This makes it possible to [use (z₂)](../Agda/Circuit/Delorme/Link.agda) for the three-wire identity without invoking two-control completeness.
+3. [Induct over control count](../Agda/Circuit/Delorme/Full.agda). At each step the smaller proof gives the [diagonal expansion](../Agda/Circuit/Delorme/Stage.agda) before the new sign is needed. The sign then closes the local equations used to lift word derivations. The CZ replacement finishes the basis change and the new certificate.
+4. [Translate every derivation](../Agda/Circuit/Delorme/Translate.agda) from the internal forward-CX alphabet to QC with primitive crossings. [CX reversal and the three-CX swap](../Agda/Circuit/Delorme/OriginalSwap.agda) follow independently from Figure 2 and wire coherence. [OriginalLayout](../Agda/Circuit/Delorme/OriginalLayout.agda) preserves Definition 3.9, including the order of the controls in (zₙ). [OriginalSemantics](../Agda/Circuit/Delorme/OriginalSemantics.agda) interprets the primitive swap directly as a basis permutation.
 
-The [local](../Agda/Typed/Delorme/Local.agda) and [routing](../Agda/Typed/Delorme/Thesis.agda) records remain reusable interfaces. [Full.With](../Agda/Typed/Delorme/Full.agda) supplies both records.
+The [local](../Agda/Circuit/Delorme/Local.agda) and [routing](../Agda/Circuit/Delorme/Thesis.agda) records remain reusable interfaces. [Full.With](../Agda/Circuit/Delorme/Full.agda) supplies both records.
 
 | Fields | Main derivations |
 |---|---|
-| `p-label`, `z-label`, `z-add` | [Angles](../Agda/Typed/Delorme/Angles.agda) |
-| `distant`, `orient` | [Distance](../Agda/Typed/Delorme/Distance.agda) |
-| `plain-pass`, `parity-pass`, `scalar` | [Overlap](../Agda/Typed/Delorme/Overlap.agda), [Guard](../Agda/Typed/Delorme/Guard.agda), [Scalar](../Agda/Typed/Delorme/Scalar.agda) |
-| `axis`, `commuteZ`, `sign` | [Axis](../Agda/Typed/Delorme/Axis.agda), [Commute](../Agda/Typed/Delorme/Commute.agda), [Sign](../Agda/Typed/Delorme/Sign.agda), [Stage](../Agda/Typed/Delorme/Stage.agda) |
-| `swap` (basis change), `echo` | [Reference](../Agda/Typed/Delorme/Reference.agda), [Restrict](../Agda/Typed/Delorme/Restrict.agda), [Echo](../Agda/Typed/Delorme/Echo.agda) |
-| `symmetry` | [RSym](../Agda/Typed/Delorme/RSym.agda), [ZSym](../Agda/Typed/Delorme/ZSym.agda) |
+| `p-label`, `z-label`, `z-add` | [Angles](../Agda/Circuit/Delorme/Angles.agda) |
+| `distant`, `orient` | [Distance](../Agda/Circuit/Delorme/Distance.agda) |
+| `plain-pass`, `parity-pass`, `scalar` | [Overlap](../Agda/Circuit/Delorme/Overlap.agda), [Guard](../Agda/Circuit/Delorme/Guard.agda), [Scalar](../Agda/Circuit/Delorme/Scalar.agda) |
+| `axis`, `commuteZ`, `sign` | [Axis](../Agda/Circuit/Delorme/Axis.agda), [Commute](../Agda/Circuit/Delorme/Commute.agda), [Sign](../Agda/Circuit/Delorme/Sign.agda), [Stage](../Agda/Circuit/Delorme/Stage.agda) |
+| `swap` (basis change), `echo` | [Reference](../Agda/Circuit/Delorme/Reference.agda), [Restrict](../Agda/Circuit/Delorme/Restrict.agda), [Echo](../Agda/Circuit/Delorme/Echo.agda) |
+| `symmetry` | [RSym](../Agda/Circuit/Delorme/RSym.agda), [ZSym](../Agda/Circuit/Delorme/ZSym.agda) |
 
 ## Checking the Agda proof
 
-Run `./check typed` from the repository root with Agda 2.8.0 and standard-library 2.4. The aggregate imports the theorem and examples in safe mode. Run `python3 -m unittest discover -s tests` for the additional numerical checks.
+Run `./check delorme` from the repository root with Agda 2.8.0 and standard-library 2.4. The [index](../Agda/Circuit/Delorme/All.agda) imports the theorem and examples in safe mode. Run `python3 -m unittest discover -s tests` for the additional numerical checks.
 
 The [Zoo proof index](ZOO.md) links the two statements under `controlledonewire`, scoped to Theorem 3.33.

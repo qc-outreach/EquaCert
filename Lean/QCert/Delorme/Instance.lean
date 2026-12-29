@@ -6,7 +6,7 @@ import QCert.Delorme.Periods
 /-!
 # Real angles and complex two-by-two matrices
 
-A closed inhabitant of the field list in Typed.Delorme.AnalyticModel.
+A closed inhabitant of the field list in Circuit.Delorme.AnalyticModel.
 No choice of Euler coordinates or of phase representatives is left to
 the caller. The representative witnesses use the signed winding number.
 -/
